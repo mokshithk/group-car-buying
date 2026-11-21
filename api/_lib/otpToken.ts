@@ -63,8 +63,8 @@ export function unsealToken<T>(token: string, secret: string): T | null {
  * Constant-time string comparison for 6-digit OTP verification codes.
  */
 export function safeCodeEquals(a: string, b: string): boolean {
-  const bufA = Buffer.from(a, 'utf8');
-  const bufB = Buffer.from(b, 'utf8');
-  if (bufA.length !== bufB.length) return false;
+  const bufA = Buffer.from(String(a ?? ''), 'utf8');
+  const bufB = Buffer.from(String(b ?? ''), 'utf8');
+  if (bufA.length === 0 || bufB.length === 0 || bufA.length !== bufB.length) return false;
   return crypto.timingSafeEqual(bufA, bufB);
 }

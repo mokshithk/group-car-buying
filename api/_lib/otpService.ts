@@ -14,6 +14,7 @@ import {
 
 interface DiskOtpEntry {
   code: string;
+  type?: string;
   expiresAt: number;
   attempts: number;
 }
@@ -121,12 +122,21 @@ export function getServerConfig(projectRoot: string = process.cwd()): ServerConf
 export async function parseJsonBody(req: NodeHttpRequest): Promise<Record<string, unknown>> {
   if (req.body !== undefined) {
     if (typeof req.body === 'string') {
-      return req.body ? (JSON.parse(req.body) as Record<string, unknown>) : {};
+      if (!req.body.trim()) return {};
+      try {
+        const parsed = JSON.parse(req.body);
+        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+          throw new SyntaxError('Invalid JSON payload: body must be a JSON object');
+        }
+        return parsed as Record<string, unknown>;
+      } catch {
+        throw new SyntaxError('Invalid JSON payload');
+      }
     }
-    if (typeof req.body === 'object' && req.body !== null) {
+    if (typeof req.body === 'object' && req.body !== null && !Array.isArray(req.body)) {
       return req.body as Record<string, unknown>;
     }
-    return {};
+    throw new SyntaxError('Invalid JSON payload: body must be a JSON object');
   }
 
   return new Promise((resolve, reject) => {
@@ -135,18 +145,26 @@ export async function parseJsonBody(req: NodeHttpRequest): Promise<Record<string
       data += String(chunk);
     });
     req.on('end', () => {
-      if (!data) return resolve({});
+      if (!data.trim()) return resolve({});
       try {
-        resolve(JSON.parse(data) as Record<string, unknown>);
-      } catch (err) {
-        reject(err);
+        const parsed = JSON.parse(data);
+        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+          reject(new SyntaxError('Invalid JSON payload: body must be a JSON object'));
+          return;
+        }
+        resolve(parsed as Record<string, unknown>);
+      } catch {
+        reject(new SyntaxError('Invalid JSON payload'));
       }
     });
     req.on('error', reject);
   });
 }
 
-function parseCookies(req: IncomingMessage): Record<string, string> {
+function parseCookies(req: IncomingMessage & { cookies?: Record<string, string> }): Record<string, string> {
+  if (req.cookies && typeof req.cookies === 'object' && Object.keys(req.cookies).length > 0) {
+    return req.cookies;
+  }
   const header = req.headers.cookie;
   if (!header) return {};
   const cookies: Record<string, string> = {};
@@ -154,7 +172,10 @@ function parseCookies(req: IncomingMessage): Record<string, string> {
     const idx = part.indexOf('=');
     if (idx === -1) continue;
     const key = part.slice(0, idx).trim();
-    const val = part.slice(idx + 1).trim();
+    let val = part.slice(idx + 1).trim();
+    if (val.startsWith('"') && val.endsWith('"') && val.length >= 2) {
+      val = val.slice(1, -1);
+    }
     if (key) {
       try {
         cookies[key] = decodeURIComponent(val);
@@ -287,7 +308,14 @@ export async function handleSmtpStatus(
   res: ServerResponse,
   projectRoot: string = process.cwd()
 ): Promise<void> {
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    res.setHeader('Allow', 'GET, OPTIONS');
+    res.end();
+    return;
+  }
   if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET, OPTIONS');
     sendJson(res, 405, { error: 'Method not allowed' });
     return;
   }
@@ -306,7 +334,14 @@ export async function handleSendOtp(
   res: ServerResponse,
   projectRoot: string = process.cwd()
 ): Promise<void> {
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    res.setHeader('Allow', 'POST, OPTIONS');
+    res.end();
+    return;
+  }
   if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST, OPTIONS');
     sendJson(res, 405, { success: false, error: 'Method not allowed' });
     return;
   }
@@ -348,7 +383,7 @@ export async function handleSendOtp(
 
     if (!config.isHostedServerless) {
       const otpStore = loadDiskOtpStore(projectRoot);
-      otpStore.set(email, { code, expiresAt: exp, attempts: 0 });
+      otpStore.set(email, { code, type, expiresAt: exp, attempts: 0 });
       saveDiskOtpStore(projectRoot, otpStore);
     }
 
@@ -424,6 +459,10 @@ export async function handleSendOtp(
       challengeToken,
     });
   } catch (err: unknown) {
+    if (err instanceof SyntaxError) {
+      sendJson(res, 400, { success: false, error: 'Invalid JSON payload in request body.' });
+      return;
+    }
     const msg = err instanceof Error ? err.message : 'Internal error';
     sendJson(res, 500, { success: false, error: msg });
   }
@@ -434,7 +473,14 @@ export async function handleVerifyOtp(
   res: ServerResponse,
   projectRoot: string = process.cwd()
 ): Promise<void> {
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    res.setHeader('Allow', 'POST, OPTIONS');
+    res.end();
+    return;
+  }
   if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST, OPTIONS');
     sendJson(res, 405, { success: false, error: 'Method not allowed' });
     return;
   }
@@ -545,6 +591,13 @@ export async function handleVerifyOtp(
         });
         return;
       }
+      if (submittedType && entry.type && entry.type !== submittedType) {
+        sendJson(res, 400, {
+          success: false,
+          error: 'Verification code type mismatch. Please request a new code.',
+        });
+        return;
+      }
       if (Date.now() > entry.expiresAt) {
         otpStore.delete(email);
         saveDiskOtpStore(projectRoot, otpStore);
@@ -556,7 +609,7 @@ export async function handleVerifyOtp(
       }
 
       entry.attempts += 1;
-      if (entry.attempts > MAX_OTP_ATTEMPTS) {
+      if (entry.attempts >= MAX_OTP_ATTEMPTS) {
         otpStore.delete(email);
         saveDiskOtpStore(projectRoot, otpStore);
         sendJson(res, 429, {
@@ -583,7 +636,7 @@ export async function handleVerifyOtp(
             {
               kind: 'otp_verified',
               email,
-              type: submittedType || 'signup',
+              type: entry.type || submittedType || 'signup',
               jti: crypto.randomUUID(),
               exp: Date.now() + OTP_TTL_MS,
             } satisfies OtpVerifiedPayload,
@@ -607,6 +660,10 @@ export async function handleVerifyOtp(
       error: 'Verification session missing or expired. Please click "Resend Code".',
     });
   } catch (err: unknown) {
+    if (err instanceof SyntaxError) {
+      sendJson(res, 400, { success: false, error: 'Invalid JSON payload in request body.' });
+      return;
+    }
     const msg = err instanceof Error ? err.message : 'Internal error';
     sendJson(res, 500, { success: false, error: msg });
   }
@@ -617,7 +674,14 @@ export async function handleResetPassword(
   res: ServerResponse,
   projectRoot: string = process.cwd()
 ): Promise<void> {
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    res.setHeader('Allow', 'POST, OPTIONS');
+    res.end();
+    return;
+  }
   if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST, OPTIONS');
     sendJson(res, 405, { success: false, error: 'Method not allowed' });
     return;
   }
@@ -715,6 +779,10 @@ export async function handleResetPassword(
 
     sendJson(res, 200, { success: true, message: 'Password updated successfully.' });
   } catch (err: unknown) {
+    if (err instanceof SyntaxError) {
+      sendJson(res, 400, { success: false, error: 'Invalid JSON payload in request body.' });
+      return;
+    }
     const msg = err instanceof Error ? err.message : 'Unable to reset password.';
     sendJson(res, 500, { success: false, error: msg });
   }

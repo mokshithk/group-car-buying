@@ -26,7 +26,8 @@ function setupMiddleware(server: ViteDevServer | PreviewServer) {
   const projectRoot = process.cwd();
 
   server.middlewares.use(async (req, res, next) => {
-    const url = req.url?.split('?')[0];
+    const rawUrl = req.url?.split('?')[0] || '';
+    const url = rawUrl.length > 1 && rawUrl.endsWith('/') ? rawUrl.slice(0, -1) : rawUrl;
 
     if (url === '/api/auth/smtp-status') {
       await handleSmtpStatus(req, res, projectRoot);
