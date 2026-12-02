@@ -30,6 +30,29 @@
   }
 }
 
+@keyframes floatArrow {
+  0%,
+  100% {
+    transform: translateY(-1.5px);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+.animate-float-arrow {
+  animation: floatArrow 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-arrow {
+    animation: none;
+  }
+}
+
 @media print {
   header,
   aside,
