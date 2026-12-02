@@ -4,10 +4,11 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button, Input, Select, Badge, Card } from '@/components/ui';
 import { CarIllustration } from '@/components/feature/CarIllustration';
+import { ScrollCarShowcase } from '@/components/feature/ScrollCarShowcase';
 import { fetchModels } from '@/lib/catalogService';
 import { Model, Variant } from '@/types';
 import { formatINR } from '@/lib/formatters';
-import { Users, FileCheck, ShieldCheck, ArrowRight, Search, Fuel, Sparkles, Loader2 } from 'lucide-react';
+import { Users, FileCheck, ShieldCheck, Search, Fuel, Loader2 } from 'lucide-react';
 
 const BODY_TYPES = ['All', 'SUV', 'Sedan', 'Hatchback', 'MUV', 'EV'];
 const FUEL_TYPES = ['All', 'Petrol', 'Diesel', 'CNG', 'Electric', 'Hybrid'];
@@ -22,6 +23,7 @@ export function HomePage() {
   const [selectedBodyType, setSelectedBodyType] = useState('All');
   const [selectedFuel, setSelectedFuel] = useState('All');
   const [budgetMax, setBudgetMax] = useState<number>(3000000);
+  const [isOverHero, setIsOverHero] = useState(true);
 
   const catalogMaxBudget = useMemo(() => {
     const highest = models.reduce((max, m) => Math.max(max, Number(m.starting_price || 0)), 3000000);
@@ -95,125 +97,14 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface-canvas">
-      <Navbar />
+      <Navbar theme={isOverHero ? 'dark-glass' : 'light'} overlay />
 
       <main className="flex-1">
-        {/* HERO SECTION */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-white via-surface-canvas to-surface-canvas pt-16 pb-20 md:pt-24 md:pb-28 border-b border-slate-200/60">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="text-center max-w-3xl mx-auto space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 text-brand-800 text-xs font-semibold shadow-subtle">
-                <Sparkles className="w-3.5 h-3.5 text-brand-600" />
-                <span>Transparent District-Level Group Car Buying</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
-                Group Buying Power for Your Next Car.
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                Join or form a buying group with verified buyers in your district who want the exact same car variant. Authorized local dealerships compete with their best on-road quotations.
-              </p>
-
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
-                <a
-                  href="#cars"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById('cars')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <Button variant="primary" size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                    Browse Eligible Cars & Groups
-                  </Button>
-                </a>
-                <a
-                  href="#how-it-works"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <Button variant="secondary" size="lg">
-                    How Group Buying Works
-                  </Button>
-                </a>
-              </div>
-
-              {/* Notice Pill */}
-              <div className="pt-4">
-                <p className="text-xs text-slate-600 bg-white/80 py-2 px-4 rounded-xl border border-slate-200 inline-block shadow-subtle">
-                  🔒 <strong>Consumer Notice:</strong> Platform does not sell cars or guarantee discounts. Verified dealers provide direct binding quotations.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4-STEP HOW IT WORKS */}
-        <section id="how-it-works" className="py-20 bg-white border-b border-slate-200/60">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <Badge variant="brand" className="mb-2">Simple 4-Step Process</Badge>
-              <h2 className="text-3xl font-bold tracking-tight text-slate-900">
-                How AutoGroup Works
-              </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Fair, transparent, and completely free to explore without obligation.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
-              {/* Step 1 */}
-              <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-surface-canvas border border-slate-200/80 shadow-subtle">
-                <div className="w-12 h-12 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 font-bold flex items-center justify-center text-lg mb-4">
-                  1
-                </div>
-                <h3 className="text-base font-bold text-slate-900 mb-2">Form or Join Group</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Choose your exact vehicle variant and district. Join an existing group or start a new group with a single click.
-                </p>
-              </div>
-
-              {/* Step 2 */}
-              <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-surface-canvas border border-slate-200/80 shadow-subtle">
-                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-bold flex items-center justify-center text-lg mb-4">
-                  2
-                </div>
-                <h3 className="text-base font-bold text-slate-900 mb-2">Dealers Compete</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  When a group has 3+ members (or 2 members after 20 days), authorized local dealerships view the tender and submit itemized quotations.
-                </p>
-              </div>
-
-              {/* Step 3 */}
-              <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-surface-canvas border border-slate-200/80 shadow-subtle">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold flex items-center justify-center text-lg mb-4">
-                  3
-                </div>
-                <h3 className="text-base font-bold text-slate-900 mb-2">Compare Quotes</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Compare complete on-road breakdowns (ex-showroom, insurance, RTO, discounts). Expired or incomplete quotes are excluded.
-                </p>
-              </div>
-
-              {/* Step 4 */}
-              <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-surface-canvas border border-slate-200/80 shadow-subtle">
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold flex items-center justify-center text-lg mb-4">
-                  4
-                </div>
-                <h3 className="text-base font-bold text-slate-900 mb-2">Lock Price & Book</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Express interest or lock your price with a ₹5,000 booking amount + ₹100 platform fee. Price is strictly locked until delivery.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* SCROLL-SCRUBBED STUDIO SHOWCASE + HOW AUTOGROUP WORKS */}
+        <ScrollCarShowcase onHeroVisibilityChange={setIsOverHero} />
 
         {/* CAR CATALOG WITH WORKING FILTERS */}
-        <section id="cars" className="py-20 bg-surface-canvas">
+        <section id="cars" className="scroll-mt-16 pt-20 pb-20 bg-surface-canvas relative z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
               <div>

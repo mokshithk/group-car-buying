@@ -33,23 +33,46 @@ test.describe('Group Car Buying Platform E2E Suite', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await expect(page.locator('text=Group Buying Power for Your Next Car.')).toBeVisible();
+    await expect(page.locator('text=Consumer Notice:').first()).toBeVisible();
     await expect(page.locator('text=Starting from').first()).toBeVisible();
+    await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(screenshotsDir, '1440px-landing.png'), fullPage: false });
+
+    // Scrub through scroll showcase to "How AutoGroup Works" 4-step reveal
+    await page.evaluate(() => {
+      document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
+    });
+    await page.waitForTimeout(500);
+    await expect(page.locator('text=How AutoGroup Works')).toBeVisible();
+    await expect(page.locator('text=Form or Join Group')).toBeVisible();
+    await expect(page.locator('text=Dealers Compete')).toBeVisible();
+    await expect(page.locator('text=Compare Quotes')).toBeVisible();
+    await expect(page.locator('text=Lock Price & Book')).toBeVisible();
+    await page.screenshot({ path: path.join(screenshotsDir, '1440px-landing-how-it-works.png'), fullPage: false });
+
+    // Clicking bottom scroll arrow jumps cleanly to "Browse Vehicles & Form Groups"
+    const downArrowBtn = page.locator('button[aria-label="Scroll to Browse Vehicles and Form Groups"]');
+    await expect(downArrowBtn).toBeVisible();
+    await downArrowBtn.click();
+    await expect(page.locator('text=Browse Vehicles & Form Groups')).toBeInViewport({ timeout: 5000 });
 
     // Tablet Viewport (768px)
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/');
     await expect(page.locator('text=Group Buying Power for Your Next Car.')).toBeVisible();
+    await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(screenshotsDir, '768px-landing.png'), fullPage: false });
 
     // Mobile Viewport (360px)
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/');
     await expect(page.locator('text=Group Buying Power for Your Next Car.')).toBeVisible();
+    await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(screenshotsDir, '360px-landing.png'), fullPage: false });
 
     // Reset to desktop for catalog filters test
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.locator('#cars').scrollIntoViewIfNeeded();
     const brandSelect = page.locator('select').first();
     if (await brandSelect.isVisible()) {
       await brandSelect.selectOption('Tata Motors');

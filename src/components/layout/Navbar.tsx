@@ -3,12 +3,19 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui';
 import { Car, Menu, X, User, LogOut, LayoutDashboard, Bookmark, Compass } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-export function Navbar() {
+export interface NavbarProps {
+  theme?: 'light' | 'dark-glass';
+  overlay?: boolean;
+}
+
+export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
   const { user, profile, dealership, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const isDark = theme === 'dark-glass';
 
   const getDashboardPath = () => {
     if (profile?.role === 'admin' || profile?.role === 'super_admin') {
@@ -44,27 +51,48 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header
+      className={cn(
+        'z-40 w-full border-b backdrop-blur-md transition-colors duration-300',
+        overlay ? 'fixed top-0 left-0 right-0' : 'sticky top-0',
+        isDark
+          ? 'border-white/10 bg-[#05070b]/60 text-white backdrop-blur-xl'
+          : 'border-slate-200/80 bg-white/95 text-slate-900 shadow-subtle'
+      )}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
           <div className="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
             <Car className="w-5 h-5" />
           </div>
-          <span className="text-xl font-bold tracking-tight text-slate-900">
-            Auto<span className="text-brand-600">Group</span>
+          <span
+            className={cn(
+              'text-xl font-bold tracking-tight transition-colors',
+              isDark ? 'text-white' : 'text-slate-900'
+            )}
+          >
+            Auto<span className={isDark ? 'text-sky-400' : 'text-brand-600'}>Group</span>
           </span>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <nav
+          className={cn(
+            'hidden md:flex items-center gap-8 text-sm font-medium transition-colors',
+            isDark ? 'text-slate-200' : 'text-slate-600'
+          )}
+        >
           <a
             href="#cars"
             onClick={(e) => {
               e.preventDefault();
               scrollToSection('cars');
             }}
-            className="hover:text-brand-600 transition-colors cursor-pointer"
+            className={cn(
+              'transition-colors cursor-pointer',
+              isDark ? 'hover:text-white' : 'hover:text-brand-600'
+            )}
           >
             Browse Cars
           </a>
@@ -74,7 +102,10 @@ export function Navbar() {
               e.preventDefault();
               scrollToSection('how-it-works');
             }}
-            className="hover:text-brand-600 transition-colors cursor-pointer"
+            className={cn(
+              'transition-colors cursor-pointer',
+              isDark ? 'hover:text-white' : 'hover:text-brand-600'
+            )}
           >
             How It Works
           </a>
@@ -82,17 +113,23 @@ export function Navbar() {
             <>
               <Link
                 to="/buyer/groups/find"
-                className={`hover:text-brand-600 transition-colors flex items-center gap-1.5 ${
-                  location.pathname === '/buyer/groups/find' ? 'text-brand-600 font-semibold' : ''
-                }`}
+                className={cn(
+                  'transition-colors flex items-center gap-1.5',
+                  isDark ? 'hover:text-white' : 'hover:text-brand-600',
+                  location.pathname === '/buyer/groups/find' &&
+                    (isDark ? 'text-sky-300 font-semibold' : 'text-brand-600 font-semibold')
+                )}
               >
                 <Compass className="w-4 h-4" /> Find Groups
               </Link>
               <Link
                 to="/buyer/wishlist"
-                className={`hover:text-brand-600 transition-colors flex items-center gap-1.5 ${
-                  location.pathname === '/buyer/wishlist' ? 'text-brand-600 font-semibold' : ''
-                }`}
+                className={cn(
+                  'transition-colors flex items-center gap-1.5',
+                  isDark ? 'hover:text-white' : 'hover:text-brand-600',
+                  location.pathname === '/buyer/wishlist' &&
+                    (isDark ? 'text-sky-300 font-semibold' : 'text-brand-600 font-semibold')
+                )}
               >
                 <Bookmark className="w-4 h-4" /> Wishlist
               </Link>
@@ -105,7 +142,16 @@ export function Navbar() {
           {user && profile ? (
             <div className="flex items-center gap-3">
               <Link to={getDashboardPath()}>
-                <Button variant="secondary" size="sm" leftIcon={<LayoutDashboard className="w-4 h-4" />}>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  leftIcon={<LayoutDashboard className="w-4 h-4" />}
+                  className={
+                    isDark
+                      ? 'bg-white/10 text-white border-white/20 hover:bg-white/20 hover:text-white'
+                      : undefined
+                  }
+                >
                   {profile.role === 'admin' || profile.role === 'super_admin'
                     ? 'Admin Portal'
                     : profile.role === 'dealer'
@@ -113,9 +159,19 @@ export function Navbar() {
                     : 'My Dashboard'}
                 </Button>
               </Link>
-              <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
+              <div
+                className={cn(
+                  'flex items-center gap-2 pl-2 border-l',
+                  isDark ? 'border-white/15' : 'border-slate-200'
+                )}
+              >
                 <div className="text-right">
-                  <div className="text-xs font-semibold text-slate-900 truncate max-w-[120px]">
+                  <div
+                    className={cn(
+                      'text-xs font-semibold truncate max-w-[120px]',
+                      isDark ? 'text-white' : 'text-slate-900'
+                    )}
+                  >
                     {profile.full_name}
                   </div>
                   <div className="text-[10px] uppercase font-bold text-slate-400">
@@ -125,7 +181,12 @@ export function Navbar() {
                 <button
                   onClick={handleLogout}
                   title="Sign out"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                  className={cn(
+                    'p-1.5 rounded-lg transition-colors',
+                    isDark
+                      ? 'text-slate-300 hover:text-white hover:bg-white/10'
+                      : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
+                  )}
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -134,7 +195,11 @@ export function Navbar() {
           ) : (
             <div className="flex items-center gap-2">
               <Link to="/login">
-                <Button variant="ghost" size="sm">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={isDark ? 'text-slate-100 hover:bg-white/10 hover:text-white' : undefined}
+                >
                   Sign In
                 </Button>
               </Link>
@@ -151,7 +216,12 @@ export function Navbar() {
         <div className="flex md:hidden items-center gap-2">
           {user && profile && (
             <Link to={getDashboardPath()} aria-label="Open portal dashboard">
-              <button className="p-2 text-brand-600 rounded-lg hover:bg-brand-50">
+              <button
+                className={cn(
+                  'p-2 rounded-lg transition-colors',
+                  isDark ? 'text-sky-400 hover:bg-white/10' : 'text-brand-600 hover:bg-brand-50'
+                )}
+              >
                 <User className="w-5 h-5" />
               </button>
             </Link>
@@ -159,7 +229,12 @@ export function Navbar() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle mobile menu"
-            className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            className={cn(
+              'p-2 rounded-lg transition-colors',
+              isDark
+                ? 'text-slate-200 hover:text-white hover:bg-white/10'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            )}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -168,14 +243,24 @@ export function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3 shadow-lg">
+        <div
+          className={cn(
+            'md:hidden border-t px-4 pt-3 pb-6 space-y-3 shadow-lg',
+            isDark
+              ? 'border-white/10 bg-[#090d14]/95 text-slate-100 backdrop-blur-xl'
+              : 'border-slate-200 bg-white text-slate-700'
+          )}
+        >
           <a
             href="#cars"
             onClick={(e) => {
               e.preventDefault();
               scrollToSection('cars');
             }}
-            className="block py-2 text-sm font-medium text-slate-700 hover:text-brand-600 cursor-pointer"
+            className={cn(
+              'block py-2 text-sm font-medium cursor-pointer',
+              isDark ? 'text-slate-100 hover:text-sky-300' : 'text-slate-700 hover:text-brand-600'
+            )}
           >
             Browse Cars
           </a>
@@ -185,7 +270,10 @@ export function Navbar() {
               e.preventDefault();
               scrollToSection('how-it-works');
             }}
-            className="block py-2 text-sm font-medium text-slate-700 hover:text-brand-600 cursor-pointer"
+            className={cn(
+              'block py-2 text-sm font-medium cursor-pointer',
+              isDark ? 'text-slate-100 hover:text-sky-300' : 'text-slate-700 hover:text-brand-600'
+            )}
           >
             How It Works
           </a>
@@ -194,20 +282,31 @@ export function Navbar() {
               <Link
                 to="/buyer/groups/find"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 text-sm font-medium text-slate-700 hover:text-brand-600"
+                className={cn(
+                  'block py-2 text-sm font-medium',
+                  isDark ? 'text-slate-100 hover:text-sky-300' : 'text-slate-700 hover:text-brand-600'
+                )}
               >
                 Find Groups
               </Link>
               <Link
                 to="/buyer/wishlist"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 text-sm font-medium text-slate-700 hover:text-brand-600"
+                className={cn(
+                  'block py-2 text-sm font-medium',
+                  isDark ? 'text-slate-100 hover:text-sky-300' : 'text-slate-700 hover:text-brand-600'
+                )}
               >
                 Saved Wishlist
               </Link>
             </>
           )}
-          <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
+          <div
+            className={cn(
+              'pt-3 border-t flex flex-col gap-2',
+              isDark ? 'border-white/10' : 'border-slate-100'
+            )}
+          >
             {user && profile ? (
               <>
                 <Link
@@ -223,14 +322,21 @@ export function Navbar() {
                       : 'My Dashboard'}
                   </Button>
                 </Link>
-                <Button variant="ghost" size="md" onClick={handleLogout} className="w-full text-rose-600">
+                <Button variant="ghost" size="md" onClick={handleLogout} className="w-full text-rose-500">
                   Sign Out
                 </Button>
               </>
             ) : (
               <>
                 <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="secondary" size="md" className="w-full">
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    className={cn(
+                      'w-full',
+                      isDark && 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+                    )}
+                  >
                     Sign In
                   </Button>
                 </Link>
