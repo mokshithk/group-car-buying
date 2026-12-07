@@ -85,22 +85,22 @@ export function BuyerLayout({ children }: BuyerLayoutProps) {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#05070b] text-slate-100 pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-white text-[#101820] pb-20 md:pb-0">
       <Navbar />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 flex flex-col md:flex-row gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1 flex flex-col md:flex-row gap-8">
         {/* Desktop Sidebar Navigation */}
         <aside className="hidden md:block w-64 shrink-0 space-y-6">
-          <div className="p-4 rounded-2xl bg-[#0b1018] border border-white/[0.08] shadow-2xl">
-            <div className="flex items-center gap-3 pb-3 border-b border-white/[0.08]">
-              <div className="w-10 h-10 rounded-xl bg-white/[0.08] border border-white/[0.15] text-white font-bold flex items-center justify-center text-sm">
+          <div className="p-4 bg-[#F2F1F1] border border-[#D9D9D6]">
+            <div className="flex items-center gap-3 pb-3.5 border-b border-[#D9D9D6]">
+              <div className="w-10 h-10 bg-[#101820] text-white font-medium flex items-center justify-center text-sm shrink-0">
                 {profile?.full_name ? profile.full_name.charAt(0).toUpperCase() : 'B'}
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-bold text-white truncate">
+                <div className="text-sm font-medium text-[#101820] truncate">
                   {profile?.full_name || 'Buyer'}
                 </div>
-                <div className="text-xs text-slate-400 truncate">
+                <div className="text-xs text-[#53565A] truncate">
                   District: {districtLabel}
                 </div>
               </div>
@@ -114,13 +114,13 @@ export function BuyerLayout({ children }: BuyerLayoutProps) {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                    className={`flex items-center gap-3 px-3 py-2 text-xs font-medium transition-colors border-l-2 ${
                       isActive
-                        ? 'bg-white text-slate-950 font-bold shadow-sm'
-                        : 'text-slate-400 hover:text-white hover:bg-white/[0.06]'
+                        ? 'bg-white text-[#101820] border-[#F06E00]'
+                        : 'border-transparent text-[#53565A] hover:text-[#101820] hover:bg-white/60'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-slate-950' : 'text-slate-500'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#F06E00]' : 'text-[#75787B]'}`} />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -142,10 +142,10 @@ export function BuyerLayout({ children }: BuyerLayoutProps) {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium whitespace-nowrap border transition-colors ${
                       isActive
-                        ? 'bg-white text-slate-950 border-white'
-                        : 'bg-white/[0.04] text-slate-300 border-white/[0.1] hover:text-white hover:bg-white/[0.08]'
+                        ? 'bg-[#101820] text-white border-[#F06E00]'
+                        : 'bg-[#F2F1F1] text-[#53565A] border-[#D9D9D6] hover:text-[#101820] hover:bg-white'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -161,7 +161,7 @@ export function BuyerLayout({ children }: BuyerLayoutProps) {
       {/* Mobile Bottom Tab Navigation */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#06090f]/95 backdrop-blur-md border-t border-white/[0.08] py-2 px-3 shadow-2xl flex items-center justify-around"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-t border-[#D9D9D6] py-2 px-3 flex items-center justify-around"
       >
         {mobileTabItems.map((tab) => {
           const Icon = tab.icon;
@@ -170,11 +170,11 @@ export function BuyerLayout({ children }: BuyerLayoutProps) {
             <Link
               key={tab.path}
               to={tab.path}
-              className={`flex flex-col items-center gap-1 py-1 px-2.5 rounded-lg text-[10px] font-semibold transition-colors ${
-                isActive ? 'text-white' : 'text-slate-500 hover:text-slate-200'
+              className={`flex flex-col items-center gap-1 py-1 px-2.5 text-[10px] font-medium transition-colors ${
+                isActive ? 'text-[#101820]' : 'text-[#75787B] hover:text-[#101820]'
               }`}
             >
-              <Icon className="w-5 h-5" />
+              <Icon className={`w-5 h-5 ${isActive ? 'text-[#F06E00]' : ''}`} />
               <span>{tab.label}</span>
             </Link>
           );

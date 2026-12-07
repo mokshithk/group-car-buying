@@ -184,7 +184,7 @@ export function BookingPaymentPage() {
   if (isLoading) {
     return (
       <BuyerLayout>
-        <div className="py-20 text-center text-slate-400">Loading checkout...</div>
+        <div className="py-20 text-center text-[#75787B]">Loading checkout...</div>
       </BuyerLayout>
     );
   }
@@ -193,7 +193,7 @@ export function BookingPaymentPage() {
     return (
       <BuyerLayout>
         <div className="py-20 text-center space-y-3">
-          <h2 className="text-lg font-bold text-white">
+          <h2 className="text-lg font-medium text-[#101820]">
             {loadError || 'Quotation not found'}
           </h2>
           <Link to="/buyer/groups">
@@ -210,24 +210,24 @@ export function BookingPaymentPage() {
         <div>
           <Link
             to={`/buyer/groups/${group.id}/offers`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-slate-100 transition-colors mb-3"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#75787B] hover:text-[#101820] transition-colors mb-3"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Quotes
           </Link>
 
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
             Lock Quotation & Reserve Car
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#75787B] mt-1">
             Deposit is held securely until delivery. Price is legally locked.
           </p>
         </div>
 
         {/* PROMINENT MANDATORY TEST MODE BANNER (Section 2) */}
-        <div className="p-4 rounded-2xl bg-amber-500/10 border-2 border-dashed border-amber-400/40 flex items-start gap-3">
-          <Sparkles className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
-          <div className="flex-1 text-xs text-amber-100">
-            <div className="font-bold text-amber-200 uppercase tracking-wider text-[11px]">
+        <div className="p-4 rounded-none bg-[#FFF7ED] border border-dashed border-[#F06E00] flex items-start gap-3">
+          <Sparkles className="w-5 h-5 text-[#F06E00] shrink-0 mt-0.5" />
+          <div className="flex-1 text-xs text-[#9A3412]">
+            <div className="font-medium text-[#9A3412] uppercase tracking-wider text-[11px]">
               SIMULATED PAYMENT GATEWAY (TEST MODE ACTIVE)
             </div>
             <p className="mt-0.5 leading-relaxed font-medium">
@@ -237,16 +237,16 @@ export function BookingPaymentPage() {
         </div>
 
         {errorMessage && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 text-xs text-rose-200 font-medium flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-none bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#991B1B] font-medium flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" />
             <div>{errorMessage}</div>
           </div>
         )}
 
         {/* ITEMIZATION BREAKDOWN (Section 2: Showroom account vs Platform fee) */}
         <Card className="p-6">
-          <CardHeader className="pb-3 border-b border-white/[0.08]">
-            <CardTitle className="text-base text-white">
+          <CardHeader className="pb-3 border-b border-[#D9D9D6]">
+            <CardTitle className="text-base text-[#101820]">
               Payment & Fund Allocation Breakdown
             </CardTitle>
             <CardDescription>
@@ -256,43 +256,43 @@ export function BookingPaymentPage() {
           <CardContent className="space-y-3 pt-4 text-xs">
             <div className="flex justify-between items-center py-1">
               <div>
-                <span className="font-semibold text-slate-100">Dealership Booking Deposit</span>
-                <div className="text-[11px] text-slate-400">Transferred directly to showroom's merchant escrow</div>
+                <span className="font-semibold text-[#101820]">Dealership Booking Deposit</span>
+                <div className="text-[11px] text-[#75787B]">Transferred directly to showroom's merchant escrow</div>
               </div>
-              <span className="font-bold text-white text-sm">{formatINR(bookingAmount)}</span>
+              <span className="font-medium text-[#101820] text-sm">{formatINR(bookingAmount)}</span>
             </div>
 
-            <div className="flex justify-between items-center py-1 border-t border-white/[0.08]">
+            <div className="flex justify-between items-center py-1 border-t border-[#D9D9D6]">
               <div>
-                <span className="font-semibold text-slate-100">Platform Facilitation Fee</span>
-                <div className="text-[11px] text-slate-400">AutoGroup group formation & price lock service</div>
+                <span className="font-semibold text-[#101820]">Platform Facilitation Fee</span>
+                <div className="text-[11px] text-[#75787B]">AutoGroup group formation & price lock service</div>
               </div>
-              <span className="font-bold text-white text-sm">{formatINR(platformFee)}</span>
+              <span className="font-medium text-[#101820] text-sm">{formatINR(platformFee)}</span>
             </div>
 
-            <div className="pt-3 border-t-2 border-white/[0.08] flex justify-between items-center text-sm font-black text-white">
+            <div className="pt-3 border-t-2 border-[#D9D9D6] flex justify-between items-center text-sm font-medium text-[#101820]">
               <div>
                 <span>Total Payable Now:</span>
                 {totalPayable <= 10000 && (
-                  <div className="text-[10px] text-emerald-300 font-semibold uppercase">
+                  <div className="text-[10px] text-[#047857] font-semibold uppercase">
                     (Below Platform ₹10,000 Cap)
                   </div>
                 )}
               </div>
-              <span className="text-lg text-white">{formatINR(totalPayable)}</span>
+              <span className="text-lg text-[#101820]">{formatINR(totalPayable)}</span>
             </div>
 
             {/* Locked Price Summary */}
-            <div className="mt-4 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-1.5 text-[11px]">
+            <div className="mt-4 p-3.5 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-1.5 text-[11px]">
               <div className="flex justify-between">
-                <span className="text-slate-400">Locked Net On-Road Price:</span>
-                <strong className="text-white">{formatINR(quote.on_road_price)}</strong>
+                <span className="text-[#75787B]">Locked Net On-Road Price:</span>
+                <strong className="text-[#101820]">{formatINR(quote.on_road_price)}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Corporate Group Discount:</span>
-                <strong className="text-emerald-300">-{formatINR(quote.discounts)}</strong>
+                <span className="text-[#75787B]">Corporate Group Discount:</span>
+                <strong className="text-[#047857]">-{formatINR(quote.discounts)}</strong>
               </div>
-              <div className="flex justify-between text-slate-400">
+              <div className="flex justify-between text-[#75787B]">
                 <span>Balance Payable at Showroom Delivery:</span>
                 <strong>{formatINR(Math.max(0, quote.on_road_price - bookingAmount))}</strong>
               </div>
@@ -303,7 +303,7 @@ export function BookingPaymentPage() {
         {/* PAYMENT OPTIONS TABS (Simulated UPI / Card / Net Banking) */}
         <Card className="p-6">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base text-white">Select Simulated Payment Method</CardTitle>
+            <CardTitle className="text-base text-[#101820]">Select Simulated Payment Method</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <Tabs
@@ -317,25 +317,25 @@ export function BookingPaymentPage() {
             />
 
             {paymentMethod === 'UPI' && (
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] text-center space-y-2 text-xs">
-                <div className="font-semibold text-slate-100">Simulated Instant UPI Intent</div>
-                <div className="text-[11px] text-slate-400">Supports GPay, PhonePe, Paytm, BHIM</div>
-                <div className="w-32 h-32 rounded-lg bg-white border border-white/20 mx-auto flex items-center justify-center font-mono text-[11px] text-slate-800">
+              <div className="p-4 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] text-center space-y-2 text-xs">
+                <div className="font-semibold text-[#101820]">Simulated Instant UPI Intent</div>
+                <div className="text-[11px] text-[#75787B]">Supports GPay, PhonePe, Paytm, BHIM</div>
+                <div className="w-32 h-32 rounded-none bg-white border border-[#D9D9D6] mx-auto flex items-center justify-center font-mono text-[11px] text-[#53565A]">
                   [Simulated QR]
                 </div>
               </div>
             )}
 
             {paymentMethod === 'CARD' && (
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-2 text-xs text-slate-400">
-                <div className="font-semibold text-slate-100">Simulated Card Gateway</div>
+              <div className="p-4 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-2 text-xs text-[#75787B]">
+                <div className="font-semibold text-[#101820]">Simulated Card Gateway</div>
                 <p>Card entry fields simulated. No real card number required.</p>
               </div>
             )}
 
             {paymentMethod === 'NET_BANKING' && (
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-2 text-xs text-slate-400">
-                <div className="font-semibold text-slate-100">Simulated Net Banking</div>
+              <div className="p-4 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-2 text-xs text-[#75787B]">
+                <div className="font-semibold text-[#101820]">Simulated Net Banking</div>
                 <p>HDFC, SBI, ICICI, Axis simulated redirection.</p>
               </div>
             )}
@@ -343,9 +343,9 @@ export function BookingPaymentPage() {
         </Card>
 
         {/* TESTER OUTCOME CONTROLS (Success / Failed / Cancelled) */}
-        <Card className="p-6 border-white/[0.12] bg-[#0b1018]">
+        <Card className="p-6 border-2 border-[#101820] bg-white">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-bold text-white">
+            <CardTitle className="text-sm font-medium text-[#101820]">
               Tester Simulation Controls (Section 2)
             </CardTitle>
             <CardDescription className="text-xs">
@@ -363,7 +363,7 @@ export function BookingPaymentPage() {
                 isLoading={isProcessing}
                 disabled={!isQuoteBookable}
                 leftIcon={<CheckCircle2 className="w-4 h-4" />}
-                className="w-full text-xs font-bold"
+                className="w-full text-xs font-medium"
               >
                 Simulate Success
               </Button>
@@ -377,7 +377,7 @@ export function BookingPaymentPage() {
                 isLoading={isProcessing}
                 disabled={!isQuoteBookable}
                 leftIcon={<XCircle className="w-4 h-4" />}
-                className="w-full text-xs font-bold"
+                className="w-full text-xs font-medium"
               >
                 Simulate Failure
               </Button>
@@ -390,13 +390,13 @@ export function BookingPaymentPage() {
                 onClick={() => handleSimulatePayment('CANCELLED')}
                 isLoading={isProcessing}
                 disabled={!isQuoteBookable}
-                className="w-full text-xs font-bold text-slate-200"
+                className="w-full text-xs font-medium text-[#101820]"
               >
                 Simulate Cancel
               </Button>
             </div>
 
-            <div className="pt-2 text-[11px] text-slate-400 leading-relaxed space-y-1">
+            <div className="pt-2 text-[11px] text-[#75787B] leading-relaxed space-y-1">
               <div>
                 • <strong>Success:</strong> Locks price snapshot, creates booking code, and automatically removes buyer from the group.
               </div>

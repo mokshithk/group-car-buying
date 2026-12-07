@@ -63,12 +63,12 @@ export function MyGroupsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <Users className="w-5 h-5 text-slate-300" />
-              <h1 className="text-2xl font-bold tracking-tight text-white">
+              <Users className="w-5 h-5 text-[#53565A]" />
+              <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
                 My Buying Groups
               </h1>
             </div>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[#75787B] mt-1">
               Groups you have created or joined in {currentDistrict.name}.
             </p>
           </div>
@@ -88,19 +88,19 @@ export function MyGroupsPage() {
         </div>
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-2.5 text-xs text-rose-200">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+          <div className="p-4 rounded-none bg-[#FEF2F2] border border-[#FECACA] flex items-center gap-2.5 text-xs text-[#991B1B]">
+            <AlertCircle className="w-4 h-4 text-[#B91C1C] shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         {isLoading ? (
-          <div className="py-16 text-center text-slate-400">Loading your groups...</div>
+          <div className="py-16 text-center text-[#75787B]">Loading your groups...</div>
         ) : myGroups.length === 0 ? (
           <Card className="text-center py-16 p-8">
-            <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-100">You haven't joined any groups yet</h3>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1 mb-6">
+            <Users className="w-12 h-12 text-[#53565A] mx-auto mb-3" />
+            <h3 className="text-base font-medium text-[#101820]">You haven't joined any groups yet</h3>
+            <p className="text-xs text-[#75787B] max-w-sm mx-auto mt-1 mb-6">
               Join an existing group or create one to pool purchasing power with buyers in {currentDistrict.name}.
             </p>
             <div className="flex justify-center gap-3">
@@ -143,14 +143,14 @@ export function MyGroupsPage() {
                         <Badge variant="brand" size="sm">
                           {group.variant?.model?.manufacturer?.name}
                         </Badge>
-                        <h3 className="text-lg font-bold text-white">
+                        <h3 className="text-lg font-medium text-[#101820]">
                           {group.variant?.model?.name} — {group.variant?.name}
                         </h3>
                         {statusBadges[group.status] || <Badge variant="default" size="sm">{group.status}</Badge>}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
-                        <span className="font-semibold text-slate-100">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#53565A]">
+                        <span className="font-semibold text-[#101820]">
                           {activeCount} Active Member{activeCount === 1 ? '' : 's'}
                         </span>
                         <span>•</span>
@@ -160,8 +160,8 @@ export function MyGroupsPage() {
                       </div>
 
                       {isOpen && group.is_visible_to_dealers && (
-                        <div className="pt-1 text-xs text-emerald-300 font-medium flex items-center gap-1.5">
-                          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                        <div className="pt-1 text-xs text-[#047857] font-medium flex items-center gap-1.5">
+                          <ShieldCheck className="w-4 h-4 text-[#047857]" />
                           <span>Visible to authorized dealers — compare received quotations now</span>
                         </div>
                       )}

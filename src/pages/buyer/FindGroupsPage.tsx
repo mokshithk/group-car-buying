@@ -172,23 +172,23 @@ export function FindGroupsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <Compass className="w-5 h-5 text-slate-300" />
-              <h1 className="text-2xl font-bold tracking-tight text-white">
+              <Compass className="w-5 h-5 text-[#53565A]" />
+              <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
                 Find Buying Groups
               </h1>
             </div>
-            <p className="text-xs text-slate-400 mt-1">
-              Active tenders in: <strong className="text-slate-100">{currentDistrict.name} ({currentDistrict.state})</strong>
+            <p className="text-xs text-[#75787B] mt-1">
+              Active tenders in: <strong className="text-[#101820]">{currentDistrict.name} ({currentDistrict.state})</strong>
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-400 font-medium">District:</span>
+              <span className="text-xs text-[#75787B] font-medium">District:</span>
               <select
                 value={selectedDistrictId}
                 onChange={(e) => setSelectedDistrictId(e.target.value)}
-                className="text-xs font-semibold px-3 py-2 bg-[#0b1018] border border-white/[0.14] rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-white/30 [color-scheme:dark]"
+                className="text-xs font-semibold px-3 py-2 bg-white border border-[#D9D9D6] rounded-none text-[#101820] focus:outline-none focus:border-[#101820]"
               >
                 {districts.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -207,9 +207,9 @@ export function FindGroupsPage() {
         </div>
 
         {!isHomeDistrict && (
-          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-400/25 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-200">
+          <div className="p-4 rounded-none bg-[#FFF7ED] border border-[#FDBA74] flex flex-wrap items-center justify-between gap-3 text-xs text-[#9A3412]">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-amber-300 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-[#F06E00] shrink-0" />
               <span>
                 You are previewing another district. AutoGroup membership and joining are restricted to your registered home district.
               </span>
@@ -227,22 +227,22 @@ export function FindGroupsPage() {
         )}
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-2.5 text-xs text-rose-200">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+          <div className="p-4 rounded-none bg-[#FEF2F2] border border-[#FECACA] flex items-center gap-2.5 text-xs text-[#991B1B]">
+            <AlertCircle className="w-4 h-4 text-[#B91C1C] shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         {/* Group Listing */}
         {isLoading ? (
-          <div className="py-16 text-center text-slate-400">Loading district groups...</div>
+          <div className="py-16 text-center text-[#75787B]">Loading district groups...</div>
         ) : groups.length === 0 ? (
           <Card className="text-center py-16 p-8">
-            <Compass className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-100">
+            <Compass className="w-12 h-12 text-[#53565A] mx-auto mb-3" />
+            <h3 className="text-base font-medium text-[#101820]">
               No active groups found in {currentDistrict.name}
             </h3>
-            <p className="text-xs text-slate-400 max-w-md mx-auto mt-1 mb-6">
+            <p className="text-xs text-[#75787B] max-w-md mx-auto mt-1 mb-6">
               Be the first to start a group for your desired car model and invite friends or local buyers to join.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -279,12 +279,12 @@ export function FindGroupsPage() {
                         <Badge variant="brand" size="sm">
                           {group.variant?.model?.manufacturer?.name || 'Manufacturer'}
                         </Badge>
-                        <h3 className="text-lg font-bold text-white">
+                        <h3 className="text-lg font-medium text-[#101820]">
                           {group.variant?.model?.name} — {group.variant?.name}
                         </h3>
                         {isTargetReached && (
                           <Badge variant="milestone" size="sm">
-                            <Sparkles className="w-3 h-3 text-slate-300 mr-1" />
+                            <Sparkles className="w-3 h-3 text-[#53565A] mr-1" />
                             Strong Group ({activeCount}/{group.target_members})
                           </Badge>
                         )}
@@ -300,9 +300,9 @@ export function FindGroupsPage() {
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
-                        <span className="flex items-center gap-1 font-semibold text-slate-100">
-                          <Users className="w-4 h-4 text-slate-300" />
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#53565A]">
+                        <span className="flex items-center gap-1 font-semibold text-[#101820]">
+                          <Users className="w-4 h-4 text-[#53565A]" />
                           {activeCount} Active Member{activeCount === 1 ? '' : 's'}
                         </span>
                         <span>•</span>
@@ -312,7 +312,7 @@ export function FindGroupsPage() {
                         <span>•</span>
                         <span>
                           Indicative Ex-Showroom:{' '}
-                          <strong className="text-white">
+                          <strong className="text-[#101820]">
                             {formatINR(group.variant?.ex_showroom_price)}
                           </strong>
                         </span>
@@ -323,13 +323,13 @@ export function FindGroupsPage() {
                         {group.is_visible_to_dealers ||
                         activeCount >= visibilityThreshold ||
                         (activeCount === 2 && daysInfo.isVisible) ? (
-                          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-400/25">
-                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#047857] bg-[#ECFDF5] px-2.5 py-1 border border-[#A7F3D0]">
+                            <ShieldCheck className="w-3.5 h-3.5 text-[#047857]" />
                             Visible to Authorized Dealerships for Quotations
                           </div>
                         ) : (
-                          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-200/85 bg-amber-500/10 px-2.5 py-1 rounded-md border border-amber-400/25">
-                            <Clock className="w-3.5 h-3.5 text-amber-300" />
+                          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#9A3412] bg-[#FFF7ED] px-2.5 py-1 rounded-none border border-[#FDBA74]">
+                            <Clock className="w-3.5 h-3.5 text-[#F06E00]" />
                             {activeCount === 2 ? (
                               <span>
                                 Becomes visible to dealers in{' '}
@@ -399,31 +399,31 @@ export function FindGroupsPage() {
         >
           {selectedGroupToJoin && (
             <div className="space-y-4 pt-2">
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-1.5 text-xs">
-                <div className="font-bold text-white text-sm">
+              <div className="p-4 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-1.5 text-xs">
+                <div className="font-medium text-[#101820] text-sm">
                   {selectedGroupToJoin.variant?.model?.name} — {selectedGroupToJoin.variant?.name}
                 </div>
-                <div className="text-slate-300">
+                <div className="text-[#53565A]">
                   District: {currentDistrict.name} ({currentDistrict.state})
                 </div>
-                <div className="text-slate-300">
+                <div className="text-[#53565A]">
                   Current Members: {selectedGroupToJoin.member_count ?? 0}
                 </div>
               </div>
 
               {/* Mandatory Notice */}
-              <div className="p-4 rounded-xl bg-white/[0.04] border border-white/[0.12] space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-white">
-                  <ShieldCheck className="w-4 h-4 text-slate-300 shrink-0" />
+              <div className="p-4 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-2">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#101820]">
+                  <ShieldCheck className="w-4 h-4 text-[#53565A] shrink-0" />
                   <span>Joining does not oblige you to buy</span>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-[#53565A] leading-relaxed">
                   Joining a group simply pools interest so authorized showrooms submit competitive quotes. You can leave the group at any time before booking without any fee or penalty.
                 </p>
               </div>
 
-              <div className="text-[11px] text-slate-400 leading-relaxed">
-                <AlertCircle className="w-3.5 h-3.5 text-slate-400 inline mr-1" />
+              <div className="text-[11px] text-[#75787B] leading-relaxed">
+                <AlertCircle className="w-3.5 h-3.5 text-[#75787B] inline mr-1" />
                 Your name will be visible to fellow group members as First Name + Last Initial only (e.g., "Rahul S."). Showrooms will never see your phone or email until you choose to express interest or book.
               </div>
             </div>

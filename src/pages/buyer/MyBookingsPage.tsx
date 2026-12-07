@@ -225,30 +225,30 @@ export function MyBookingsPage() {
       <div className="space-y-6">
         <div>
           <div className="flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-slate-300" />
-            <h1 className="text-2xl font-bold tracking-tight text-white">
+            <ShoppingBag className="w-5 h-5 text-[#53565A]" />
+            <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
               My Locked Bookings
             </h1>
           </div>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#75787B] mt-1">
             Track active reservations, locked price vouchers, delivery confirmation, and cancellation terms.
           </p>
         </div>
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-2.5 text-xs text-rose-200">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+          <div className="p-4 rounded-none bg-[#FEF2F2] border border-[#FECACA] flex items-center gap-2.5 text-xs text-[#991B1B]">
+            <AlertCircle className="w-4 h-4 text-[#B91C1C] shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         {isLoading ? (
-          <div className="py-16 text-center text-slate-400">Loading bookings...</div>
+          <div className="py-16 text-center text-[#75787B]">Loading bookings...</div>
         ) : bookings.length === 0 ? (
           <Card className="text-center py-16 p-8">
-            <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-100">No vehicle bookings yet</h3>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1 mb-6">
+            <ShoppingBag className="w-12 h-12 text-[#53565A] mx-auto mb-3" />
+            <h3 className="text-base font-medium text-[#101820]">No vehicle bookings yet</h3>
+            <p className="text-xs text-[#75787B] max-w-sm mx-auto mt-1 mb-6">
               When a buying group receives competitive quotations, tap "Book Now" to lock your on-road price.
             </p>
             <Link to="/buyer/groups/find">
@@ -268,13 +268,13 @@ export function MyBookingsPage() {
                 <Card key={booking.id} className="p-6">
                   <div className="space-y-4">
                     {/* Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D9D9D6]">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-slate-400 uppercase">
+                          <span className="font-mono text-xs font-medium text-[#75787B] uppercase">
                             Booking Code:
                           </span>
-                          <span className="font-mono text-sm font-black text-white bg-white/[0.08] px-2 py-0.5 rounded border border-white/[0.14]">
+                          <span className="font-mono text-sm font-medium text-[#101820] bg-[#F2F1F1] px-2 py-0.5 border border-[#D9D9D6]">
                             {booking.booking_code}
                           </span>
                           {booking.status === 'PENDING' && (
@@ -294,14 +294,14 @@ export function MyBookingsPage() {
                             <Badge variant="default" size="sm">Refunded</Badge>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-1">
+                        <div className="text-[11px] text-[#75787B] mt-1">
                           Booked on {formatDateTime(booking.created_at)}
                         </div>
                       </div>
 
                       <div className="text-right">
-                        <div className="text-xs text-slate-400">Locked Net On-Road Price</div>
-                        <div className="text-xl font-black text-white">
+                        <div className="text-xs text-[#75787B]">Locked Net On-Road Price</div>
+                        <div className="text-xl font-medium text-[#101820]">
                           {formatINR(snap.on_road_price)}
                         </div>
                       </div>
@@ -310,36 +310,36 @@ export function MyBookingsPage() {
                     {/* Snapshot Details */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                       <div className="space-y-1.5">
-                        <div className="font-bold text-white text-sm">
+                        <div className="font-medium text-[#101820] text-sm">
                           {snap.manufacturer_name} {snap.model_name} — {snap.variant_name}
                         </div>
-                        <div className="flex items-center gap-1.5 text-slate-300">
-                          <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                        <div className="flex items-center gap-1.5 text-[#53565A]">
+                          <Building2 className="w-3.5 h-3.5 text-[#75787B]" />
                           <span>Showroom: <strong>{snap.dealer_name}</strong></span>
                         </div>
-                        <div className="text-slate-400">
-                          Corporate Group Discount: <strong className="text-emerald-300">-{formatINR(snap.discounts)}</strong>
+                        <div className="text-[#75787B]">
+                          Corporate Group Discount: <strong className="text-[#047857]">-{formatINR(snap.discounts)}</strong>
                         </div>
                       </div>
 
-                      <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-1">
+                      <div className="p-3.5 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-1">
                         <div className="flex justify-between">
-                          <span className="text-slate-400">Booking Amount Paid:</span>
-                          <span className="font-bold text-white">{formatINR(booking.booking_amount)}</span>
+                          <span className="text-[#75787B]">Booking Amount Paid:</span>
+                          <span className="font-medium text-[#101820]">{formatINR(booking.booking_amount)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-400">Platform Service Fee:</span>
-                          <span className="font-semibold text-slate-200">{formatINR(booking.platform_fee)}</span>
+                          <span className="text-[#75787B]">Platform Service Fee:</span>
+                          <span className="font-semibold text-[#101820]">{formatINR(booking.platform_fee)}</span>
                         </div>
-                        <div className="flex justify-between pt-1 border-t border-white/[0.08] font-bold">
+                        <div className="flex justify-between pt-1 border-t border-[#D9D9D6] font-medium">
                           <span>Balance Due at Delivery:</span>
-                          <span className="text-white">{formatINR(snap.on_road_price - booking.booking_amount)}</span>
+                          <span className="text-[#101820]">{formatINR(snap.on_road_price - booking.booking_amount)}</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Actions Row */}
-                    <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+                    <div className="pt-3 border-t border-[#D9D9D6] flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         {isPaid && (
                           <Button
@@ -368,7 +368,7 @@ export function MyBookingsPage() {
                           variant="ghost"
                           size="sm"
                           onClick={() => setReportBookingTarget(booking)}
-                          className="text-slate-400 hover:text-rose-300"
+                          className="text-[#75787B] hover:text-[#991B1B]"
                           leftIcon={<Flag className="w-3.5 h-3.5" />}
                         >
                           Report Dealer
@@ -381,7 +381,7 @@ export function MyBookingsPage() {
                           variant="outline"
                           size="sm"
                           onClick={() => setCancelBookingTarget(booking)}
-                          className="text-rose-300 border-rose-400/30 hover:bg-rose-500/10"
+                          className="text-[#991B1B] border-[#FECACA] hover:bg-[#FEF2F2]"
                           leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
                         >
                           Cancel Booking & Refund Preview
@@ -424,34 +424,34 @@ export function MyBookingsPage() {
         >
           {cancelBookingTarget && cancelPreview && (
             <div className="space-y-4 pt-2 text-xs">
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-2">
-                <div className="font-bold text-white text-sm">
+              <div className="p-4 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-2">
+                <div className="font-medium text-[#101820] text-sm">
                   Cancellation Refund Math (Buyer Cancellation Rule)
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-300">Booking Amount Paid:</span>
-                  <span className="font-semibold text-white">
+                  <span className="text-[#53565A]">Booking Amount Paid:</span>
+                  <span className="font-semibold text-[#101820]">
                     {formatINR(cancelBookingTarget.booking_amount)}
                   </span>
                 </div>
-                <div className="flex justify-between text-rose-400 font-semibold">
+                <div className="flex justify-between text-[#B91C1C] font-semibold">
                   <span>Showroom Retention ({retentionPercent}% Policy):</span>
                   <span>-{formatINR(cancelPreview.retainedAmount)}</span>
                 </div>
-                <div className="flex justify-between text-slate-400">
+                <div className="flex justify-between text-[#75787B]">
                   <span>Platform Fee (Non-refundable on buyer cancel):</span>
                   <span>{formatINR(cancelBookingTarget.platform_fee)}</span>
                 </div>
-                <div className="pt-2 border-t border-white/[0.08] flex justify-between font-bold text-emerald-300 text-sm">
+                <div className="pt-2 border-t border-[#D9D9D6] flex justify-between font-medium text-[#047857] text-sm">
                   <span>Net Amount Refunded to Your Account:</span>
                   <span>{formatINR(cancelPreview.refundAmount)}</span>
                 </div>
               </div>
 
               {/* Cancel and Switch Comparison (Section 2) */}
-              <div className="p-4 rounded-xl bg-white/[0.04] border border-white/[0.12] space-y-2 text-slate-300">
-                <div className="font-bold text-white flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-slate-200" />
+              <div className="p-4 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-2 text-[#53565A]">
+                <div className="font-medium text-[#101820] flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#101820]" />
                   <span>Thinking of switching dealers?</span>
                 </div>
                 <p className="leading-relaxed">
@@ -459,7 +459,7 @@ export function MyBookingsPage() {
                 </p>
               </div>
 
-              <div className="text-[11px] text-slate-400 leading-relaxed">
+              <div className="text-[11px] text-[#75787B] leading-relaxed">
                 If the dealership is at fault (e.g. refused to honor the locked price or failed delivery), report them below to receive 100% refund of booking amount{refundFeeOnDealerFault ? ' plus platform fee' : ''}.
               </div>
             </div>
@@ -475,7 +475,7 @@ export function MyBookingsPage() {
         >
           <form onSubmit={handleSubmitRating} className="space-y-4 pt-2 text-xs">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-200 mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#101820] mb-2">
                 Overall Experience Rating
               </label>
               <div className="flex items-center gap-2">
@@ -490,7 +490,7 @@ export function MyBookingsPage() {
                       className={`w-7 h-7 ${
                         star <= starRating
                           ? 'fill-amber-400 text-amber-500'
-                          : 'text-slate-300'
+                          : 'text-[#53565A]'
                       }`}
                     />
                   </button>
@@ -526,13 +526,13 @@ export function MyBookingsPage() {
         >
           <form onSubmit={handleSubmitReport} className="space-y-4 pt-2 text-xs">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#101820] mb-1.5">
                 Violation Reason
               </label>
               <select
                 value={reportReason}
                 onChange={(e) => setReportReason(e.target.value)}
-                className="w-full rounded-xl bg-[#05070b] border border-white/[0.14] p-2.5 text-xs text-white focus:outline-none focus:border-white/40 [color-scheme:dark]"
+                className="w-full rounded-none bg-white border border-[#D9D9D6] p-2.5 text-xs text-[#101820] focus:outline-none focus:border-[#101820]"
               >
                 <option value="did_not_honor_price">Dealership did not honor locked on-road price</option>
                 <option value="unauthorized_charges">Demanded extra mandatory charges or accessories</option>
@@ -549,7 +549,7 @@ export function MyBookingsPage() {
               onChange={(e) => setReportDetails(e.target.value)}
             />
 
-            <div className="p-3 bg-rose-500/10 rounded-xl border border-rose-400/25 text-rose-200 text-[11px] leading-relaxed">
+            <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-[11px] leading-relaxed">
               If dealer fault is confirmed (changing locked price), AutoGroup enforces <strong>100% refund of booking deposit plus platform fee</strong>.
             </div>
 
