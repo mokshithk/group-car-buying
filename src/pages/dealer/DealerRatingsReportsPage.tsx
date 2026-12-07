@@ -71,40 +71,40 @@ export function DealerRatingsReportsPage() {
         <div>
           <div className="flex items-center gap-2">
             <Star className="w-5 h-5 text-amber-500 fill-amber-400" />
-            <h1 className="text-2xl font-bold tracking-tight text-white">
+            <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
               Customer Ratings & Showroom Compliance
             </h1>
           </div>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#75787B] mt-1">
             Read-only feedback from verified customers who completed vehicle deliveries at your dealership.
           </p>
         </div>
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-2.5 text-xs text-rose-200">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+          <div className="p-4 rounded-none bg-[#FEF2F2] border border-[#FECACA] flex items-center gap-2.5 text-xs text-[#991B1B]">
+            <AlertCircle className="w-4 h-4 text-[#B91C1C] shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         {/* Rating summary banner */}
-        <div className="p-6 rounded-2xl bg-[#0b1018] border border-white/[0.08] shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-6 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="text-4xl font-black text-white tabular-nums">{averageRating}</div>
+            <div className="text-4xl font-medium text-[#101820] tabular-nums">{averageRating}</div>
             <div>
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <Star
                     key={s}
                     className={`w-4 h-4 ${
-                      ratings.length > 0 && s <= Math.round(Number(averageRating))
-                        ? 'fill-amber-400 text-amber-500'
-                        : 'text-slate-200'
-                    }`}
+ ratings.length > 0 && s <= Math.round(Number(averageRating))
+ ? 'fill-amber-400 text-amber-500'
+ : 'text-[#D9D9D6]'
+ }`}
                   />
                 ))}
               </div>
-              <div className="text-xs text-slate-400 mt-0.5">
+              <div className="text-xs text-[#75787B] mt-0.5">
                 Based on {ratings.length} verified deliveries
               </div>
             </div>
@@ -118,18 +118,18 @@ export function DealerRatingsReportsPage() {
 
         {isLoading ? (
           <div className="py-12 flex justify-center">
-            <Loader2 className="w-6 h-6 text-slate-300 animate-spin" />
+            <Loader2 className="w-6 h-6 text-[#53565A] animate-spin" />
           </div>
         ) : (
           <>
             {/* Ratings list */}
             <div className="space-y-3">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">
+              <h2 className="text-sm font-medium uppercase tracking-wider text-[#75787B]">
                 Delivered Customer Reviews ({ratings.length})
               </h2>
 
               {ratings.length === 0 ? (
-                <Card className="p-6 text-center text-xs text-slate-400 bg-white/[0.03]">
+                <Card className="p-6 text-center text-xs text-[#75787B] bg-[#F2F1F1]">
                   No verified buyer reviews published yet.
                 </Card>
               ) : (
@@ -142,16 +142,16 @@ export function DealerRatingsReportsPage() {
                             <Star
                               key={star}
                               className={`w-3.5 h-3.5 ${
-                                star <= r.rating ? 'fill-amber-400 text-amber-500' : 'text-slate-200'
-                              }`}
+ star <= r.rating ? 'fill-amber-400 text-amber-500' : 'text-[#D9D9D6]'
+ }`}
                             />
                           ))}
                         </div>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-[#75787B]">
                           {new Date(r.created_at).toLocaleDateString()}
                         </span>
                       </div>
-                      {r.review && <p className="text-xs text-slate-200 leading-relaxed">{r.review}</p>}
+                      {r.review && <p className="text-xs text-[#101820] leading-relaxed">{r.review}</p>}
                     </Card>
                   ))}
                 </div>
@@ -159,29 +159,29 @@ export function DealerRatingsReportsPage() {
             </div>
 
             {/* Compliance Reports (Read-only) */}
-            <div className="space-y-3 pt-4 border-t border-white/[0.08]">
+            <div className="space-y-3 pt-4 border-t border-[#D9D9D6]">
               <div className="flex items-center gap-2">
-                <Flag className="w-4 h-4 text-slate-400" />
-                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">
+                <Flag className="w-4 h-4 text-[#75787B]" />
+                <h2 className="text-sm font-medium uppercase tracking-wider text-[#75787B]">
                   Pricing Dispute Reports ({reports.length})
                 </h2>
               </div>
 
               {reports.length === 0 ? (
-                <Card className="p-6 text-center text-xs text-slate-400 bg-white/[0.03]">
+                <Card className="p-6 text-center text-xs text-[#75787B] bg-[#F2F1F1]">
                   No pricing or honor reports logged against this showroom. Full integrity record maintained.
                 </Card>
               ) : (
                 <div className="space-y-3">
                   {reports.map((rep) => (
-                    <Card key={rep.id} className="p-4 border-rose-400/25 bg-rose-500/[0.04] text-xs space-y-1.5">
+                    <Card key={rep.id} className="p-4 border-[#FECACA] bg-[#FEF2F2] text-xs space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-rose-200">Dispute: {rep.reason}</span>
+                        <span className="font-medium text-[#991B1B]">Dispute: {rep.reason}</span>
                         <Badge variant="danger" size="sm">
                           {(rep as Report & { status?: string }).status || 'OPEN'}
                         </Badge>
                       </div>
-                      <p className="text-slate-300">{rep.details}</p>
+                      <p className="text-[#53565A]">{rep.details}</p>
                     </Card>
                   ))}
                 </div>

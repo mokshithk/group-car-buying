@@ -344,7 +344,7 @@ test.describe('Group Car Buying Platform E2E Suite', () => {
     // Type strong password
     await passwordInput.fill('SecurePass123!');
     // Green indicators should be active
-    await expect(page.locator('.text-emerald-400').first()).toBeVisible();
+    await expect(page.locator('.text-emerald-700').first()).toBeVisible();
   });
 
   test('12. Forgot password shows unregistered email error with link to register', async ({ page }) => {

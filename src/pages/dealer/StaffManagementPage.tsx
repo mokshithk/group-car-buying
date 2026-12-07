@@ -144,12 +144,12 @@ export function StaffManagementPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <UserCheck className="w-5 h-5 text-slate-300" />
-              <h1 className="text-2xl font-bold tracking-tight text-white">
+              <UserCheck className="w-5 h-5 text-[#53565A]" />
+              <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
                 Staff & User Permissions
               </h1>
             </div>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[#75787B] mt-1">
               Manage authorized sales executives and showroom owners linked to {dealership?.name || 'your dealership'}.
             </p>
           </div>
@@ -167,22 +167,22 @@ export function StaffManagementPage() {
         </div>
 
         {!isOwner && (
-          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-400/25 flex items-center gap-2.5 text-xs text-amber-200">
-            <AlertCircle className="w-4 h-4 text-amber-300 shrink-0" />
+          <div className="p-4 rounded-none bg-[#FFF7ED] border border-[#FDBA74] flex items-center gap-2.5 text-xs text-[#C2410C]">
+            <AlertCircle className="w-4 h-4 text-[#C2410C] shrink-0" />
             <span>Only the dealership owner can add or remove showroom staff permissions.</span>
           </div>
         )}
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-2.5 text-xs text-rose-200">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+          <div className="p-4 rounded-none bg-[#FEF2F2] border border-[#FECACA] flex items-center gap-2.5 text-xs text-[#991B1B]">
+            <AlertCircle className="w-4 h-4 text-[#B91C1C] shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         <Card>
-          <CardHeader className="pb-3 border-b border-white/[0.08]">
-            <CardTitle className="text-base text-white">
+          <CardHeader className="pb-3 border-b border-[#D9D9D6]">
+            <CardTitle className="text-base text-[#101820]">
               Showroom Personnel ({staffList.length})
             </CardTitle>
             <CardDescription>
@@ -191,21 +191,21 @@ export function StaffManagementPage() {
           </CardHeader>
           <CardContent className="p-0">
             {isLoading ? (
-              <div className="p-8 text-center text-xs text-slate-400">Loading showroom personnel...</div>
+              <div className="p-8 text-center text-xs text-[#75787B]">Loading showroom personnel...</div>
             ) : staffList.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400">
+              <div className="p-8 text-center text-xs text-[#75787B]">
                 No linked personnel records found.
               </div>
             ) : (
-              <div className="divide-y divide-white/[0.06]">
+              <div className="divide-y divide-[#D9D9D6]">
                 {staffList.map((member) => (
                   <div key={member.id} className="p-4 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-white/[0.08] border border-white/[0.14] flex items-center justify-center font-bold text-slate-200">
+                      <div className="w-9 h-9 rounded-full bg-[#F2F1F1] border border-[#D9D9D6] flex items-center justify-center font-medium text-[#101820]">
                         {(member.full_name || member.email || 'U').charAt(0).toUpperCase()}
                       </div>
                       <div>
-                        <div className="font-bold text-white flex flex-wrap items-center gap-2">
+                        <div className="font-medium text-[#101820] flex flex-wrap items-center gap-2">
                           <span>{member.full_name || 'Team Member'}</span>
                           {member.role === 'owner' ? (
                             <Badge variant="brand" size="sm">Showroom Owner</Badge>
@@ -216,7 +216,7 @@ export function StaffManagementPage() {
                             <Badge variant="success" size="sm">You</Badge>
                           )}
                         </div>
-                        <div className="text-slate-400 text-[11px] mt-0.5">
+                        <div className="text-[#75787B] text-[11px] mt-0.5">
                           {member.email} · Added {formatDate(member.created_at)}
                         </div>
                       </div>
@@ -226,7 +226,7 @@ export function StaffManagementPage() {
                       <button
                         type="button"
                         onClick={() => handleRemoveStaff(member)}
-                        className="p-2 text-slate-400 hover:text-rose-300 rounded-lg hover:bg-rose-500/10 transition-colors"
+                        className="p-2 text-[#75787B] hover:text-[#B91C1C] rounded-none hover:bg-[#FEF2F2] transition-colors"
                         title="Remove staff member"
                       >
                         <Trash2 className="w-4 h-4" />

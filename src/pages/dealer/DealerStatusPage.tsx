@@ -62,32 +62,32 @@ export function DealerStatusPage() {
   const isSuspended = status === 'SUSPENDED';
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#05070b] text-slate-100 px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[#F2F1F1] text-[#101820] px-4 py-12">
       <div className="w-full max-w-lg">
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-white text-slate-950 flex items-center justify-center shadow-sm">
-              <Building2 className="w-5 h-5 text-slate-950" />
+            <div className="w-10 h-10 rounded-none bg-[#101820] text-white flex items-center justify-center">
+              <Building2 className="w-5 h-5 text-white" />
             </div>
-            <span className="text-2xl font-bold tracking-tight text-white">
-              Auto<span className="text-slate-300">Group</span> <span className="text-xs bg-white/[0.08] border border-white/[0.12] text-slate-300 px-2 py-0.5 rounded-md font-mono">DEALER</span>
+            <span className="text-2xl font-medium tracking-tight text-[#101820]">
+              Auto<span className="text-[#53565A]">Group</span> <span className="text-[11px] bg-white border border-[#D9D9D6] text-[#101820] px-2 py-0.5 rounded-none font-mono uppercase tracking-wider">DEALER</span>
             </span>
           </Link>
         </div>
 
-        <Card className="shadow-2xl border-white/[0.08] text-center">
+        <Card className="border-[#D9D9D6] text-center">
           <CardHeader className="pb-4 items-center">
-            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-3 border shadow-sm ${
-              isRejected ? 'bg-rose-500/10 border-rose-400/25 text-rose-300' : 'bg-amber-500/10 border-amber-400/25 text-amber-300'
-            }`}>
+            <div className={`w-16 h-16 rounded-none flex items-center justify-center mx-auto mb-3 border ${
+ isRejected ? 'bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]' : 'bg-[#FFF7ED] border-[#FDBA74] text-[#C2410C]'
+ }`}>
               {isRejected ? <XCircle className="w-8 h-8" /> : <AlertTriangle className="w-8 h-8" />}
             </div>
 
-            <CardTitle className="text-xl text-white">
+            <CardTitle className="text-xl text-[#101820]">
               {isRejected ? 'Dealership Application Rejected' : isSuspended ? 'Dealership Account Suspended' : 'Account Under Review'}
             </CardTitle>
 
-            <CardDescription className="text-sm font-medium text-slate-300 max-w-sm mx-auto leading-relaxed mt-1">
+            <CardDescription className="text-sm font-medium text-[#53565A] max-w-sm mx-auto leading-relaxed mt-1">
               {isRejected
                 ? 'Your dealership registration could not be verified by AutoGroup administration.'
                 : 'Your dealership account has been temporarily suspended from bidding on group tenders.'}
@@ -97,11 +97,11 @@ export function DealerStatusPage() {
           <CardContent className="space-y-6 pt-0 text-left">
             {/* Rejection Details Box */}
             {isRejected && (
-              <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 space-y-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-rose-200 block">
+              <div className="p-4 rounded-none bg-[#FEF2F2] border border-[#FECACA] space-y-2">
+                <span className="text-xs uppercase tracking-wider font-medium text-[#991B1B] block">
                   Rejection Reason:
                 </span>
-                <p className="text-xs text-rose-200 leading-relaxed font-medium">
+                <p className="text-xs text-[#991B1B] leading-relaxed font-medium">
                   {dealership?.rejection_reason || 'Documentation did not meet verification standards or dealership credentials could not be corroborated.'}
                 </p>
               </div>
@@ -109,11 +109,11 @@ export function DealerStatusPage() {
 
             {/* Suspended Details Box */}
             {isSuspended && (
-              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-400/25 space-y-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-amber-200 block">
+              <div className="p-4 rounded-none bg-[#FFF7ED] border border-[#FDBA74] space-y-2">
+                <span className="text-xs uppercase tracking-wider font-medium text-[#C2410C] block">
                   Suspension Notice:
                 </span>
-                <p className="text-xs text-amber-200/85 leading-relaxed font-medium">
+                <p className="text-xs text-[#C2410C] leading-relaxed font-medium">
                   {dealership?.suspension_reason ||
                     'Access to live buyer groups and quotation submission is temporarily paused pending administrative review.'}
                 </p>
@@ -121,23 +121,23 @@ export function DealerStatusPage() {
             )}
 
             {/* Dealership Details */}
-            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] space-y-2.5 text-xs">
+            <div className="p-4 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-2.5 text-xs">
               <div className="flex justify-between">
-                <span className="text-slate-400">Showroom Name:</span>
-                <span className="font-semibold text-white">{dealership?.name || 'Your Dealership'}</span>
+                <span className="text-[#75787B]">Showroom Name:</span>
+                <span className="font-semibold text-[#101820]">{dealership?.name || 'Your Dealership'}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">GSTIN:</span>
-                <span className="font-mono font-semibold text-white">{dealership?.gst_number || 'N/A'}</span>
+                <span className="text-[#75787B]">GSTIN:</span>
+                <span className="font-mono font-semibold text-[#101820]">{dealership?.gst_number || 'N/A'}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Official Contact:</span>
-                <span className="text-white">{dealership?.contact_email || user?.email}</span>
+                <span className="text-[#75787B]">Official Contact:</span>
+                <span className="text-[#101820]">{dealership?.contact_email || user?.email}</span>
               </div>
             </div>
 
-            <div className="p-3 bg-white/[0.03] rounded-xl border border-white/[0.08] text-xs text-slate-300 flex items-center gap-2">
-              <Mail className="w-4 h-4 text-slate-400 shrink-0" />
+            <div className="p-3 bg-[#F2F1F1] rounded-none border border-[#D9D9D6] text-xs text-[#53565A] flex items-center gap-2">
+              <Mail className="w-4 h-4 text-[#75787B] shrink-0" />
               <span>Questions? Contact platform compliance at <strong>support@autogroup.in</strong></span>
             </div>
 

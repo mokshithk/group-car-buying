@@ -237,7 +237,7 @@ export function SubmitQuotePage() {
   if (isLoading) {
     return (
       <DealerLayout>
-        <div className="py-20 text-center text-slate-400">Loading tender quotation editor...</div>
+        <div className="py-20 text-center text-[#75787B]">Loading tender quotation editor...</div>
       </DealerLayout>
     );
   }
@@ -246,8 +246,8 @@ export function SubmitQuotePage() {
     return (
       <DealerLayout>
         <div className="py-20 text-center space-y-3">
-          <AlertCircle className="w-8 h-8 text-rose-400 mx-auto" />
-          <h2 className="text-lg font-bold text-white">
+          <AlertCircle className="w-8 h-8 text-[#B91C1C] mx-auto" />
+          <h2 className="text-lg font-medium text-[#101820]">
             {loadError || 'Group tender not found'}
           </h2>
           <Link to="/dealer/groups">
@@ -264,53 +264,53 @@ export function SubmitQuotePage() {
         <div>
           <Link
             to={`/dealer/groups/${group.id}`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-slate-100 transition-colors mb-3"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#75787B] hover:text-[#101820] transition-colors mb-3"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Group Tender
           </Link>
 
           <div className="flex items-center gap-2">
-            <Tag className="w-5 h-5 text-slate-300" />
-            <h1 className="text-2xl font-bold tracking-tight text-white">
+            <Tag className="w-5 h-5 text-[#53565A]" />
+            <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
               Submit / Revise Quotation
             </h1>
           </div>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#75787B] mt-1">
             Vehicle: <strong>{group.variant?.model?.name} {group.variant?.name}</strong> · District: {group.district?.name}
           </p>
         </div>
 
         {/* LIVE COMPETITOR BENCHMARK & RANKING (Section 3: "you are currently #2 of 4") */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-[#111827] to-[#0b1018] border border-white/[0.12] text-white flex items-center justify-between shadow-2xl">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-black text-sm">
+        <div className="p-5 rounded-none bg-[#101820] border border-[#101820] text-white flex items-center justify-between">
+          <div className="flex items-center gap-3.5">
+            <div className="w-9 h-9 rounded-none bg-[#F06E00] text-white flex items-center justify-center font-medium text-sm">
               #{myProjectedRank}
             </div>
             <div>
-              <div className="text-xs font-bold text-amber-300 uppercase tracking-wider">
+              <div className="text-[11px] font-medium text-[#F06E00] uppercase tracking-[0.12em]">
                 Live Competitive Projection
               </div>
-              <div className="text-sm font-bold text-white">
+              <div className="text-sm font-medium text-white">
                 This quote will rank #{myProjectedRank} of {allPricesWithOurs.length} complete showroom quotes
               </div>
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[10px] text-slate-400 uppercase">Projected Net On-Road</div>
-            <div className="text-base font-black text-emerald-400">{formatINR(computedOnRoad)}</div>
+            <div className="text-[10px] text-[#101820]/65 uppercase tracking-wider">Projected Net On-Road</div>
+            <div className="text-base font-medium text-emerald-400 tabular-nums">{formatINR(computedOnRoad)}</div>
           </div>
         </div>
 
         {submitError && (
-          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-400/25 text-xs text-rose-200 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+          <div className="p-3.5 rounded-none bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#991B1B] flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-[#B91C1C] shrink-0" />
             <span>{submitError}</span>
           </div>
         )}
 
         {(isDeactivatedQuote || isGroupClosed) && (
-          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-200 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0" />
+          <div className="p-3.5 rounded-none bg-[#FFF7ED] border border-[#FDBA74] text-xs text-[#C2410C] flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-[#C2410C] shrink-0" />
             <span>
               {isDeactivatedQuote
                 ? 'This quotation has been deactivated by platform administrators and is read-only.'
@@ -321,8 +321,8 @@ export function SubmitQuotePage() {
 
         {/* INCOMPLETE QUOTE WARNING (Section 2 & 3: missing components excluded from best price) */}
         {isIncomplete && (
-          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-200 flex items-start gap-2.5">
-            <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-none bg-[#FFF7ED] border border-[#FDBA74] text-xs text-[#C2410C] flex items-start gap-2.5">
+            <AlertTriangle className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
             <div>
               <strong>Missing Component Notice:</strong> Insurance or Registration fee is set to ₹0. <strong>Incomplete quotations are strictly excluded from buyer "Lowest Price" badges and savings calculations!</strong> Please provide all mandatory line items.
             </div>
@@ -332,8 +332,8 @@ export function SubmitQuotePage() {
         {/* QUOTATION INPUT FORM */}
         <form onSubmit={handleSubmit} className="space-y-6">
           <Card className="p-6 space-y-4">
-            <CardHeader className="p-0 pb-3 border-b border-white/[0.08]">
-              <CardTitle className="text-base text-white">Itemized Cost Components</CardTitle>
+            <CardHeader className="p-0 pb-3 border-b border-[#D9D9D6]">
+              <CardTitle className="text-base text-[#101820]">Itemized Cost Components</CardTitle>
               <CardDescription>
                 Provide all statutory and promotional components for on-road calculation.
               </CardDescription>
@@ -397,9 +397,9 @@ export function SubmitQuotePage() {
                   onChange={(e) => setValidityDays(Number(e.target.value))}
                 />
 
-                <div className="p-3 bg-white/[0.03] rounded-xl border border-white/[0.08] text-xs flex flex-col justify-center">
-                  <span className="text-slate-400 font-semibold">Net Calculated On-Road:</span>
-                  <span className="text-lg font-black text-white">{formatINR(computedOnRoad)}</span>
+                <div className="p-3 bg-[#F2F1F1] rounded-none border border-[#D9D9D6] text-xs flex flex-col justify-center">
+                  <span className="text-[#75787B] font-semibold">Net Calculated On-Road:</span>
+                  <span className="text-lg font-medium text-[#101820]">{formatINR(computedOnRoad)}</span>
                 </div>
               </div>
 
@@ -411,13 +411,13 @@ export function SubmitQuotePage() {
               />
 
               {/* Optional itemized accessories / line items */}
-              <div className="pt-3 border-t border-white/[0.08] space-y-2.5">
+              <div className="pt-3 border-t border-[#D9D9D6] space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-semibold text-slate-100">
+                    <div className="text-xs font-semibold text-[#101820]">
                       Itemized Accessories / Add-ons (Optional)
                     </div>
-                    <div className="text-[11px] text-slate-400">
+                    <div className="text-[11px] text-[#75787B]">
                       Break down accessories, extended warranty packages, or handling items for buyers.
                     </div>
                   </div>
@@ -435,7 +435,7 @@ export function SubmitQuotePage() {
                 {quoteItems.map((item, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08]"
+                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-none bg-[#F2F1F1] border border-[#D9D9D6]"
                   >
                     <div className="sm:col-span-6">
                       <input
@@ -449,7 +449,7 @@ export function SubmitQuotePage() {
                             )
                           )
                         }
-                        className="w-full rounded-lg border border-white/[0.14] px-2.5 py-1.5 text-xs bg-[#05070b] text-white placeholder:text-slate-400 focus:outline-none focus:border-white/40"
+                        className="w-full rounded-none border border-[#D9D9D6] px-2.5 py-1.5 text-xs bg-white text-[#101820] placeholder:text-[#75787B] focus:outline-none focus:border-[#101820]"
                       />
                     </div>
                     <div className="sm:col-span-3">
@@ -465,10 +465,10 @@ export function SubmitQuotePage() {
                             )
                           )
                         }
-                        className="w-full rounded-lg border border-white/[0.14] px-2.5 py-1.5 text-xs bg-[#05070b] text-white placeholder:text-slate-400 focus:outline-none focus:border-white/40"
+                        className="w-full rounded-none border border-[#D9D9D6] px-2.5 py-1.5 text-xs bg-white text-[#101820] placeholder:text-[#75787B] focus:outline-none focus:border-[#101820]"
                       />
                     </div>
-                    <label className="sm:col-span-2 flex items-center gap-1.5 text-[11px] text-slate-300">
+                    <label className="sm:col-span-2 flex items-center gap-1.5 text-[11px] text-[#53565A]">
                       <input
                         type="checkbox"
                         checked={item.is_optional}
@@ -486,7 +486,7 @@ export function SubmitQuotePage() {
                       <button
                         type="button"
                         onClick={() => handleRemoveLineItem(idx)}
-                        className="p-1.5 text-slate-400 hover:text-rose-300"
+                        className="p-1.5 text-[#75787B] hover:text-[#B91C1C]"
                         title="Remove line item"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -502,7 +502,7 @@ export function SubmitQuotePage() {
             type="submit"
             variant="primary"
             size="lg"
-            className="w-full font-bold"
+            className="w-full font-medium"
             isLoading={isSubmitting}
             disabled={isDeactivatedQuote || isGroupClosed || !isDealerVerified}
             leftIcon={<Save className="w-4 h-4" />}
