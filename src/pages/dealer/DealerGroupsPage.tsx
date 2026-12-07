@@ -99,18 +99,18 @@ export function DealerGroupsPage() {
       <div className="space-y-6">
         <div>
           <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-brand-600" />
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <Users className="w-5 h-5 text-slate-300" />
+            <h1 className="text-2xl font-bold tracking-tight text-white">
               Eligible Group Tenders
             </h1>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             Visible buying groups matching your authorized OEM brands and operating district(s).
           </p>
         </div>
 
         {/* Filter bar */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="p-4 rounded-2xl bg-[#0b1018] border border-white/[0.08] shadow-2xl grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
             placeholder="Search by model, variant, or district..."
             value={searchQuery}
@@ -131,8 +131,8 @@ export function DealerGroupsPage() {
         </div>
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-center gap-2.5 text-xs text-red-800">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-2.5 text-xs text-rose-200">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
@@ -141,9 +141,9 @@ export function DealerGroupsPage() {
           <div className="py-16 text-center text-slate-400">Loading eligible groups...</div>
         ) : filteredGroups.length === 0 ? (
           <Card className="text-center py-16 p-8">
-            <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-800">No eligible groups found</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
+            <Users className="w-12 h-12 text-slate-400 mx-auto mb-3" />
+            <h3 className="text-base font-bold text-slate-100">No eligible groups found</h3>
+            <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1">
               Groups with 1 member or forming groups (&lt; {visibilityDays} days with 2 members) remain hidden until reaching {visibilityThreshold} members or eligibility.
             </p>
           </Card>
@@ -162,11 +162,11 @@ export function DealerGroupsPage() {
                         <Badge variant="brand" size="sm">
                           {group.variant?.model?.manufacturer?.name}
                         </Badge>
-                        <h3 className="text-lg font-bold text-slate-900">
+                        <h3 className="text-lg font-bold text-white">
                           {group.variant?.model?.name} — {group.variant?.name}
                         </h3>
                         <Badge variant="success" size="sm">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600 mr-1" />
+                          <CheckCircle2 className="w-3 h-3 text-emerald-400 mr-1" />
                           Visible Tender
                         </Badge>
                         {myQuote && (
@@ -176,27 +176,27 @@ export function DealerGroupsPage() {
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-                        <span className="font-semibold text-slate-900 flex items-center gap-1">
-                          <Users className="w-4 h-4 text-brand-600" />
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+                        <span className="font-semibold text-white flex items-center gap-1">
+                          <Users className="w-4 h-4 text-slate-300" />
                           {activeCount} Active Buyer{activeCount === 1 ? '' : 's'}
                         </span>
                         <span>•</span>
                         <span>District: {group.district?.name || '—'}</span>
                         <span>•</span>
-                        <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                        <span className="font-semibold text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-400/25">
                           {bookingsCount} Booking{bookingsCount !== 1 ? 's' : ''} so far
                         </span>
                         <span>•</span>
                         <span>
                           Indicative Ex-Showroom:{' '}
-                          <strong className="text-slate-900">
+                          <strong className="text-white">
                             {formatINR(group.variant?.ex_showroom_price)}
                           </strong>
                         </span>
                       </div>
 
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-[11px] text-slate-400">
                         Powertrain: {group.variant?.fuel_type} · {group.variant?.transmission}
                       </div>
                     </div>

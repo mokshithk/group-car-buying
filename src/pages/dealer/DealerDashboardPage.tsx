@@ -112,10 +112,10 @@ export function DealerDashboardPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-2xl font-bold tracking-tight text-white">
               Dealership Operations Hub
             </h1>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               {dealership?.name} · Operating in {dealership?.brands?.join(', ')}
             </p>
           </div>
@@ -130,28 +130,28 @@ export function DealerDashboardPage() {
         </div>
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-center gap-2.5 text-xs text-red-800">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-2.5 text-xs text-rose-200">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         {/* DEALER STATUTORY DISCLAIMERS BANNER (Section 3: Mandatory Dealer Disclaimers) */}
-        <div className="p-4 rounded-2xl bg-slate-900 text-white space-y-2.5 text-xs shadow-card">
-          <div className="flex items-center gap-2 font-bold text-brand-400">
+        <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0e1522] to-[#0b1018] border border-white/[0.12] text-white space-y-2.5 text-xs shadow-2xl">
+          <div className="flex items-center gap-2 font-bold text-slate-200">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Authorized Dealership Binding Code of Conduct</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-[11px] text-slate-300">
-            <div className="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700/60">
+            <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">
               <strong className="text-white block mb-0.5">1. Price Lock Commitment</strong>
               Every submitted quote is legally locked upon buyer booking and must be honored until delivery.
             </div>
-            <div className="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700/60">
+            <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">
               <strong className="text-white block mb-0.5">2. {retentionPercent}% Retention on Buyer Cancel</strong>
               If a buyer cancels, {retentionPercent}% of the booking deposit is retained by your showroom as an administrative fee.
             </div>
-            <div className="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700/60">
+            <div className="p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">
               <strong className="text-white block mb-0.5">3. 100% Refund on Dealer Fault</strong>
               If your showroom cancels or alters the locked price, buyer receives 100% refund of deposit{feeRefundOnFault ? ' + platform fee' : ''}.
             </div>
@@ -162,46 +162,46 @@ export function DealerDashboardPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-500">Eligible Groups</span>
-              <Users className="w-4 h-4 text-brand-600" />
+              <span className="text-xs font-semibold uppercase text-slate-400">Eligible Groups</span>
+              <Users className="w-4 h-4 text-slate-300" />
             </div>
-            <div className="text-2xl font-black text-slate-900 mt-2">
+            <div className="text-2xl font-black text-white mt-2">
               {eligibleGroups.length}
             </div>
-            <div className="text-[11px] text-emerald-700 font-semibold mt-1">
+            <div className="text-[11px] text-emerald-300 font-semibold mt-1">
               Active local tenders
             </div>
           </Card>
 
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-500">Active Quotes</span>
-              <Tag className="w-4 h-4 text-emerald-600" />
+              <span className="text-xs font-semibold uppercase text-slate-400">Active Quotes</span>
+              <Tag className="w-4 h-4 text-emerald-400" />
             </div>
-            <div className="text-2xl font-black text-slate-900 mt-2">{activeQuotesCount}</div>
-            <div className="text-[11px] text-slate-500 mt-1">Live in competition</div>
+            <div className="text-2xl font-black text-white mt-2">{activeQuotesCount}</div>
+            <div className="text-[11px] text-slate-400 mt-1">Live in competition</div>
           </Card>
 
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-500">Interested Leads</span>
-              <PhoneCall className="w-4 h-4 text-indigo-600" />
+              <span className="text-xs font-semibold uppercase text-slate-400">Interested Leads</span>
+              <PhoneCall className="w-4 h-4 text-slate-300" />
             </div>
-            <div className="text-2xl font-black text-indigo-700 mt-2">
+            <div className="text-2xl font-black text-white mt-2">
               {totalLeads}
             </div>
-            <div className="text-[11px] text-slate-500 mt-1">Buyer contact unlocked</div>
+            <div className="text-[11px] text-slate-400 mt-1">Buyer contact unlocked</div>
           </Card>
 
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-500">Confirmed Bookings</span>
-              <ShoppingBag className="w-4 h-4 text-amber-600" />
+              <span className="text-xs font-semibold uppercase text-slate-400">Confirmed Bookings</span>
+              <ShoppingBag className="w-4 h-4 text-amber-300" />
             </div>
-            <div className="text-2xl font-black text-slate-900 mt-2">
+            <div className="text-2xl font-black text-white mt-2">
               {totalBookings}
             </div>
-            <div className="text-[11px] text-amber-700 font-semibold mt-1">
+            <div className="text-[11px] text-amber-300 font-semibold mt-1">
               Price snapshot locked
             </div>
           </Card>
@@ -210,10 +210,10 @@ export function DealerDashboardPage() {
         {/* ELIGIBLE GROUPS READY FOR QUOTING */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-white">
               Eligible Buying Groups in Your District
             </h2>
-            <Link to="/dealer/groups" className="text-xs font-semibold text-brand-600 hover:underline">
+            <Link to="/dealer/groups" className="text-xs font-semibold text-slate-300 hover:underline">
               View all ({eligibleGroups.length})
             </Link>
           </div>
@@ -222,9 +222,9 @@ export function DealerDashboardPage() {
             <div className="py-8 text-center text-slate-400">Loading tenders...</div>
           ) : eligibleGroups.length === 0 ? (
             <Card className="text-center py-12 p-6">
-              <Users className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-              <h3 className="text-sm font-bold text-slate-800">No eligible groups currently</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
+              <Users className="w-10 h-10 text-slate-400 mx-auto mb-2" />
+              <h3 className="text-sm font-bold text-slate-100">No eligible groups currently</h3>
+              <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1">
                 Groups become visible to dealers once they reach {visibilityThreshold} members or {visibilityDays} days with 2 members.
               </p>
             </Card>
@@ -238,21 +238,21 @@ export function DealerDashboardPage() {
                         <Badge variant="brand" size="sm">
                           {g.variant?.model?.manufacturer?.name}
                         </Badge>
-                        <h3 className="text-base font-bold text-slate-900">
+                        <h3 className="text-base font-bold text-white">
                           {g.variant?.model?.name} — {g.variant?.name}
                         </h3>
                         <Badge variant="success" size="sm">
                           {g.member_count ?? 0} Members Ready
                         </Badge>
                       </div>
-                      <div className="text-xs text-slate-500 flex flex-wrap items-center gap-2">
+                      <div className="text-xs text-slate-400 flex flex-wrap items-center gap-2">
                         <span>District: {g.district?.name || '—'}</span>
                         <span>•</span>
                         <span>Indicative Ex-Showroom: {formatINR(g.variant?.ex_showroom_price)}</span>
                         <span>•</span>
                         <span>{g.bookings_so_far || 0} Bookings so far</span>
                         <span>•</span>
-                        <span className="text-emerald-700 font-semibold">Tender Open</span>
+                        <span className="text-emerald-300 font-semibold">Tender Open</span>
                       </div>
                     </div>
 
@@ -278,34 +278,34 @@ export function DealerDashboardPage() {
         {/* RECENT NOTIFICATIONS FEED FOR DEALERS */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">Dealership Alerts</h2>
-            <Link to="/dealer/notifications" className="text-xs font-semibold text-brand-600 hover:underline">
+            <h2 className="text-lg font-bold text-white">Dealership Alerts</h2>
+            <Link to="/dealer/notifications" className="text-xs font-semibold text-slate-300 hover:underline">
               View all notifications
             </Link>
           </div>
           {notifications.length === 0 ? (
-            <Card className="p-6 text-center text-xs text-slate-500">
-              <Bell className="w-6 h-6 text-slate-300 mx-auto mb-2" />
+            <Card className="p-6 text-center text-xs text-slate-400">
+              <Bell className="w-6 h-6 text-slate-400 mx-auto mb-2" />
               No new dealership alerts. Events for newly visible groups, competitor price revisions, buyer leads, and bookings appear here.
             </Card>
           ) : (
-            <Card className="divide-y divide-slate-100 p-2 text-xs">
+            <Card className="divide-y divide-white/[0.06] p-2 text-xs">
               {notifications.map((notif) => (
                 <div key={notif.id} className="p-3.5 flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-white/[0.08] border border-white/[0.12] text-slate-200 flex items-center justify-center shrink-0">
                     {notif.type === 'NEW_BOOKING' ? (
-                      <ShoppingBag className="w-4 h-4 text-emerald-600" />
+                      <ShoppingBag className="w-4 h-4 text-emerald-400" />
                     ) : notif.type === 'PRICE_CHANGE' ? (
-                      <Tag className="w-4 h-4 text-blue-600" />
+                      <Tag className="w-4 h-4 text-slate-300" />
                     ) : notif.type === 'NEW_LEAD' ? (
-                      <PhoneCall className="w-4 h-4 text-amber-600" />
+                      <PhoneCall className="w-4 h-4 text-amber-300" />
                     ) : (
-                      <Bell className="w-4 h-4 text-brand-600" />
+                      <Bell className="w-4 h-4 text-slate-300" />
                     )}
                   </div>
                   <div className="flex-1">
-                    <div className="font-semibold text-slate-900">{notif.title}</div>
-                    <div className="text-slate-500 mt-0.5">{notif.message}</div>
+                    <div className="font-semibold text-white">{notif.title}</div>
+                    <div className="text-slate-400 mt-0.5">{notif.message}</div>
                     <div className="text-[10px] text-slate-400 mt-1">
                       {formatDateTime(notif.created_at)}
                     </div>

@@ -73,8 +73,8 @@ export function DealerGroupDetailPage() {
     return (
       <DealerLayout>
         <div className="py-20 text-center space-y-3">
-          <AlertCircle className="w-8 h-8 text-red-500 mx-auto" />
-          <h2 className="text-lg font-bold text-slate-900">
+          <AlertCircle className="w-8 h-8 text-rose-400 mx-auto" />
+          <h2 className="text-lg font-bold text-white">
             {loadError || 'Group tender not found'}
           </h2>
           <Link to="/dealer/groups">
@@ -99,7 +99,7 @@ export function DealerGroupDetailPage() {
         <div>
           <Link
             to="/dealer/groups"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors mb-3"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-slate-100 transition-colors mb-3"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Eligible Groups
           </Link>
@@ -108,14 +108,14 @@ export function DealerGroupDetailPage() {
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <Badge variant="brand">{group.variant?.model?.manufacturer?.name}</Badge>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                <h1 className="text-2xl font-bold tracking-tight text-white">
                   {group.variant?.model?.name} — {group.variant?.name}
                 </h1>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-400 mt-1">
                 District: <strong>{group.district?.name}</strong> ·{' '}
                 <strong>{group.member_count ?? 0} Active Buyers</strong> ·{' '}
-                <strong className="text-emerald-700">{group.bookings_so_far || 0} Bookings so far</strong>
+                <strong className="text-emerald-300">{group.bookings_so_far || 0} Bookings so far</strong>
               </p>
             </div>
 
@@ -131,7 +131,7 @@ export function DealerGroupDetailPage() {
 
         {/* LIVE COMPETITIVE RANKING BANNER (Section 3) */}
         {myQuote && myRank > 0 && (
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-card">
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-[#111827] via-[#0e1522] to-[#0b1018] border border-white/[0.12] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xl">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-black text-sm">
                 #{myRank}
@@ -151,7 +151,7 @@ export function DealerGroupDetailPage() {
 
             {myRank > 1 && (
               <Link to={`/dealer/groups/${group.id}/quote`}>
-                <Button variant="secondary" size="sm" className="bg-white text-slate-900 hover:bg-slate-100 font-bold">
+                <Button variant="primary" size="sm" className="font-bold">
                   Sharpen Price to Compete for #1
                 </Button>
               </Link>
@@ -161,36 +161,36 @@ export function DealerGroupDetailPage() {
 
         {/* ALL COMPETITORS' QUOTES VIEWER (Section 2 & 3: dealer names & full breakdown) */}
         <Card className="overflow-hidden">
-          <CardHeader className="pb-3 border-b border-slate-100">
-            <CardTitle className="text-base text-slate-900">
+          <CardHeader className="pb-3 border-b border-white/[0.08]">
+            <CardTitle className="text-base text-white">
               Live Competitor Bidding Breakdown ({quotes.length} Showrooms)
             </CardTitle>
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-slate-400">
               Platform transparency rule: All verified dealership quotes are visible to competing showrooms.
             </div>
           </CardHeader>
           <CardContent className="p-0">
             {quotes.length === 0 ? (
-              <div className="p-10 text-center text-xs text-slate-500">
+              <div className="p-10 text-center text-xs text-slate-400">
                 No dealerships have submitted active quotations for this group yet. Be the first verified showroom to publish a quote.
               </div>
             ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider">
+                  <tr className="bg-white/[0.03] border-b border-white/[0.08] text-slate-400 font-semibold uppercase tracking-wider">
                     <th className="py-3 px-4">Dealership</th>
                     <th className="py-3 px-4">Ex-Showroom</th>
                     <th className="py-3 px-4">Insurance</th>
                     <th className="py-3 px-4">RTO / Taxes</th>
-                    <th className="py-3 px-4 text-emerald-700">Discounts</th>
+                    <th className="py-3 px-4 text-emerald-300">Discounts</th>
                     <th className="py-3 px-4">Accessories</th>
-                    <th className="py-3 px-4 font-bold text-slate-900">Total On-Road</th>
+                    <th className="py-3 px-4 font-bold text-white">Total On-Road</th>
                     <th className="py-3 px-4">Validity</th>
                     <th className="py-3 px-4">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-white/[0.06]">
                   {quotes.map((q) => {
                     const isMyShowroom = q.dealership_id === dealership?.id;
                     const expired = isQuoteExpired(q.validity_date);
@@ -199,13 +199,13 @@ export function DealerGroupDetailPage() {
                       <tr
                         key={q.id}
                         className={`transition-colors ${
-                          isMyShowroom ? 'bg-brand-50/40 font-semibold' : 'hover:bg-slate-50'
+                          isMyShowroom ? 'bg-white/[0.05] font-semibold' : 'hover:bg-white/[0.03]'
                         }`}
                       >
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-2">
                             <Building2 className="w-4 h-4 text-slate-400 shrink-0" />
-                            <span className="font-bold text-slate-900">
+                            <span className="font-bold text-white">
                               {q.dealership?.name}
                             </span>
                             {isMyShowroom && (
@@ -216,14 +216,14 @@ export function DealerGroupDetailPage() {
                         <td className="py-3.5 px-4">{formatINR(q.ex_showroom_price)}</td>
                         <td className="py-3.5 px-4">{formatINR(q.insurance)}</td>
                         <td className="py-3.5 px-4">{formatINR(q.registration_charges)}</td>
-                        <td className="py-3.5 px-4 text-emerald-700 font-bold">
+                        <td className="py-3.5 px-4 text-emerald-300 font-bold">
                           -{formatINR(q.discounts)}
                         </td>
                         <td className="py-3.5 px-4">{formatINR(q.accessories_extras)}</td>
-                        <td className="py-3.5 px-4 font-black text-slate-900 text-sm">
+                        <td className="py-3.5 px-4 font-black text-white text-sm">
                           {formatINR(q.on_road_price)}
                         </td>
-                        <td className="py-3.5 px-4 text-slate-600">{formatDate(q.validity_date)}</td>
+                        <td className="py-3.5 px-4 text-slate-300">{formatDate(q.validity_date)}</td>
                         <td className="py-3.5 px-4">
                           {!q.is_complete ? (
                             <Badge variant="warning" size="sm">Incomplete (Excluded)</Badge>

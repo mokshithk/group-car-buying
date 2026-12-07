@@ -149,19 +149,19 @@ export function ShowroomProfilePage() {
       <div className="space-y-6 max-w-2xl">
         <div>
           <div className="flex items-center gap-2">
-            <Building2 className="w-5 h-5 text-brand-600" />
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <Building2 className="w-5 h-5 text-slate-300" />
+            <h1 className="text-2xl font-bold tracking-tight text-white">
               Showroom Profile & Dealership Settings
             </h1>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             Update your commercial details, dealership license, and OEM franchise brands.
           </p>
         </div>
 
         {!isOwner && (
-          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-center gap-2.5 text-xs text-amber-900">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-400/25 flex items-center gap-2.5 text-xs text-amber-200">
+            <AlertCircle className="w-4 h-4 text-amber-300 shrink-0" />
             <span>
               You are signed in as showroom <strong>staff</strong>. Only the dealership owner can update commercial profile settings.
             </span>
@@ -171,7 +171,7 @@ export function ShowroomProfilePage() {
         <form onSubmit={handleSave} className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-slate-900">Dealership Identity</CardTitle>
+              <CardTitle className="text-base text-white">Dealership Identity</CardTitle>
               <CardDescription>Legal name and statutory GST registration.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -238,7 +238,7 @@ export function ShowroomProfilePage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-slate-900">
+              <CardTitle className="text-base text-white">
                 Authorized OEM Franchise Brands
               </CardTitle>
               <CardDescription>
@@ -257,11 +257,11 @@ export function ShowroomProfilePage() {
                       onClick={() => toggleBrand(brand)}
                       className={`text-xs px-3.5 py-2 rounded-xl font-medium border transition-all flex items-center gap-1.5 ${
                         isSelected
-                          ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                          : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+                          ? 'bg-white text-slate-950 border-white shadow-sm'
+                          : 'bg-white/[0.04] text-slate-300 border-white/[0.1] hover:border-white/[0.2] hover:text-white'
                       } ${!isOwner ? 'opacity-70 cursor-not-allowed' : ''}`}
                     >
-                      {isSelected && <Check className="w-3.5 h-3.5 text-brand-400" />}
+                      {isSelected && <Check className="w-3.5 h-3.5 text-slate-950" />}
                       <span>{brand}</span>
                     </button>
                   );

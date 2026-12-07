@@ -100,12 +100,12 @@ export function DealerQuotationsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <Tag className="w-5 h-5 text-brand-600" />
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              <Tag className="w-5 h-5 text-slate-300" />
+              <h1 className="text-2xl font-bold tracking-tight text-white">
                 My Submitted Quotations
               </h1>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Track every tender quotation submitted by {dealership?.name || 'your showroom'}, revision history, and live validity.
             </p>
           </div>
@@ -120,20 +120,20 @@ export function DealerQuotationsPage() {
         {/* KPI summary */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <Card className="p-4">
-            <div className="text-[11px] font-semibold uppercase text-slate-500">Total Quotes</div>
-            <div className="text-2xl font-black text-slate-900 mt-1">{counts.all}</div>
+            <div className="text-[11px] font-semibold uppercase text-slate-400">Total Quotes</div>
+            <div className="text-2xl font-black text-white mt-1">{counts.all}</div>
           </Card>
           <Card className="p-4">
-            <div className="text-[11px] font-semibold uppercase text-slate-500">Active</div>
-            <div className="text-2xl font-black text-emerald-700 mt-1">{counts.active}</div>
+            <div className="text-[11px] font-semibold uppercase text-slate-400">Active</div>
+            <div className="text-2xl font-black text-emerald-300 mt-1">{counts.active}</div>
           </Card>
           <Card className="p-4">
-            <div className="text-[11px] font-semibold uppercase text-slate-500">Expired</div>
-            <div className="text-2xl font-black text-amber-700 mt-1">{counts.expired}</div>
+            <div className="text-[11px] font-semibold uppercase text-slate-400">Expired</div>
+            <div className="text-2xl font-black text-amber-300 mt-1">{counts.expired}</div>
           </Card>
           <Card className="p-4">
-            <div className="text-[11px] font-semibold uppercase text-slate-500">Deactivated</div>
-            <div className="text-2xl font-black text-rose-700 mt-1">{counts.inactive}</div>
+            <div className="text-[11px] font-semibold uppercase text-slate-400">Deactivated</div>
+            <div className="text-2xl font-black text-rose-300 mt-1">{counts.inactive}</div>
           </Card>
         </div>
 
@@ -149,8 +149,8 @@ export function DealerQuotationsPage() {
         />
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-center gap-2.5 text-xs text-red-800">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-2.5 text-xs text-rose-200">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
@@ -159,13 +159,13 @@ export function DealerQuotationsPage() {
           <div className="py-16 text-center text-slate-400">Loading your quotations...</div>
         ) : filteredQuotes.length === 0 ? (
           <Card className="text-center py-16 p-8 space-y-3">
-            <FileText className="w-12 h-12 text-slate-300 mx-auto" />
-            <h3 className="text-base font-bold text-slate-800">
+            <FileText className="w-12 h-12 text-slate-400 mx-auto" />
+            <h3 className="text-base font-bold text-slate-100">
               {quotations.length === 0
                 ? 'No quotations submitted yet'
                 : 'No quotations match this filter'}
             </h3>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
+            <p className="text-xs text-slate-400 max-w-md mx-auto">
               Review eligible local buying groups matching your authorized OEM brands and submit itemized on-road pricing.
             </p>
             {quotations.length === 0 && (
@@ -192,7 +192,7 @@ export function DealerQuotationsPage() {
                             {q.group.variant.model.manufacturer.name}
                           </Badge>
                         )}
-                        <h3 className="text-base font-bold text-slate-900">
+                        <h3 className="text-base font-bold text-white">
                           {q.group?.variant?.model?.name || 'Vehicle Model'} — {q.group?.variant?.name || 'Variant'}
                         </h3>
                         {deactivated ? (
@@ -213,23 +213,23 @@ export function DealerQuotationsPage() {
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
                         <span>
                           District: <strong>{q.group?.district?.name || '—'}</strong>
                         </span>
                         <span>•</span>
                         <span>
-                          Net On-Road: <strong className="text-slate-900">{formatINR(q.on_road_price)}</strong>
+                          Net On-Road: <strong className="text-white">{formatINR(q.on_road_price)}</strong>
                         </span>
                         <span>•</span>
-                        <span className="text-emerald-700 font-semibold">
+                        <span className="text-emerald-300 font-semibold">
                           Discount: -{formatINR(q.discounts)}
                         </span>
                         <span>•</span>
                         <span>Valid until {formatDate(q.validity_date)}</span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
                         <span>Ex-Showroom: {formatINR(q.ex_showroom_price)}</span>
                         <span>·</span>
                         <span>Insurance: {formatINR(q.insurance)}</span>
@@ -246,7 +246,7 @@ export function DealerQuotationsPage() {
                       </div>
 
                       {deactivated && q.deactivated_reason && (
-                        <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-[11px] text-rose-800">
+                        <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-400/25 text-[11px] text-rose-200">
                           Deactivation reason: {q.deactivated_reason}
                         </div>
                       )}

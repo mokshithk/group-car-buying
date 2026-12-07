@@ -144,12 +144,12 @@ export function StaffManagementPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <UserCheck className="w-5 h-5 text-brand-600" />
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              <UserCheck className="w-5 h-5 text-slate-300" />
+              <h1 className="text-2xl font-bold tracking-tight text-white">
                 Staff & User Permissions
               </h1>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Manage authorized sales executives and showroom owners linked to {dealership?.name || 'your dealership'}.
             </p>
           </div>
@@ -167,22 +167,22 @@ export function StaffManagementPage() {
         </div>
 
         {!isOwner && (
-          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-center gap-2.5 text-xs text-amber-900">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-400/25 flex items-center gap-2.5 text-xs text-amber-200">
+            <AlertCircle className="w-4 h-4 text-amber-300 shrink-0" />
             <span>Only the dealership owner can add or remove showroom staff permissions.</span>
           </div>
         )}
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-center gap-2.5 text-xs text-red-800">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-2.5 text-xs text-rose-200">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         <Card>
-          <CardHeader className="pb-3 border-b border-slate-100">
-            <CardTitle className="text-base text-slate-900">
+          <CardHeader className="pb-3 border-b border-white/[0.08]">
+            <CardTitle className="text-base text-white">
               Showroom Personnel ({staffList.length})
             </CardTitle>
             <CardDescription>
@@ -193,19 +193,19 @@ export function StaffManagementPage() {
             {isLoading ? (
               <div className="p-8 text-center text-xs text-slate-400">Loading showroom personnel...</div>
             ) : staffList.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-500">
+              <div className="p-8 text-center text-xs text-slate-400">
                 No linked personnel records found.
               </div>
             ) : (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-white/[0.06]">
                 {staffList.map((member) => (
                   <div key={member.id} className="p-4 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-slate-700">
+                      <div className="w-9 h-9 rounded-full bg-white/[0.08] border border-white/[0.14] flex items-center justify-center font-bold text-slate-200">
                         {(member.full_name || member.email || 'U').charAt(0).toUpperCase()}
                       </div>
                       <div>
-                        <div className="font-bold text-slate-900 flex flex-wrap items-center gap-2">
+                        <div className="font-bold text-white flex flex-wrap items-center gap-2">
                           <span>{member.full_name || 'Team Member'}</span>
                           {member.role === 'owner' ? (
                             <Badge variant="brand" size="sm">Showroom Owner</Badge>
@@ -216,7 +216,7 @@ export function StaffManagementPage() {
                             <Badge variant="success" size="sm">You</Badge>
                           )}
                         </div>
-                        <div className="text-slate-500 text-[11px] mt-0.5">
+                        <div className="text-slate-400 text-[11px] mt-0.5">
                           {member.email} · Added {formatDate(member.created_at)}
                         </div>
                       </div>
@@ -226,7 +226,7 @@ export function StaffManagementPage() {
                       <button
                         type="button"
                         onClick={() => handleRemoveStaff(member)}
-                        className="p-2 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors"
+                        className="p-2 text-slate-400 hover:text-rose-300 rounded-lg hover:bg-rose-500/10 transition-colors"
                         title="Remove staff member"
                       >
                         <Trash2 className="w-4 h-4" />
