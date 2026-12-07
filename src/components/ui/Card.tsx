@@ -11,13 +11,13 @@ export function Card({ className, hoverable = false, children, ...props }: CardP
   return (
     <div
       className={cn(
-        'rounded-2xl border p-6 transition-all duration-200',
+        'border p-6 transition-colors duration-150',
         isStudio
-          ? 'border-white/[0.08] bg-[#0b1018]/90 backdrop-blur-xl text-slate-100 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-          : 'border-slate-200/80 bg-white shadow-card',
+          ? 'rounded-none border-[#D9D9D6] bg-white text-[#101820]'
+          : 'rounded-2xl border-slate-200/80 bg-white shadow-card',
         hoverable &&
           (isStudio
-            ? 'hover:border-white/[0.18] hover:bg-[#0e1520]/95 hover:shadow-[0_16px_42px_rgba(0,0,0,0.6)]'
+            ? 'hover:border-[#101820]'
             : 'hover:shadow-card-hover hover:border-slate-300'),
         className
       )}
@@ -41,8 +41,8 @@ export function CardTitle({ className, children, ...props }: React.HTMLAttribute
   return (
     <h3
       className={cn(
-        'text-lg font-bold tracking-tight',
-        isStudio ? 'text-white' : 'text-slate-900',
+        'text-lg tracking-tight',
+        isStudio ? 'font-normal text-[#101820]' : 'font-bold text-slate-900',
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ export function CardTitle({ className, children, ...props }: React.HTMLAttribute
 export function CardDescription({ className, children, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
   const isStudio = useUISurface() === 'studio';
   return (
-    <p className={cn('text-sm', isStudio ? 'text-slate-400' : 'text-slate-500', className)} {...props}>
+    <p className={cn('text-sm', isStudio ? 'text-[#53565A]' : 'text-slate-500', className)} {...props}>
       {children}
     </p>
   );
@@ -75,7 +75,7 @@ export function CardFooter({ className, children, ...props }: React.HTMLAttribut
     <div
       className={cn(
         'flex items-center pt-4 border-t',
-        isStudio ? 'border-white/[0.08]' : 'border-slate-100',
+        isStudio ? 'border-[#D9D9D6]' : 'border-slate-100',
         className
       )}
       {...props}

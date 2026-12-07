@@ -59,8 +59,8 @@ export function Modal({
       {/* Backdrop */}
       <div
         className={cn(
-          'fixed inset-0 backdrop-blur-md transition-opacity',
-          isStudio ? 'bg-black/75' : 'bg-slate-900/40 backdrop-blur-sm'
+          'fixed inset-0 transition-opacity',
+          isStudio ? 'bg-[#101820]/50 backdrop-blur-[2px]' : 'bg-slate-900/40 backdrop-blur-sm'
         )}
         onClick={onClose}
         aria-hidden="true"
@@ -69,22 +69,22 @@ export function Modal({
       {/* Modal Dialog */}
       <div
         className={cn(
-          'relative w-full rounded-2xl border p-6 z-10 my-8 transform transition-all',
+          'relative w-full border p-6 z-10 my-8 transform transition-all',
           isStudio
-            ? 'bg-[#0b1018] border-white/[0.12] text-slate-100 shadow-[0_24px_64px_rgba(0,0,0,0.8)]'
-            : 'bg-white border-slate-200/80 shadow-elevated',
+            ? 'rounded-none bg-white border-[#101820]/20 text-[#101820] shadow-[0_24px_60px_rgba(16,24,32,0.18)]'
+            : 'rounded-2xl bg-white border-slate-200/80 shadow-elevated',
           maxWidths[maxWidth]
         )}
       >
         <div className="flex items-start justify-between pb-3">
           <div>
             {title && (
-              <h3 className={cn('text-lg font-bold', isStudio ? 'text-white' : 'text-slate-900')}>
+              <h3 className={cn('text-lg', isStudio ? 'font-normal tracking-tight text-[#101820]' : 'font-bold text-slate-900')}>
                 {title}
               </h3>
             )}
             {description && (
-              <p className={cn('mt-1 text-sm', isStudio ? 'text-slate-400' : 'text-slate-500')}>
+              <p className={cn('mt-1 text-sm', isStudio ? 'text-[#53565A]' : 'text-slate-500')}>
                 {description}
               </p>
             )}
@@ -94,10 +94,10 @@ export function Modal({
             onClick={onClose}
             aria-label="Close modal"
             className={cn(
-              'rounded-lg p-1 transition-colors focus-visible:outline-none focus-visible:ring-2',
+              'p-1 transition-colors focus-visible:outline-none focus-visible:ring-2',
               isStudio
-                ? 'text-slate-400 hover:text-white hover:bg-white/10 focus-visible:ring-white/40'
-                : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100 focus-visible:ring-brand-500'
+                ? 'rounded-none text-[#53565A] hover:text-[#101820] hover:bg-[#F2F1F1] focus-visible:ring-[#101820]'
+                : 'rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 focus-visible:ring-brand-500'
             )}
           >
             <X className="w-5 h-5" />
@@ -110,7 +110,7 @@ export function Modal({
           <div
             className={cn(
               'mt-6 pt-4 border-t flex items-center justify-end gap-3',
-              isStudio ? 'border-white/[0.08]' : 'border-slate-100'
+              isStudio ? 'border-[#D9D9D6]' : 'border-slate-100'
             )}
           >
             {footer}

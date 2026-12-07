@@ -78,7 +78,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
           className={
             isAdminRoute
               ? 'admin-surface min-h-screen flex flex-col bg-surface-canvas text-slate-800'
-              : 'studio-surface min-h-screen flex flex-col bg-[#05070b] text-slate-100'
+              : 'studio-surface min-h-screen flex flex-col bg-white text-[#101820]'
           }
         >
           <main className="flex-1">{children}</main>

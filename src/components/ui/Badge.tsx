@@ -15,17 +15,19 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const isStudio = useUISurface() === 'studio';
-  const baseStyles =
-    'inline-flex items-center font-medium rounded-full select-none transition-colors';
+  const baseStyles = cn(
+    'inline-flex items-center font-medium select-none transition-colors',
+    isStudio ? 'rounded-none tracking-[0.03em] uppercase' : 'rounded-full'
+  );
 
   const studioVariants = {
-    default: 'bg-white/[0.07] text-slate-200 border border-white/[0.12]',
-    brand: 'bg-sky-500/12 text-sky-300 border border-sky-400/25',
-    success: 'bg-emerald-500/12 text-emerald-300 border border-emerald-400/25',
-    warning: 'bg-amber-500/12 text-amber-300 border border-amber-400/25',
-    danger: 'bg-rose-500/12 text-rose-300 border border-rose-400/25',
-    milestone: 'bg-indigo-500/15 text-indigo-200 border border-indigo-400/30 font-semibold',
-    outline: 'bg-transparent text-slate-300 border border-white/20',
+    default: 'bg-[#F2F1F1] text-[#53565A] border border-[#D9D9D6]',
+    brand: 'bg-[#101820] text-white border border-[#101820]',
+    success: 'bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]',
+    warning: 'bg-[#FFF7ED] text-[#9A3412] border border-[#FDBA74]',
+    danger: 'bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]',
+    milestone: 'bg-[#FFF4EB] text-[#C2410C] border border-[#F06E00] font-semibold',
+    outline: 'bg-transparent text-[#53565A] border border-[#D9D9D6]',
   };
 
   const lightVariants = {

@@ -30,23 +30,25 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isStudio = surface === 'studio';
 
     const baseStyles = cn(
-      'inline-flex items-center justify-center font-medium transition-all duration-150 select-none rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45',
-      isStudio && 'focus-visible:ring-offset-[#05070b]'
+      'inline-flex items-center justify-center font-medium transition-all duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-45',
+      isStudio
+        ? 'rounded-none tracking-[-0.01em] focus-visible:ring-offset-white'
+        : 'rounded-xl active:scale-[0.98]'
     );
 
     const studioVariants = {
       primary:
-        'bg-white text-slate-950 font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.45),0_6px_20px_rgba(255,255,255,0.08)] hover:bg-slate-200 active:bg-slate-300 focus-visible:ring-white/60 border border-white/80',
+        'bg-[#101820] text-white border border-[#101820] hover:bg-[#1f2933] active:bg-black focus-visible:ring-[#101820]',
       secondary:
-        'bg-white/[0.06] text-slate-100 border border-white/[0.14] backdrop-blur-md hover:bg-white/[0.12] hover:border-white/25 hover:text-white active:bg-white/[0.16] focus-visible:ring-white/40',
+        'bg-white text-[#101820] border border-[#101820]/30 hover:border-[#101820] hover:bg-[#F2F1F1] active:bg-[#ECECE7] focus-visible:ring-[#101820]',
       outline:
-        'border border-white/20 bg-transparent text-slate-100 hover:bg-white/[0.08] hover:border-white/35 hover:text-white active:bg-white/[0.12] focus-visible:ring-white/40',
+        'border border-[#D9D9D6] bg-transparent text-[#101820] hover:border-[#101820] hover:bg-[#F2F1F1] active:bg-[#ECECE7] focus-visible:ring-[#101820]',
       ghost:
-        'text-slate-300 hover:bg-white/[0.08] hover:text-white active:bg-white/[0.12] focus-visible:ring-white/30',
+        'text-[#53565A] hover:bg-[#F2F1F1] hover:text-[#101820] active:bg-[#ECECE7] focus-visible:ring-[#101820]',
       danger:
-        'bg-rose-500/15 text-rose-200 border border-rose-400/35 hover:bg-rose-500/25 hover:text-white active:bg-rose-500/30 focus-visible:ring-rose-400',
+        'bg-[#B91C1C] text-white border border-[#B91C1C] hover:bg-[#991B1B] active:bg-[#7F1D1D] focus-visible:ring-[#B91C1C]',
       success:
-        'bg-emerald-500/15 text-emerald-200 border border-emerald-400/35 hover:bg-emerald-500/25 hover:text-white active:bg-emerald-500/30 focus-visible:ring-emerald-400',
+        'bg-[#101820] text-white border border-[#101820] hover:bg-[#1f2933] active:bg-black focus-visible:ring-[#101820]',
     };
 
     const lightVariants = {

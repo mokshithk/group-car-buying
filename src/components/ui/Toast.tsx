@@ -47,18 +47,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   );
 
   const icons = {
-    success: <CheckCircle2 className={cn('w-5 h-5 shrink-0', isStudio ? 'text-emerald-400' : 'text-emerald-600')} />,
-    error: <AlertCircle className={cn('w-5 h-5 shrink-0', isStudio ? 'text-rose-400' : 'text-rose-600')} />,
-    warning: <AlertTriangle className={cn('w-5 h-5 shrink-0', isStudio ? 'text-amber-400' : 'text-amber-600')} />,
-    info: <Info className={cn('w-5 h-5 shrink-0', isStudio ? 'text-sky-400' : 'text-brand-600')} />,
+    success: <CheckCircle2 className={cn('w-5 h-5 shrink-0', isStudio ? 'text-[#065F46]' : 'text-emerald-600')} />,
+    error: <AlertCircle className={cn('w-5 h-5 shrink-0', isStudio ? 'text-[#B91C1C]' : 'text-rose-600')} />,
+    warning: <AlertTriangle className={cn('w-5 h-5 shrink-0', isStudio ? 'text-[#F06E00]' : 'text-amber-600')} />,
+    info: <Info className={cn('w-5 h-5 shrink-0', isStudio ? 'text-[#101820]' : 'text-brand-600')} />,
   };
 
   const borders = isStudio
     ? {
-        success: 'border-emerald-400/30 bg-[#0b1018]/95 text-slate-100',
-        error: 'border-rose-400/30 bg-[#0b1018]/95 text-slate-100',
-        warning: 'border-amber-400/30 bg-[#0b1018]/95 text-slate-100',
-        info: 'border-sky-400/30 bg-[#0b1018]/95 text-slate-100',
+        success: 'border-[#D9D9D6] border-l-2 border-l-[#065F46] bg-white text-[#101820]',
+        error: 'border-[#D9D9D6] border-l-2 border-l-[#B91C1C] bg-white text-[#101820]',
+        warning: 'border-[#D9D9D6] border-l-2 border-l-[#F06E00] bg-white text-[#101820]',
+        info: 'border-[#D9D9D6] border-l-2 border-l-[#101820] bg-white text-[#101820]',
       }
     : {
         success: 'border-emerald-200 bg-emerald-50/50 bg-white',
@@ -79,17 +79,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={t.id}
             className={cn(
-              'pointer-events-auto flex items-start gap-3 p-4 rounded-xl border shadow-elevated backdrop-blur-xl transition-all duration-200',
+              'pointer-events-auto flex items-start gap-3 p-4 border transition-all duration-200',
+              isStudio ? 'rounded-none shadow-[0_12px_32px_rgba(16,24,32,0.12)]' : 'rounded-xl shadow-elevated backdrop-blur-xl',
               borders[t.type]
             )}
           >
             {icons[t.type]}
             <div className="flex-1 min-w-0">
-              <h4 className={cn('text-sm font-semibold', isStudio ? 'text-white' : 'text-slate-900')}>
+              <h4 className={cn('text-sm font-medium', isStudio ? 'text-[#101820]' : 'text-slate-900 font-semibold')}>
                 {t.title}
               </h4>
               {t.message && (
-                <p className={cn('mt-0.5 text-xs', isStudio ? 'text-slate-300' : 'text-slate-600')}>
+                <p className={cn('mt-0.5 text-xs', isStudio ? 'text-[#53565A]' : 'text-slate-600')}>
                   {t.message}
                 </p>
               )}
@@ -97,8 +98,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <button
               onClick={() => removeToast(t.id)}
               className={cn(
-                'p-0.5 rounded transition-colors',
-                isStudio ? 'text-slate-400 hover:text-white' : 'text-slate-400 hover:text-slate-600'
+                'p-0.5 transition-colors',
+                isStudio ? 'text-[#75787B] hover:text-[#101820]' : 'rounded text-slate-400 hover:text-slate-600'
               )}
               aria-label="Dismiss notification"
             >
