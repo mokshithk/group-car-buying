@@ -29,13 +29,13 @@ export function ProtectedRoute({
       <div
         className={cn(
           'min-h-screen flex items-center justify-center p-6',
-          isStudio ? 'bg-[#05070b]' : 'bg-surface-canvas'
+          isStudio ? 'bg-white' : 'bg-surface-canvas'
         )}
       >
         <div className="w-full max-w-md space-y-4">
-          <Skeleton className="h-10 w-3/4 mx-auto rounded-lg" />
-          <Skeleton className="h-32 w-full rounded-2xl" />
-          <Skeleton className="h-12 w-full rounded-xl" />
+          <Skeleton className="h-10 w-3/4 mx-auto" />
+          <Skeleton className="h-32 w-full" />
+          <Skeleton className="h-12 w-full" />
         </div>
       </div>
     );
@@ -52,31 +52,31 @@ export function ProtectedRoute({
       <div
         className={cn(
           'min-h-screen flex items-center justify-center p-6',
-          isStudio ? 'bg-[#05070b]' : 'bg-surface-canvas'
+          isStudio ? 'bg-[#F2F1F1]' : 'bg-surface-canvas'
         )}
       >
         <div
           className={cn(
-            'w-full max-w-md p-6 rounded-2xl border text-center space-y-4',
+            'w-full max-w-md p-6 border text-center space-y-4',
             isStudio
-              ? 'bg-[#0b1018] border-white/[0.1] text-slate-100'
-              : 'bg-white border-slate-200 shadow-elevated'
+              ? 'bg-white border-[#D9D9D6] text-[#101820]'
+              : 'rounded-2xl bg-white border-slate-200 shadow-elevated'
           )}
         >
           <div
             className={cn(
-              'w-12 h-12 rounded-xl border flex items-center justify-center mx-auto',
+              'w-12 h-12 border flex items-center justify-center mx-auto',
               isStudio
-                ? 'bg-amber-500/10 border-amber-400/25 text-amber-400'
-                : 'bg-amber-50 border-amber-200 text-amber-600'
+                ? 'bg-[#FFF7ED] border-[#FDBA74] text-[#F06E00]'
+                : 'rounded-xl bg-amber-50 border-amber-200 text-amber-600'
             )}
           >
             <AlertTriangle className="w-6 h-6" />
           </div>
-          <h2 className={cn('text-lg font-bold', isStudio ? 'text-white' : 'text-slate-900')}>
+          <h2 className={cn('text-lg', isStudio ? 'font-normal text-[#101820]' : 'font-bold text-slate-900')}>
             Account Profile Not Found
           </h2>
-          <p className={cn('text-xs leading-relaxed', isStudio ? 'text-slate-400' : 'text-slate-500')}>
+          <p className={cn('text-xs leading-relaxed', isStudio ? 'text-[#53565A]' : 'text-slate-500')}>
             Your login session is authenticated, but no valid profile or recognized role was found for your account in the database.
           </p>
           <div className="pt-2">

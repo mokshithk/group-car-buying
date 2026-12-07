@@ -160,19 +160,15 @@ export function ForgotPasswordPage() {
   // STEP 2: Render OTP verification component (Section G.3 & G.4)
   if (step === 'otp') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#05070b] text-slate-100 px-4 py-12 relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.08)_0%,transparent_55%)]"
-        />
-        <div className="w-full max-w-md relative z-10">
+      <div className="min-h-screen flex items-center justify-center bg-[#F2F1F1] text-[#101820] px-4 py-12">
+        <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white shadow-sm">
-                <Car className="w-5 h-5" />
+            <Link to="/" className="inline-flex items-center gap-3">
+              <div className="w-9 h-9 bg-[#101820] flex items-center justify-center text-white">
+                <Car className="w-4 h-4" />
               </div>
-              <span className="text-2xl font-bold tracking-tight text-white">
-                Auto<span className="text-sky-400">Group</span>
+              <span className="text-xl font-medium tracking-[-0.03em] text-[#101820]">
+                AutoGroup
               </span>
             </Link>
           </div>
@@ -208,33 +204,31 @@ export function ForgotPasswordPage() {
   // Guarded: reachable ONLY after successful recovery OTP
   if (step === 'new-password') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#05070b] text-slate-100 px-4 py-12 relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.08)_0%,transparent_55%)]"
-        />
-        <div className="w-full max-w-md relative z-10">
+      <div className="min-h-screen flex items-center justify-center bg-[#F2F1F1] text-[#101820] px-4 py-12">
+        <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white shadow-sm">
-                <Car className="w-5 h-5" />
+            <Link to="/" className="inline-flex items-center gap-3">
+              <div className="w-9 h-9 bg-[#101820] flex items-center justify-center text-white">
+                <Car className="w-4 h-4" />
               </div>
-              <span className="text-2xl font-bold tracking-tight text-white">
-                Auto<span className="text-sky-400">Group</span>
+              <span className="text-xl font-medium tracking-[-0.03em] text-[#101820]">
+                AutoGroup
               </span>
             </Link>
-            <h2 className="mt-4 text-xl font-bold text-white">Set New Password</h2>
-            <p className="mt-1 text-sm text-slate-400">
+            <h2 className="mt-5 text-2xl sm:text-3xl font-normal tracking-[-0.03em] text-[#101820]">
+              Set New Password
+            </h2>
+            <p className="mt-1.5 text-sm text-[#53565A]">
               Identity verified. Choose a strong new password for your account.
             </p>
           </div>
 
           <Card>
             <CardHeader className="pb-2">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-2 border border-emerald-400/25">
+              <div className="w-10 h-10 bg-[#F2F1F1] border border-[#D9D9D6] text-[#F06E00] flex items-center justify-center mb-2">
                 <KeyRound className="w-5 h-5" />
               </div>
-              <CardTitle className="text-base text-white">Create New Password</CardTitle>
+              <CardTitle className="text-base">Create New Password</CardTitle>
               <CardDescription>
                 Your new password must be at least 8 characters long.
               </CardDescription>
@@ -244,7 +238,7 @@ export function ForgotPasswordPage() {
                 {error && (
                   <div
                     role="alert"
-                    className="p-3 rounded-xl bg-rose-500/10 border border-rose-400/25 text-xs font-medium text-rose-200"
+                    className="p-3 border border-[#FECACA] bg-[#FEF2F2] text-xs font-medium text-[#991B1B]"
                   >
                     {error}
                   </div>
@@ -264,7 +258,7 @@ export function ForgotPasswordPage() {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="text-slate-400 hover:text-white p-1"
+                        className="text-[#75787B] hover:text-[#101820] p-1"
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -287,17 +281,17 @@ export function ForgotPasswordPage() {
                 </div>
 
                 {/* Password validation checklist */}
-                <div className="p-3 bg-white/[0.03] rounded-xl border border-white/[0.08] space-y-1.5 text-xs">
-                  <div className={`flex items-center gap-2 ${hasMinLength ? 'text-emerald-300 font-medium' : 'text-slate-400'}`}>
-                    <CheckCircle2 className={`w-3.5 h-3.5 ${hasMinLength ? 'text-emerald-400' : 'text-slate-500'}`} />
+                <div className="p-3 bg-[#F2F1F1] border border-[#D9D9D6] space-y-1.5 text-xs">
+                  <div className={`flex items-center gap-2 ${hasMinLength ? 'text-emerald-700 font-medium' : 'text-[#75787B]'}`}>
+                    <CheckCircle2 className={`w-3.5 h-3.5 ${hasMinLength ? 'text-emerald-700' : 'text-[#75787B]'}`} />
                     <span>At least 8 characters</span>
                   </div>
-                  <div className={`flex items-center gap-2 ${hasLetterAndNumber ? 'text-emerald-300 font-medium' : 'text-slate-400'}`}>
-                    <CheckCircle2 className={`w-3.5 h-3.5 ${hasLetterAndNumber ? 'text-emerald-400' : 'text-slate-500'}`} />
+                  <div className={`flex items-center gap-2 ${hasLetterAndNumber ? 'text-emerald-700 font-medium' : 'text-[#75787B]'}`}>
+                    <CheckCircle2 className={`w-3.5 h-3.5 ${hasLetterAndNumber ? 'text-emerald-700' : 'text-[#75787B]'}`} />
                     <span>Includes letters and numbers or symbols</span>
                   </div>
-                  <div className={`flex items-center gap-2 ${passwordsMatch ? 'text-emerald-300 font-medium' : 'text-slate-400'}`}>
-                    <CheckCircle2 className={`w-3.5 h-3.5 ${passwordsMatch ? 'text-emerald-400' : 'text-slate-500'}`} />
+                  <div className={`flex items-center gap-2 ${passwordsMatch ? 'text-emerald-700 font-medium' : 'text-[#75787B]'}`}>
+                    <CheckCircle2 className={`w-3.5 h-3.5 ${passwordsMatch ? 'text-emerald-700' : 'text-[#75787B]'}`} />
                     <span>Passwords match</span>
                   </div>
                 </div>
@@ -306,7 +300,7 @@ export function ForgotPasswordPage() {
                   type="submit"
                   variant="primary"
                   size="lg"
-                  className="w-full font-semibold mt-2"
+                  className="w-full mt-2"
                   isLoading={isUpdating}
                   disabled={!hasMinLength || !passwordsMatch}
                 >
@@ -323,36 +317,32 @@ export function ForgotPasswordPage() {
   // STEP 4: Render Success confirmation (Section G.4)
   if (step === 'success') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#05070b] text-slate-100 px-4 py-12 relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.08)_0%,transparent_55%)]"
-        />
-        <div className="w-full max-w-md relative z-10">
+      <div className="min-h-screen flex items-center justify-center bg-[#F2F1F1] text-[#101820] px-4 py-12">
+        <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white shadow-sm">
-                <Car className="w-5 h-5" />
+            <Link to="/" className="inline-flex items-center gap-3">
+              <div className="w-9 h-9 bg-[#101820] flex items-center justify-center text-white">
+                <Car className="w-4 h-4" />
               </div>
-              <span className="text-2xl font-bold tracking-tight text-white">
-                Auto<span className="text-sky-400">Group</span>
+              <span className="text-xl font-medium tracking-[-0.03em] text-[#101820]">
+                AutoGroup
               </span>
             </Link>
           </div>
 
           <Card className="text-center p-8">
-            <div className="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-400 mx-auto mb-4 border border-emerald-400/25">
-              <ShieldCheck className="w-7 h-7" />
+            <div className="w-12 h-12 bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] flex items-center justify-center mx-auto mb-4">
+              <ShieldCheck className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-white">Password Reset Complete</h3>
-            <p className="text-sm text-slate-400 mt-2 leading-relaxed">
+            <h3 className="text-xl font-normal tracking-tight text-[#101820]">Password Reset Complete</h3>
+            <p className="text-sm text-[#53565A] mt-2 leading-relaxed">
               Your password has been securely updated. You can now log into your account using your new credentials.
             </p>
-            <div className="mt-6 pt-6 border-t border-white/[0.08]">
+            <div className="mt-6 pt-6 border-t border-[#D9D9D6]">
               <Button
                 variant="primary"
                 size="lg"
-                className="w-full font-semibold"
+                className="w-full"
                 onClick={() => navigate('/login')}
               >
                 Sign In with New Password
@@ -366,30 +356,28 @@ export function ForgotPasswordPage() {
 
   // STEP 1: Request OTP by entering Email (Section G.1 - G.3)
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#05070b] text-slate-100 px-4 py-12 relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.08)_0%,transparent_55%)]"
-      />
-      <div className="w-full max-w-md relative z-10">
+    <div className="min-h-screen flex items-center justify-center bg-[#F2F1F1] text-[#101820] px-4 py-12">
+      <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white shadow-sm">
-              <Car className="w-5 h-5" />
+          <Link to="/" className="inline-flex items-center gap-3">
+            <div className="w-9 h-9 bg-[#101820] flex items-center justify-center text-white">
+              <Car className="w-4 h-4" />
             </div>
-            <span className="text-2xl font-bold tracking-tight text-white">
-              Auto<span className="text-sky-400">Group</span>
+            <span className="text-xl font-medium tracking-[-0.03em] text-[#101820]">
+              AutoGroup
             </span>
           </Link>
-          <h2 className="mt-4 text-xl font-bold text-white">Reset Your Password</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <h2 className="mt-5 text-2xl sm:text-3xl font-normal tracking-[-0.03em] text-[#101820]">
+            Reset Your Password
+          </h2>
+          <p className="mt-1.5 text-sm text-[#53565A]">
             Enter your registered email to receive a 6-digit recovery code
           </p>
         </div>
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-base text-white">Password Recovery</CardTitle>
+            <CardTitle className="text-base">Password Recovery</CardTitle>
             <CardDescription>
               We will send a 6-digit recovery code to your registered email address.
             </CardDescription>
@@ -399,18 +387,18 @@ export function ForgotPasswordPage() {
               {error && (
                 <div
                   role="alert"
-                  className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-400/25 text-xs font-medium text-rose-200 space-y-2"
+                  className="p-3.5 border border-[#FECACA] bg-[#FEF2F2] text-xs font-medium text-[#991B1B] space-y-2"
                 >
                   <div className="flex items-start gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B91C1C]" />
                     <span className="leading-relaxed">{error}</span>
                   </div>
 
                   {isNotRegistered && (
-                    <div className="pt-1.5 border-t border-rose-400/20">
+                    <div className="pt-1.5 border-t border-[#FECACA]">
                       <Link
                         to="/register"
-                        className="inline-flex items-center gap-1.5 font-bold text-white hover:text-sky-300 underline"
+                        className="inline-flex items-center gap-1.5 font-medium text-[#101820] hover:text-[#F06E00] underline"
                       >
                         <UserPlus className="w-3.5 h-3.5" /> Create an account here
                       </Link>
@@ -436,7 +424,7 @@ export function ForgotPasswordPage() {
                 type="submit"
                 variant="primary"
                 size="lg"
-                className="w-full font-semibold mt-2"
+                className="w-full mt-2"
                 isLoading={isLoading}
               >
                 Send Recovery Code
@@ -444,7 +432,7 @@ export function ForgotPasswordPage() {
               <div className="text-center pt-2">
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#53565A] hover:text-[#101820] transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" /> Back to Sign In
                 </Link>

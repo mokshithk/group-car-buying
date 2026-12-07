@@ -28,17 +28,17 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-[#05070b] text-slate-100 p-6">
-          <div className="w-full max-w-lg p-8 bg-[#0b1018] rounded-2xl border border-white/[0.1] shadow-[0_24px_64px_rgba(0,0,0,0.7)] text-center space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-400/25 text-rose-400 flex items-center justify-center mx-auto">
-              <AlertTriangle className="w-7 h-7" />
+        <div className="min-h-screen flex items-center justify-center bg-[#F2F1F1] text-[#101820] p-6">
+          <div className="w-full max-w-lg p-8 bg-white border border-[#D9D9D6] text-center space-y-4">
+            <div className="w-12 h-12 bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] flex items-center justify-center mx-auto">
+              <AlertTriangle className="w-6 h-6" />
             </div>
-            <h2 className="text-xl font-bold text-white">Something Went Wrong</h2>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <h2 className="text-xl font-normal tracking-tight text-[#101820]">Something Went Wrong</h2>
+            <p className="text-xs text-[#53565A] leading-relaxed">
               An unexpected error occurred while rendering this page.
             </p>
             {this.state.error && (
-              <div className="p-3 bg-[#070b11] border border-white/[0.08] rounded-xl text-left text-xs font-mono text-slate-300 overflow-auto max-h-32">
+              <div className="p-3 bg-[#F2F1F1] border border-[#D9D9D6] text-left text-xs font-mono text-[#53565A] overflow-auto max-h-32">
                 {this.state.error.message}
               </div>
             )}
