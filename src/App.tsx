@@ -1,5 +1,7 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from '@/context/AuthContext';
+import { SurfaceProvider } from '@/context/SurfaceContext';
 import { ToastProvider } from '@/components/ui';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { HomePage } from '@/pages/public/HomePage';
@@ -65,6 +67,27 @@ import { isSupabaseConfigured } from '@/lib/supabase';
 import { SupabaseErrorScreen } from '@/components/common/SupabaseErrorScreen';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 
+function AppShell({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
+  return (
+    <SurfaceProvider surface={isAdminRoute ? 'light' : 'studio'}>
+      <ToastProvider>
+        <div
+          className={
+            isAdminRoute
+              ? 'admin-surface min-h-screen flex flex-col bg-surface-canvas text-slate-800'
+              : 'studio-surface min-h-screen flex flex-col bg-[#05070b] text-slate-100'
+          }
+        >
+          <main className="flex-1">{children}</main>
+        </div>
+      </ToastProvider>
+    </SurfaceProvider>
+  );
+}
+
 export default function App() {
   if (!isSupabaseConfigured()) {
     return <SupabaseErrorScreen />;
@@ -73,11 +96,9 @@ export default function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <ToastProvider>
-          <BrowserRouter>
-            <div className="min-h-screen flex flex-col bg-surface-canvas">
-              <main className="flex-1">
-                <Routes>
+        <BrowserRouter>
+          <AppShell>
+            <Routes>
                 {/* Public Pages */}
                 <Route path="/" element={<HomePage />} />
                 <Route path="/cars/:id" element={<CarDetailPage />} />
@@ -487,11 +508,9 @@ export default function App() {
                 {/* Catch-all */}
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
-            </main>
-          </div>
+          </AppShell>
         </BrowserRouter>
-      </ToastProvider>
-    </AuthProvider>
-  </ErrorBoundary>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

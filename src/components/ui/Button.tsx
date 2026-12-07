@@ -1,10 +1,6 @@
-/**
- * Inspired by tactile button patterns from uiverse.io (e.g., https://uiverse.io/elements/buttons)
- * Styled with AutoGroup design tokens: subtle inner highlight, active press scale, accessible focus rings.
- * License: MIT
- */
 import React, { forwardRef } from 'react';
 import { cn } from '@/lib/utils';
+import { useUISurface } from '@/context/SurfaceContext';
 import { Loader2 } from 'lucide-react';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -30,10 +26,30 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const baseStyles =
-      'inline-flex items-center justify-center font-medium transition-all duration-150 select-none rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50';
+    const surface = useUISurface();
+    const isStudio = surface === 'studio';
 
-    const variants = {
+    const baseStyles = cn(
+      'inline-flex items-center justify-center font-medium transition-all duration-150 select-none rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45',
+      isStudio && 'focus-visible:ring-offset-[#05070b]'
+    );
+
+    const studioVariants = {
+      primary:
+        'bg-white text-slate-950 font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.45),0_6px_20px_rgba(255,255,255,0.08)] hover:bg-slate-200 active:bg-slate-300 focus-visible:ring-white/60 border border-white/80',
+      secondary:
+        'bg-white/[0.06] text-slate-100 border border-white/[0.14] backdrop-blur-md hover:bg-white/[0.12] hover:border-white/25 hover:text-white active:bg-white/[0.16] focus-visible:ring-white/40',
+      outline:
+        'border border-white/20 bg-transparent text-slate-100 hover:bg-white/[0.08] hover:border-white/35 hover:text-white active:bg-white/[0.12] focus-visible:ring-white/40',
+      ghost:
+        'text-slate-300 hover:bg-white/[0.08] hover:text-white active:bg-white/[0.12] focus-visible:ring-white/30',
+      danger:
+        'bg-rose-500/15 text-rose-200 border border-rose-400/35 hover:bg-rose-500/25 hover:text-white active:bg-rose-500/30 focus-visible:ring-rose-400',
+      success:
+        'bg-emerald-500/15 text-emerald-200 border border-emerald-400/35 hover:bg-emerald-500/25 hover:text-white active:bg-emerald-500/30 focus-visible:ring-emerald-400',
+    };
+
+    const lightVariants = {
       primary:
         'bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800 focus-visible:ring-brand-500 border border-brand-500/30',
       secondary:
@@ -48,10 +64,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 active:bg-emerald-800 focus-visible:ring-emerald-500 border border-emerald-500/30',
     };
 
+    const variants = isStudio ? studioVariants : lightVariants;
+
     const sizes = {
-      sm: 'text-xs px-3 py-1.5 gap-1.5 min-h-[32px]',
+      sm: 'text-xs px-3 py-1.5 gap-1.5 min-h-[34px]',
       md: 'text-sm px-4 py-2 gap-2 min-h-[40px]',
-      lg: 'text-base px-5 py-2.5 gap-2.5 min-h-[48px]',
+      lg: 'text-base px-5 py-2.5 gap-2.5 min-h-[46px]',
     };
 
     return (

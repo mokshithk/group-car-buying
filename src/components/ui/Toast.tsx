@@ -4,6 +4,7 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { CheckCircle2, AlertTriangle, AlertCircle, Info, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useUISurface } from '@/context/SurfaceContext';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
@@ -24,6 +25,7 @@ const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const isStudio = useUISurface() === 'studio';
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -45,18 +47,25 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   );
 
   const icons = {
-    success: <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />,
-    error: <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />,
-    warning: <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />,
-    info: <Info className="w-5 h-5 text-brand-600 shrink-0" />,
+    success: <CheckCircle2 className={cn('w-5 h-5 shrink-0', isStudio ? 'text-emerald-400' : 'text-emerald-600')} />,
+    error: <AlertCircle className={cn('w-5 h-5 shrink-0', isStudio ? 'text-rose-400' : 'text-rose-600')} />,
+    warning: <AlertTriangle className={cn('w-5 h-5 shrink-0', isStudio ? 'text-amber-400' : 'text-amber-600')} />,
+    info: <Info className={cn('w-5 h-5 shrink-0', isStudio ? 'text-sky-400' : 'text-brand-600')} />,
   };
 
-  const borders = {
-    success: 'border-emerald-200 bg-emerald-50/50',
-    error: 'border-rose-200 bg-rose-50/50',
-    warning: 'border-amber-200 bg-amber-50/50',
-    info: 'border-brand-200 bg-brand-50/50',
-  };
+  const borders = isStudio
+    ? {
+        success: 'border-emerald-400/30 bg-[#0b1018]/95 text-slate-100',
+        error: 'border-rose-400/30 bg-[#0b1018]/95 text-slate-100',
+        warning: 'border-amber-400/30 bg-[#0b1018]/95 text-slate-100',
+        info: 'border-sky-400/30 bg-[#0b1018]/95 text-slate-100',
+      }
+    : {
+        success: 'border-emerald-200 bg-emerald-50/50 bg-white',
+        error: 'border-rose-200 bg-rose-50/50 bg-white',
+        warning: 'border-amber-200 bg-amber-50/50 bg-white',
+        info: 'border-brand-200 bg-brand-50/50 bg-white',
+      };
 
   return (
     <ToastContext.Provider value={{ toast, removeToast }}>
@@ -70,18 +79,27 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={t.id}
             className={cn(
-              'pointer-events-auto flex items-start gap-3 p-4 rounded-xl border bg-white shadow-elevated transition-all duration-200',
+              'pointer-events-auto flex items-start gap-3 p-4 rounded-xl border shadow-elevated backdrop-blur-xl transition-all duration-200',
               borders[t.type]
             )}
           >
             {icons[t.type]}
             <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-slate-900">{t.title}</h4>
-              {t.message && <p className="mt-0.5 text-xs text-slate-600">{t.message}</p>}
+              <h4 className={cn('text-sm font-semibold', isStudio ? 'text-white' : 'text-slate-900')}>
+                {t.title}
+              </h4>
+              {t.message && (
+                <p className={cn('mt-0.5 text-xs', isStudio ? 'text-slate-300' : 'text-slate-600')}>
+                  {t.message}
+                </p>
+              )}
             </div>
             <button
               onClick={() => removeToast(t.id)}
-              className="text-slate-400 hover:text-slate-600 p-0.5 rounded transition-colors"
+              className={cn(
+                'p-0.5 rounded transition-colors',
+                isStudio ? 'text-slate-400 hover:text-white' : 'text-slate-400 hover:text-slate-600'
+              )}
               aria-label="Dismiss notification"
             >
               <X className="w-4 h-4" />
