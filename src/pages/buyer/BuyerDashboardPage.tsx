@@ -175,10 +175,10 @@ export function BuyerDashboardPage() {
         {/* Welcome Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Welcome back, {profile?.full_name?.split(' ')[0] || 'Buyer'}
             </h1>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Your active buying groups, live dealer quotations, and bookings at a glance.
             </p>
           </div>
@@ -198,27 +198,27 @@ export function BuyerDashboardPage() {
         </div>
 
         {loadError && (
-          <div className="p-4 rounded-2xl bg-red-50 border border-red-200 flex items-center gap-3 text-xs text-red-800">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-3 text-xs text-rose-200">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         {/* LIVE EXPIRING QUOTE WARNING BANNER */}
         {expiringQuote && (
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-300/80 flex items-start gap-3">
-            <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/25 flex items-start gap-3">
+            <Clock className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
             <div className="flex-1 text-xs">
-              <div className="font-bold text-amber-900">
+              <div className="font-bold text-amber-200">
                 Quotation Expiring Soon: {expiringQuote.car_label}
               </div>
-              <p className="text-amber-800 mt-0.5 leading-relaxed">
+              <p className="text-amber-200/80 mt-0.5 leading-relaxed">
                 Dealership quotation from <strong>{expiringQuote.dealership_name}</strong> expires in{' '}
                 {expiringQuote.hours_left} hour{expiringQuote.hours_left === 1 ? '' : 's'}. Review the on-road price breakdown if you wish to lock your price.
               </p>
             </div>
             <Link to={`/buyer/groups/${expiringQuote.group_id}/offers`} className="shrink-0">
-              <Button variant="primary" size="sm" className="bg-amber-600 hover:bg-amber-700 text-xs">
+              <Button variant="primary" size="sm" className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs">
                 Review Quote
               </Button>
             </Link>
@@ -229,52 +229,52 @@ export function BuyerDashboardPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-500">My Active Groups</span>
-              <Users className="w-4 h-4 text-brand-600" />
+              <span className="text-xs font-semibold uppercase text-slate-400">My Active Groups</span>
+              <Users className="w-4 h-4 text-slate-300" />
             </div>
-            <div className="text-2xl font-black text-slate-900 mt-2">
+            <div className="text-2xl font-black text-white mt-2">
               {activeGroups.length}
             </div>
-            <div className="text-[11px] text-slate-500 mt-1">Joined tenders</div>
+            <div className="text-[11px] text-slate-400 mt-1">Joined tenders</div>
           </Card>
 
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-500">Live Quotes</span>
-              <Tag className="w-4 h-4 text-emerald-600" />
+              <span className="text-xs font-semibold uppercase text-slate-400">Live Quotes</span>
+              <Tag className="w-4 h-4 text-emerald-400" />
             </div>
-            <div className="text-2xl font-black text-emerald-700 mt-2">{liveQuotesCount}</div>
-            <div className="text-[11px] text-slate-500 mt-1">On your active groups</div>
+            <div className="text-2xl font-black text-emerald-300 mt-2">{liveQuotesCount}</div>
+            <div className="text-[11px] text-slate-400 mt-1">On your active groups</div>
           </Card>
 
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-500">My Bookings</span>
-              <ShoppingBag className="w-4 h-4 text-indigo-600" />
+              <span className="text-xs font-semibold uppercase text-slate-400">My Bookings</span>
+              <ShoppingBag className="w-4 h-4 text-slate-300" />
             </div>
-            <div className="text-2xl font-black text-slate-900 mt-2">{activeBookingsCount}</div>
-            <div className="text-[11px] text-indigo-600 font-medium mt-1">
+            <div className="text-2xl font-black text-white mt-2">{activeBookingsCount}</div>
+            <div className="text-[11px] text-slate-300 font-medium mt-1">
               {activeBookingsCount > 0 ? 'Active price locks' : 'No active bookings'}
             </div>
           </Card>
 
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-500">Saved Wishlist</span>
+              <span className="text-xs font-semibold uppercase text-slate-400">Saved Wishlist</span>
               <Bookmark className="w-4 h-4 text-purple-600" />
             </div>
-            <div className="text-2xl font-black text-slate-900 mt-2">
+            <div className="text-2xl font-black text-white mt-2">
               {wishlistCount}
             </div>
-            <div className="text-[11px] text-slate-500 mt-1">Variants tracked</div>
+            <div className="text-[11px] text-slate-400 mt-1">Variants tracked</div>
           </Card>
         </div>
 
         {/* MY ACTIVE GROUPS */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">My Active Buying Groups</h2>
-            <Link to="/buyer/groups" className="text-xs font-semibold text-brand-600 hover:underline">
+            <h2 className="text-lg font-bold text-white">My Active Buying Groups</h2>
+            <Link to="/buyer/groups" className="text-xs font-semibold text-slate-300 hover:underline">
               View all
             </Link>
           </div>
@@ -284,8 +284,8 @@ export function BuyerDashboardPage() {
           ) : activeGroups.length === 0 ? (
             <Card className="text-center py-12 p-6">
               <Users className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-              <h3 className="text-sm font-bold text-slate-800">No active groups</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1 mb-4">
+              <h3 className="text-sm font-bold text-slate-100">No active groups</h3>
+              <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1 mb-4">
                 You haven't joined any district buying groups yet.
               </p>
               <Link to="/buyer/groups/find">
@@ -309,16 +309,16 @@ export function BuyerDashboardPage() {
                           <Badge variant="brand" size="sm">
                             {group.variant?.model?.manufacturer?.name}
                           </Badge>
-                          <h3 className="text-base font-bold text-slate-900">
+                          <h3 className="text-base font-bold text-white">
                             {group.variant?.model?.name} — {group.variant?.name}
                           </h3>
                           {isStrong && (
                             <Badge variant="milestone" size="sm">
-                              <Sparkles className="w-3 h-3 text-indigo-600 mr-1" /> Strong
+                              <Sparkles className="w-3 h-3 text-slate-300 mr-1" /> Strong
                             </Badge>
                           )}
                         </div>
-                        <div className="text-xs text-slate-500 flex flex-wrap items-center gap-2">
+                        <div className="text-xs text-slate-400 flex flex-wrap items-center gap-2">
                           <span>
                             {activeCount} Member{activeCount === 1 ? '' : 's'}
                           </span>
@@ -326,13 +326,13 @@ export function BuyerDashboardPage() {
                           <span>Ex-Showroom: {formatINR(group.variant?.ex_showroom_price)}</span>
                           <span>•</span>
                           {quoteCount > 0 ? (
-                            <span className="text-emerald-700 font-semibold">
+                            <span className="text-emerald-300 font-semibold">
                               {quoteCount} Live Quote{quoteCount === 1 ? '' : 's'}
                             </span>
                           ) : group.is_visible_to_dealers ? (
-                            <span className="text-brand-700 font-medium">Open for dealer quotes</span>
+                            <span className="text-white font-medium">Open for dealer quotes</span>
                           ) : (
-                            <span className="text-amber-700 font-medium">
+                            <span className="text-amber-300 font-medium">
                               Forming ({Math.max(1, visibilityThreshold - activeCount)} more to unlock)
                             </span>
                           )}
@@ -364,32 +364,32 @@ export function BuyerDashboardPage() {
         {/* RECENT ACTIVITY FEED */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">Recent Activity</h2>
-            <Link to="/buyer/notifications" className="text-xs font-semibold text-brand-600 hover:underline">
+            <h2 className="text-lg font-bold text-white">Recent Activity</h2>
+            <Link to="/buyer/notifications" className="text-xs font-semibold text-slate-300 hover:underline">
               All notifications
             </Link>
           </div>
           {notifications.length === 0 ? (
-            <Card className="p-6 text-center text-xs text-slate-500">
+            <Card className="p-6 text-center text-xs text-slate-400">
               <Bell className="w-6 h-6 text-slate-300 mx-auto mb-2" />
               No notifications yet. Activity updates on your joined groups, quotations, and bookings will appear here.
             </Card>
           ) : (
-            <Card className="divide-y divide-slate-100 p-2">
+            <Card className="divide-y divide-white/[0.06] p-2">
               {notifications.map((notif) => (
                 <div key={notif.id} className="p-4 flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-full bg-white/[0.08] border border-white/[0.12] text-slate-200 flex items-center justify-center shrink-0 mt-0.5">
                     {notif.type === 'PRICE_CHANGE' ? (
-                      <Tag className="w-4 h-4 text-emerald-600" />
+                      <Tag className="w-4 h-4 text-emerald-400" />
                     ) : notif.type === 'NEW_BOOKING' ? (
-                      <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+                      <CheckCircle2 className="w-4 h-4 text-slate-300" />
                     ) : (
                       <Bell className="w-4 h-4" />
                     )}
                   </div>
                   <div className="flex-1 text-xs">
-                    <div className="font-semibold text-slate-900">{notif.title}</div>
-                    <div className="text-slate-500 mt-0.5">{notif.message}</div>
+                    <div className="font-semibold text-white">{notif.title}</div>
+                    <div className="text-slate-400 mt-0.5">{notif.message}</div>
                     <div className="text-[10px] text-slate-400 mt-1">
                       {formatDateTime(notif.created_at)}
                     </div>

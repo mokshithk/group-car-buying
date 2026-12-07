@@ -117,15 +117,15 @@ export function GroupDetailPage() {
     return (
       <BuyerLayout>
         <div className="max-w-xl mx-auto py-12 text-center space-y-6">
-          <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
+          <div className="w-16 h-16 rounded-2xl bg-white/[0.06] border border-white/[0.1] flex items-center justify-center mx-auto text-slate-400">
             <AlertTriangle className="w-8 h-8" />
           </div>
           <div>
             <Badge variant="danger" size="md">Group {group.status}</Badge>
-            <h2 className="text-2xl font-bold text-slate-900 mt-2">
+            <h2 className="text-2xl font-bold text-white mt-2">
               This buying group has concluded
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               The validity window has closed or the tender was cancelled before booking.
             </p>
           </div>
@@ -151,8 +151,8 @@ export function GroupDetailPage() {
     return (
       <BuyerLayout>
         <div className="py-20 text-center space-y-3">
-          <AlertCircle className="w-8 h-8 text-red-500 mx-auto" />
-          <h2 className="text-lg font-bold text-slate-900">
+          <AlertCircle className="w-8 h-8 text-rose-400 mx-auto" />
+          <h2 className="text-lg font-bold text-white">
             {loadError || 'Group not found'}
           </h2>
           <Link to="/buyer/groups/find">
@@ -265,14 +265,14 @@ export function GroupDetailPage() {
         <div className="flex items-center justify-between">
           <Link
             to="/buyer/groups"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-slate-100 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to My Groups
           </Link>
           {isMember && (
             <button
               onClick={() => setShowLeaveModal(true)}
-              className="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-rose-400 hover:text-rose-300 hover:underline flex items-center gap-1"
             >
               <LogOut className="w-3.5 h-3.5" /> Leave Group
             </button>
@@ -289,24 +289,24 @@ export function GroupDetailPage() {
                 <Badge variant="default">{group.variant?.fuel_type}</Badge>
                 {isStrongGroup && (
                   <Badge variant="milestone">
-                    <Sparkles className="w-3.5 h-3.5 text-indigo-600 mr-1" />
+                    <Sparkles className="w-3.5 h-3.5 text-slate-300 mr-1" />
                     Strong Group ({activeCount}/{group.target_members})
                   </Badge>
                 )}
                 {isCreator && (
-                  <Badge variant="default" className="bg-slate-800 text-white border-slate-700">
+                  <Badge variant="default" className="bg-white/[0.08] text-slate-200 border-white/[0.12]">
                     You are Group Creator
                   </Badge>
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                 {group.variant?.model?.name} — {group.variant?.name}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
                 <span>
-                  District: <strong className="text-slate-900">{group.district?.name}</strong>
+                  District: <strong className="text-white">{group.district?.name}</strong>
                 </span>
                 <span>•</span>
                 <span>
@@ -315,12 +315,12 @@ export function GroupDetailPage() {
                 <span>•</span>
                 <span>
                   Indicative Ex-Showroom:{' '}
-                  <strong className="text-slate-900">
+                  <strong className="text-white">
                     {formatINR(group.variant?.ex_showroom_price)}
                   </strong>
                 </span>
                 <span>•</span>
-                <span className="text-brand-700 font-semibold">
+                <span className="text-white font-semibold">
                   {group.bookings_so_far || 0} Booked So Far
                 </span>
               </div>
@@ -328,23 +328,23 @@ export function GroupDetailPage() {
               {/* Waiting text / Countdown or Visibility Confirmation */}
               <div className="pt-2">
                 {group.status === 'COMPLETED' ? (
-                  <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 flex items-center gap-2.5 text-xs text-slate-800 font-medium">
-                    <ShieldCheck className="w-4 h-4 text-slate-600 shrink-0" />
+                  <div className="p-3 rounded-xl bg-white/[0.06] border border-white/[0.1] flex items-center gap-2.5 text-xs text-slate-100 font-medium">
+                    <ShieldCheck className="w-4 h-4 text-slate-300 shrink-0" />
                     <span>
                       <strong>Group Completed:</strong> Bookings for this buying pool have concluded.
                     </span>
                   </div>
                 ) : isVisibleToDealers ? (
-                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 text-xs text-emerald-900 font-medium">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center gap-2.5 text-xs text-emerald-200 font-medium">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>
                       <strong>Visible to Authorized Dealers:</strong> Showrooms in {group.district?.name} are actively reviewing this group and submitting quotes.
                     </span>
                   </div>
                 ) : (
-                  <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1 text-xs text-amber-900">
+                  <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/25 space-y-1 text-xs text-amber-200">
                     <div className="flex items-center gap-2 font-bold">
-                      <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+                      <Clock className="w-4 h-4 text-amber-300 shrink-0" />
                       <span>Dealer Visibility Waiting Gate</span>
                     </div>
                     <p className="leading-relaxed">
@@ -396,14 +396,14 @@ export function GroupDetailPage() {
 
         {/* PROMOTED INVITE LINK (Promoted while group has < visibilityThreshold members) */}
         {isOpenGroup && activeCount < visibilityThreshold && (
-          <Card className="bg-gradient-to-r from-blue-500/10 via-brand-50 to-indigo-500/10 border-brand-200">
+          <Card className="bg-gradient-to-r from-[#111827] via-[#0e1522] to-[#0b1018] border-white/[0.12]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-2">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-700">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
                   <Share2 className="w-4 h-4" />
                   <span>Invite Local Buyers & Unlock Quotes Faster</span>
                 </div>
-                <p className="text-xs text-slate-600 max-w-lg">
+                <p className="text-xs text-slate-300 max-w-lg">
                   Share your private group invite link. Once {visibilityThreshold} buyers in {group.district?.name} join, dealers are immediately notified to submit quotations.
                 </p>
               </div>
@@ -429,39 +429,39 @@ export function GroupDetailPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-3">
                 <div>
-                  <CardTitle className="text-base text-slate-900">
+                  <CardTitle className="text-base text-white">
                     Group Members ({activeCount})
                   </CardTitle>
-                  <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <div className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Privacy enforced: First name + last initial only</span>
                   </div>
                 </div>
                 {isStrongGroup && <Badge variant="milestone" size="sm">Strong</Badge>}
               </CardHeader>
               <CardContent>
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-white/[0.06]">
                   {members.map((m, index) => (
                     <div key={m.id} className="py-3 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-700">
+                        <div className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.1] flex items-center justify-center text-xs font-bold text-slate-200">
                           {m.profile?.full_name ? m.profile.full_name.charAt(0) : index + 1}
                         </div>
                         <div>
-                          <div className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
+                          <div className="text-sm font-semibold text-white flex items-center gap-1.5">
                             {formatMemberName(m.profile?.full_name)}
                             {m.is_creator && (
-                              <span className="text-[10px] font-bold text-brand-600 bg-brand-50 px-1.5 py-0.5 rounded">
+                              <span className="text-[10px] font-bold text-slate-950 bg-white px-1.5 py-0.5 rounded">
                                 Creator
                               </span>
                             )}
                             {m.user_id === user?.id && (
-                              <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+                              <span className="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/25 px-1.5 py-0.5 rounded">
                                 You
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-slate-600">
+                          <div className="text-[11px] text-slate-300">
                             Joined {formatDate(m.joined_at)}
                           </div>
                         </div>
@@ -479,17 +479,17 @@ export function GroupDetailPage() {
           <div className="lg:col-span-6 space-y-4">
             <Card>
               <CardHeader>
-                <CardTitle className="text-base text-slate-900">Group Status Timeline</CardTitle>
+                <CardTitle className="text-base text-white">Group Status Timeline</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+                <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-white/[0.12]">
                   {/* Event 1 */}
                   <div className="relative flex items-start gap-3">
-                    <div className="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-brand-600 ring-4 ring-white" />
+                    <div className="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-white ring-4 ring-[#0b1018]" />
                     <div>
-                      <div className="text-xs font-bold text-slate-900">Group Created</div>
-                      <div className="text-[11px] text-slate-500">{formatDate(group.created_at)}</div>
-                      <p className="text-xs text-slate-600 mt-0.5">
+                      <div className="text-xs font-bold text-white">Group Created</div>
+                      <div className="text-[11px] text-slate-400">{formatDate(group.created_at)}</div>
+                      <p className="text-xs text-slate-300 mt-0.5">
                         Initiated in {group.district?.name} with milestone target of {group.target_members} members.
                       </p>
                     </div>
@@ -498,16 +498,16 @@ export function GroupDetailPage() {
                   {/* Event 2 */}
                   <div className="relative flex items-start gap-3">
                     <div
-                      className={`absolute -left-6 top-1 w-3.5 h-3.5 rounded-full ring-4 ring-white ${
-                        isVisibleToDealers ? 'bg-emerald-600' : 'bg-slate-300'
+                      className={`absolute -left-6 top-1 w-3.5 h-3.5 rounded-full ring-4 ring-[#0b1018] ${
+                        isVisibleToDealers ? 'bg-emerald-400' : 'bg-slate-700'
                       }`}
                     />
                     <div>
-                      <div className="text-xs font-bold text-slate-900">Dealer Visibility Unlocked</div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-xs font-bold text-white">Dealer Visibility Unlocked</div>
+                      <div className="text-[11px] text-slate-400">
                         {isVisibleToDealers ? 'Condition Met' : 'Awaiting 3 members or 20-day rule'}
                       </div>
-                      <p className="text-xs text-slate-600 mt-0.5">
+                      <p className="text-xs text-slate-300 mt-0.5">
                         {isVisibleToDealers
                           ? 'Group tender opened to verified district dealerships.'
                           : 'Dealerships will be invited once membership threshold is achieved.'}
@@ -518,17 +518,17 @@ export function GroupDetailPage() {
                   {/* Event 3 */}
                   <div className="relative flex items-start gap-3">
                     <div
-                      className={`absolute -left-6 top-1 w-3.5 h-3.5 rounded-full ring-4 ring-white ${
+                      className={`absolute -left-6 top-1 w-3.5 h-3.5 rounded-full ring-4 ring-[#0b1018] ${
                         group.status === 'OPEN_FOR_QUOTES' ||
                         group.status === 'OFFERS_RECEIVED' ||
                         group.status === 'COMPLETED'
-                          ? 'bg-brand-600'
-                          : 'bg-slate-300'
+                          ? 'bg-white'
+                          : 'bg-slate-700'
                       }`}
                     />
                     <div>
-                      <div className="text-xs font-bold text-slate-900">Quotation Competition</div>
-                      <p className="text-xs text-slate-600 mt-0.5">
+                      <div className="text-xs font-bold text-white">Quotation Competition</div>
+                      <p className="text-xs text-slate-300 mt-0.5">
                         Dealers submit competitive, itemized on-road prices. Buyers compare and choose "I'm interested" or "Book now".
                       </p>
                     </div>
@@ -538,7 +538,7 @@ export function GroupDetailPage() {
             </Card>
 
             {/* Privacy notice box */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
+            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs text-slate-300 flex items-start gap-2.5">
               <HelpCircle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
               <div>
                 <strong>Ownership Rule:</strong> If the group creator leaves, the next active member is automatically designated as group owner.
@@ -569,12 +569,12 @@ export function GroupDetailPage() {
             </div>
           }
         >
-          <div className="text-xs text-slate-600 space-y-2 pt-2">
+          <div className="text-xs text-slate-300 space-y-2 pt-2">
             <p>
               Are you sure you want to leave <strong>{group.variant?.model?.name} ({group.variant?.name})</strong>?
             </p>
             {isCreator && (
-              <p className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-900">
+              <p className="p-3 bg-amber-500/10 border border-amber-400/25 rounded-lg text-amber-200">
                 ⚠️ As the group creator, leaving will transfer group ownership to the next active member.
               </p>
             )}

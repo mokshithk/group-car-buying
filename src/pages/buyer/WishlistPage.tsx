@@ -104,19 +104,19 @@ export function WishlistPage() {
       <div className="space-y-6">
         <div>
           <div className="flex items-center gap-2">
-            <Bookmark className="w-5 h-5 text-brand-600" />
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <Bookmark className="w-5 h-5 text-slate-300" />
+            <h1 className="text-2xl font-bold tracking-tight text-white">
               My Saved Wishlist
             </h1>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             Track car variants you are considering and find active buying groups in your district.
           </p>
         </div>
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-center gap-2.5 text-xs text-red-800">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center gap-2.5 text-xs text-rose-200">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
@@ -126,8 +126,8 @@ export function WishlistPage() {
         ) : savedVariants.length === 0 ? (
           <Card className="text-center py-16 p-8">
             <Bookmark className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-800">Your wishlist is empty</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1 mb-6">
+            <h3 className="text-base font-bold text-slate-100">Your wishlist is empty</h3>
+            <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1 mb-6">
               Browse vehicles from the catalog and tap "Wishlist" on any variant to track it here.
             </p>
             <Link to="/#cars">
@@ -153,12 +153,12 @@ export function WishlistPage() {
                         {variant.fuel_type}
                       </Badge>
                     </div>
-                    <h3 className="text-lg font-bold text-slate-900">
+                    <h3 className="text-lg font-bold text-white">
                       {model.name} — {variant.name}
                     </h3>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-slate-400">
                       Indicative Ex-Showroom:{' '}
-                      <strong className="text-slate-900 font-bold">
+                      <strong className="text-white font-bold">
                         {formatINR(variant.ex_showroom_price)}
                       </strong>
                     </div>
@@ -172,7 +172,7 @@ export function WishlistPage() {
                     </Link>
                     <button
                       onClick={() => handleRemove(variant.id)}
-                      className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                      className="p-2 rounded-lg text-slate-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors"
                       title="Remove from wishlist"
                     >
                       <Trash2 className="w-4 h-4" />
