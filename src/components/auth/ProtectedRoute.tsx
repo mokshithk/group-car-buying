@@ -1,10 +1,12 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import { useUISurface } from '@/context/SurfaceContext';
 import { isAdminRole } from '@/lib/adminHelpers';
 import { ForbiddenPage } from '@/pages/admin/ForbiddenPage';
 import { UserRole } from '@/types';
 import { Skeleton, Button } from '@/components/ui';
+import { cn } from '@/lib/utils';
 import { AlertTriangle, LogOut } from 'lucide-react';
 
 interface ProtectedRouteProps {
@@ -19,11 +21,17 @@ export function ProtectedRoute({
   requireVerifiedDealer = false,
 }: ProtectedRouteProps) {
   const { user, profile, dealership, mustChangePassword, isLoading, logout } = useAuth();
+  const isStudio = useUISurface() === 'studio';
   const location = useLocation();
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-surface-canvas p-6">
+      <div
+        className={cn(
+          'min-h-screen flex items-center justify-center p-6',
+          isStudio ? 'bg-[#05070b]' : 'bg-surface-canvas'
+        )}
+      >
         <div className="w-full max-w-md space-y-4">
           <Skeleton className="h-10 w-3/4 mx-auto rounded-lg" />
           <Skeleton className="h-32 w-full rounded-2xl" />
@@ -41,13 +49,34 @@ export function ProtectedRoute({
   // 2. If logged in but profile is missing or role is unknown, show clear error & sign-out button
   if (!profile || !profile.role || !['buyer', 'dealer', 'admin', 'super_admin'].includes(profile.role)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-surface-canvas p-6">
-        <div className="w-full max-w-md p-6 bg-white rounded-2xl border border-slate-200 shadow-elevated text-center space-y-4">
-          <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
+      <div
+        className={cn(
+          'min-h-screen flex items-center justify-center p-6',
+          isStudio ? 'bg-[#05070b]' : 'bg-surface-canvas'
+        )}
+      >
+        <div
+          className={cn(
+            'w-full max-w-md p-6 rounded-2xl border text-center space-y-4',
+            isStudio
+              ? 'bg-[#0b1018] border-white/[0.1] text-slate-100'
+              : 'bg-white border-slate-200 shadow-elevated'
+          )}
+        >
+          <div
+            className={cn(
+              'w-12 h-12 rounded-xl border flex items-center justify-center mx-auto',
+              isStudio
+                ? 'bg-amber-500/10 border-amber-400/25 text-amber-400'
+                : 'bg-amber-50 border-amber-200 text-amber-600'
+            )}
+          >
             <AlertTriangle className="w-6 h-6" />
           </div>
-          <h2 className="text-lg font-bold text-slate-900">Account Profile Not Found</h2>
-          <p className="text-xs text-slate-500 leading-relaxed">
+          <h2 className={cn('text-lg font-bold', isStudio ? 'text-white' : 'text-slate-900')}>
+            Account Profile Not Found
+          </h2>
+          <p className={cn('text-xs leading-relaxed', isStudio ? 'text-slate-400' : 'text-slate-500')}>
             Your login session is authenticated, but no valid profile or recognized role was found for your account in the database.
           </p>
           <div className="pt-2">

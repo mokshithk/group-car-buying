@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
+import { useUISurface } from '@/context/SurfaceContext';
+import { cn } from '@/lib/utils';
 import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui';
 import { Mail, ArrowRight, RefreshCw, ArrowLeft, ShieldCheck, AlertCircle, KeyRound, Sparkles } from 'lucide-react';
 
@@ -316,26 +318,43 @@ export function OtpVerification({
     }
   };
 
+  const isStudio = useUISurface() === 'studio';
   const isComplete = digits.every((d) => d.length === 1);
 
   return (
-    <Card className="shadow-elevated border-slate-200/80 max-w-md mx-auto">
+    <Card className={cn('max-w-md mx-auto', !isStudio && 'shadow-elevated border-slate-200/80')}>
       <CardHeader className="text-center pb-2">
-        <div className="w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 flex items-center justify-center text-brand-600 mx-auto mb-3">
+        <div
+          className={cn(
+            'w-14 h-14 rounded-2xl border flex items-center justify-center mx-auto mb-3',
+            isStudio
+              ? 'bg-sky-500/10 border-sky-400/25 text-sky-300'
+              : 'bg-brand-50 border-brand-200 text-brand-600'
+          )}
+        >
           <Mail className="w-7 h-7" />
         </div>
-        <CardTitle className="text-xl text-slate-900">
+        <CardTitle className={cn('text-xl', isStudio ? 'text-white' : 'text-slate-900')}>
           {title || 'Verify Your Email'}
         </CardTitle>
-        <CardDescription className="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed mt-1">
+        <CardDescription
+          className={cn(
+            'text-xs max-w-sm mx-auto leading-relaxed mt-1',
+            isStudio ? 'text-slate-400' : 'text-slate-600'
+          )}
+        >
           {description || (
             <>
-              Enter the 6-digit verification code for <strong className="text-slate-900">{email}</strong>.
+              Enter the 6-digit verification code for{' '}
+              <strong className={isStudio ? 'text-white' : 'text-slate-900'}>{email}</strong>.
               {onChangeEmail && (
                 <button
                   type="button"
                   onClick={onChangeEmail}
-                  className="block mx-auto mt-1 font-semibold text-brand-600 hover:text-brand-700 underline text-[11px]"
+                  className={cn(
+                    'block mx-auto mt-1 font-semibold underline text-[11px]',
+                    isStudio ? 'text-sky-400 hover:text-sky-300' : 'text-brand-600 hover:text-brand-700'
+                  )}
                 >
                   Change email address
                 </button>
@@ -348,30 +367,44 @@ export function OtpVerification({
       <CardContent className="space-y-5 pt-3">
         {/* Status Banner: Real SMTP vs Missing/Failed Credentials */}
         {devCode && (
-          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2 shadow-subtle">
-            <div className="text-[11px] text-amber-800 leading-snug">
+          <div
+            className={cn(
+              'p-3 rounded-xl border text-xs space-y-2',
+              isStudio
+                ? 'bg-amber-500/10 border-amber-400/25 text-amber-200'
+                : 'bg-amber-50 border-amber-200 text-amber-900 shadow-subtle'
+            )}
+          >
+            <div className={cn('text-[11px] leading-snug', isStudio ? 'text-amber-200/90' : 'text-amber-800')}>
               {smtpErr ? (
                 <span>
                   <strong>SMTP delivery failed:</strong> {smtpErr}. Verify{' '}
-                  <code className="bg-amber-100 px-1 rounded">SMTP_EMAIL</code> &amp;{' '}
-                  <code className="bg-amber-100 px-1 rounded">SMTP_PASSWORD</code> in{' '}
-                  <code className="bg-amber-100 px-1 rounded">.env.local</code>.
+                  <code className={cn('px-1 rounded', isStudio ? 'bg-white/10' : 'bg-amber-100')}>SMTP_EMAIL</code> &amp;{' '}
+                  <code className={cn('px-1 rounded', isStudio ? 'bg-white/10' : 'bg-amber-100')}>SMTP_PASSWORD</code> in{' '}
+                  <code className={cn('px-1 rounded', isStudio ? 'bg-white/10' : 'bg-amber-100')}>.env.local</code>.
                 </span>
               ) : (
                 <span>
                   <strong>Email not sent:</strong> Fill{' '}
-                  <code className="bg-amber-100 px-1 rounded">SMTP_EMAIL</code> &amp;{' '}
-                  <code className="bg-amber-100 px-1 rounded">SMTP_PASSWORD</code> in{' '}
-                  <code className="bg-amber-100 px-1 rounded">.env.local</code> to receive emails in Gmail.
+                  <code className={cn('px-1 rounded', isStudio ? 'bg-white/10' : 'bg-amber-100')}>SMTP_EMAIL</code> &amp;{' '}
+                  <code className={cn('px-1 rounded', isStudio ? 'bg-white/10' : 'bg-amber-100')}>SMTP_PASSWORD</code> in{' '}
+                  <code className={cn('px-1 rounded', isStudio ? 'bg-white/10' : 'bg-amber-100')}>.env.local</code> to receive emails in Gmail.
                 </span>
               )}
             </div>
-            <div className="flex items-center justify-between pt-1 border-t border-amber-200/70">
+            <div
+              className={cn(
+                'flex items-center justify-between pt-1.5 border-t',
+                isStudio ? 'border-amber-400/20' : 'border-amber-200/70'
+              )}
+            >
               <div className="flex items-center gap-1.5">
-                <KeyRound className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                <KeyRound className={cn('w-3.5 h-3.5 shrink-0', isStudio ? 'text-amber-300' : 'text-amber-600')} />
                 <span>
                   [Dev OTP] Code:{' '}
-                  <strong className="font-mono text-sm tracking-wider text-amber-950 font-bold">{devCode}</strong>
+                  <strong className={cn('font-mono text-sm tracking-wider font-bold', isStudio ? 'text-white' : 'text-amber-950')}>
+                    {devCode}
+                  </strong>
                 </span>
               </div>
               <button
@@ -381,7 +414,12 @@ export function OtpVerification({
                   setDigits(split);
                   handleVerify(undefined, devCode);
                 }}
-                className="px-2.5 py-1 bg-amber-200 hover:bg-amber-300 text-amber-900 font-semibold rounded-lg text-xs transition-colors flex items-center gap-1"
+                className={cn(
+                  'px-2.5 py-1 font-semibold rounded-lg text-xs transition-colors flex items-center gap-1',
+                  isStudio
+                    ? 'bg-amber-400/20 hover:bg-amber-400/30 text-amber-100 border border-amber-400/30'
+                    : 'bg-amber-200 hover:bg-amber-300 text-amber-900'
+                )}
               >
                 <Sparkles className="w-3 h-3" /> Auto-Fill
               </button>
@@ -390,22 +428,44 @@ export function OtpVerification({
         )}
 
         {isSmtpConfigured && !devCode && (
-          <div className="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-800 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
+          <div
+            className={cn(
+              'p-2.5 rounded-lg border text-xs flex items-center gap-2',
+              isStudio
+                ? 'bg-sky-500/10 border-sky-400/25 text-sky-200'
+                : 'bg-blue-50 border-blue-200 text-blue-800'
+            )}
+          >
+            <ShieldCheck className={cn('w-4 h-4 shrink-0', isStudio ? 'text-sky-400' : 'text-blue-600')} />
             <span>6-digit OTP email sent via Gmail SMTP</span>
           </div>
         )}
 
         {error && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700 flex items-start gap-2">
+          <div
+            role="alert"
+            className={cn(
+              'p-3 rounded-xl border text-xs font-medium flex items-start gap-2',
+              isStudio
+                ? 'bg-rose-500/10 border-rose-400/25 text-rose-200'
+                : 'bg-rose-50 border-rose-200 text-rose-700'
+            )}
+          >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {resendNotice && (
-          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600" />
+          <div
+            className={cn(
+              'p-3 rounded-xl border text-xs font-medium flex items-center gap-2',
+              isStudio
+                ? 'bg-emerald-500/10 border-emerald-400/25 text-emerald-200'
+                : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+            )}
+          >
+            <ShieldCheck className={cn('w-4 h-4 shrink-0', isStudio ? 'text-emerald-400' : 'text-emerald-600')} />
             <span>{resendNotice}</span>
           </div>
         )}
@@ -427,7 +487,12 @@ export function OtpVerification({
                 onPaste={handlePaste}
                 autoComplete="one-time-code"
                 aria-label={`Digit ${i + 1}`}
-                className="w-12 h-14 text-center text-2xl font-bold font-mono text-slate-900 bg-white border border-slate-300 rounded-xl focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 focus:outline-none transition-all shadow-subtle"
+                className={cn(
+                  'w-12 h-14 text-center text-2xl font-bold font-mono rounded-xl border focus:outline-none focus:ring-2 transition-all',
+                  isStudio
+                    ? 'text-white bg-[#070b11] border-white/[0.14] focus:border-sky-400/70 focus:ring-sky-400/25'
+                    : 'text-slate-900 bg-white border-slate-300 focus:border-brand-600 focus:ring-brand-500/20 shadow-subtle'
+                )}
               />
             ))}
           </div>
@@ -446,11 +511,16 @@ export function OtpVerification({
         </form>
 
         {/* Resend Cooldown and Change Email Actions */}
-        <div className="space-y-3 pt-3 border-t border-slate-100 text-center text-xs">
-          <div className="flex items-center justify-center gap-1.5 text-slate-500">
+        <div
+          className={cn(
+            'space-y-3 pt-3 border-t text-center text-xs',
+            isStudio ? 'border-white/[0.08]' : 'border-slate-100'
+          )}
+        >
+          <div className={cn('flex items-center justify-center gap-1.5', isStudio ? 'text-slate-400' : 'text-slate-500')}>
             <span>Didn&apos;t receive the code?</span>
             {resendCooldown > 0 ? (
-              <span className="font-semibold text-slate-700">
+              <span className={cn('font-semibold', isStudio ? 'text-slate-200' : 'text-slate-700')}>
                 Resend in {resendCooldown}s
               </span>
             ) : (
@@ -458,7 +528,10 @@ export function OtpVerification({
                 type="button"
                 onClick={handleResend}
                 disabled={isResending}
-                className="font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1"
+                className={cn(
+                  'font-semibold inline-flex items-center gap-1',
+                  isStudio ? 'text-sky-400 hover:text-sky-300' : 'text-brand-600 hover:text-brand-700'
+                )}
               >
                 <RefreshCw className={`w-3 h-3 ${isResending ? 'animate-spin' : ''}`} />
                 Resend Code
@@ -471,7 +544,10 @@ export function OtpVerification({
               <button
                 type="button"
                 onClick={onChangeEmail}
-                className="text-slate-500 hover:text-slate-800 font-medium inline-flex items-center gap-1"
+                className={cn(
+                  'font-medium inline-flex items-center gap-1',
+                  isStudio ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-800'
+                )}
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Change Email Address
               </button>

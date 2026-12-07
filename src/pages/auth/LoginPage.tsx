@@ -74,30 +74,37 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-canvas px-4 py-12">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center bg-[#05070b] text-slate-100 px-4 py-12 relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.08)_0%,transparent_55%)]"
+      />
+      <div className="w-full max-w-md relative z-10">
         {/* Brand header */}
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-sm">
+          <Link to="/" className="inline-flex items-center gap-2.5 group">
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
               <Car className="w-5 h-5" />
             </div>
-            <span className="text-2xl font-bold tracking-tight text-slate-900">
-              Auto<span className="text-brand-600">Group</span>
+            <span className="text-2xl font-bold tracking-tight text-white">
+              Auto<span className="text-sky-400">Group</span>
             </span>
           </Link>
-          <h2 className="mt-4 text-xl font-bold text-slate-900">Welcome Back</h2>
-          <p className="mt-1 text-sm text-slate-500">Sign in to your buyer or dealer account</p>
+          <h2 className="mt-4 text-2xl font-bold tracking-tight text-white">Welcome Back</h2>
+          <p className="mt-1 text-sm text-slate-400">Sign in to your buyer or dealer account</p>
         </div>
 
-        <Card className="shadow-elevated border-slate-200/80">
+        <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-base text-slate-900">Account Login</CardTitle>
+            <CardTitle className="text-base text-white">Account Login</CardTitle>
             <CardDescription>Enter your email address and password to access your dashboard</CardDescription>
           </CardHeader>
           <CardContent>
             {error && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700">
+              <div
+                role="alert"
+                className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-400/25 text-xs font-medium text-rose-200"
+              >
                 {error}
               </div>
             )}
@@ -115,10 +122,10 @@ export function LoginPage() {
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Password</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Password</span>
                   <Link
                     to="/forgot-password"
-                    className="text-xs font-semibold text-brand-600 hover:text-brand-700"
+                    className="text-xs font-semibold text-sky-400 hover:text-sky-300 transition-colors"
                   >
                     Forgot Password?
                   </Link>
@@ -145,10 +152,10 @@ export function LoginPage() {
               </Button>
             </form>
 
-            <div className="mt-6 pt-6 border-t border-slate-100 text-center">
-              <p className="text-xs text-slate-600">
+            <div className="mt-6 pt-6 border-t border-white/[0.08] text-center">
+              <p className="text-xs text-slate-400">
                 Don&apos;t have an account?{' '}
-                <Link to="/register" className="font-semibold text-brand-600 hover:text-brand-700">
+                <Link to="/register" className="font-semibold text-white hover:text-sky-300 transition-colors">
                   Create an account
                 </Link>
               </p>
