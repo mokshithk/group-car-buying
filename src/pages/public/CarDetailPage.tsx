@@ -127,7 +127,7 @@ export function CarDetailPage() {
       <div className="min-h-screen flex flex-col bg-[#05070b] text-slate-100">
         <Navbar />
         <main className="flex-1 flex items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 text-sky-400 animate-spin" />
+          <Loader2 className="w-8 h-8 text-white animate-spin" />
         </main>
         <Footer />
       </div>
