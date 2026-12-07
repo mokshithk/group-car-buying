@@ -119,7 +119,7 @@ function HeroIntroContent({
             variant="primary"
             size="lg"
             rightIcon={<ArrowRight className="w-4 h-4" />}
-            className="text-sm sm:text-base whitespace-nowrap shadow-[0_10px_28px_rgba(37,99,235,0.38)]"
+            className="text-sm sm:text-base whitespace-nowrap shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
           >
             Browse Eligible Cars &amp; Groups
           </Button>

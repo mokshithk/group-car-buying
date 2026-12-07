@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import { useUISurface } from '@/context/SurfaceContext';
 import { Button } from '@/components/ui';
 import { Car, Menu, X, User, LogOut, LayoutDashboard, Bookmark, Compass } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -10,12 +11,14 @@ export interface NavbarProps {
   overlay?: boolean;
 }
 
-export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
+export function Navbar({ theme, overlay = false }: NavbarProps) {
   const { user, profile, dealership, logout } = useAuth();
+  const surface = useUISurface();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const isDark = theme === 'dark-glass';
+  const resolvedTheme = theme ?? (surface === 'studio' ? 'dark-glass' : 'light');
+  const isDark = resolvedTheme === 'dark-glass';
 
   const getDashboardPath = () => {
     if (profile?.role === 'admin' || profile?.role === 'super_admin') {
@@ -56,7 +59,7 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
         'z-40 w-full border-b backdrop-blur-md transition-colors duration-300',
         overlay ? 'fixed top-0 left-0 right-0' : 'sticky top-0',
         isDark
-          ? 'border-white/10 bg-[#05070b]/60 text-white backdrop-blur-xl'
+          ? 'border-white/10 bg-[#05070b]/80 text-white backdrop-blur-xl'
           : 'border-slate-200/80 bg-white/95 text-slate-900 shadow-subtle'
       )}
     >
