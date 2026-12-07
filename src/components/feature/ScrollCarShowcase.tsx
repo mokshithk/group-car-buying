@@ -649,12 +649,12 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
           />
         </div>
 
-        {/* Atmospheric dark-to-light exit bridge as sequence completes */}
+        {/* Atmospheric studio exit bridge into dark vehicle catalog */}
         <div
           ref={exitBridgeRef}
           style={{ opacity: 0 }}
           aria-hidden="true"
-          className="absolute inset-0 z-[25] pointer-events-none bg-gradient-to-b from-slate-950/40 via-surface-canvas/75 to-surface-canvas"
+          className="absolute inset-0 z-[25] pointer-events-none bg-gradient-to-b from-transparent via-[#05070b]/85 to-[#05070b]"
         />
       </div>
     </section>
