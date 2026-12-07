@@ -64,7 +64,7 @@ export function DealerGroupDetailPage() {
   if (isLoading) {
     return (
       <DealerLayout>
-        <div className="py-20 text-center text-slate-400">Loading tender data...</div>
+        <div className="py-20 text-center text-[#75787B]">Loading tender data...</div>
       </DealerLayout>
     );
   }
@@ -73,8 +73,8 @@ export function DealerGroupDetailPage() {
     return (
       <DealerLayout>
         <div className="py-20 text-center space-y-3">
-          <AlertCircle className="w-8 h-8 text-red-500 mx-auto" />
-          <h2 className="text-lg font-bold text-slate-900">
+          <AlertCircle className="w-8 h-8 text-[#B91C1C] mx-auto" />
+          <h2 className="text-lg font-medium text-[#101820]">
             {loadError || 'Group tender not found'}
           </h2>
           <Link to="/dealer/groups">
@@ -99,7 +99,7 @@ export function DealerGroupDetailPage() {
         <div>
           <Link
             to="/dealer/groups"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors mb-3"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#75787B] hover:text-[#101820] transition-colors mb-3"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Eligible Groups
           </Link>
@@ -108,14 +108,14 @@ export function DealerGroupDetailPage() {
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <Badge variant="brand">{group.variant?.model?.manufacturer?.name}</Badge>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
                   {group.variant?.model?.name} — {group.variant?.name}
                 </h1>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-[#75787B] mt-1">
                 District: <strong>{group.district?.name}</strong> ·{' '}
                 <strong>{group.member_count ?? 0} Active Buyers</strong> ·{' '}
-                <strong className="text-emerald-700">{group.bookings_so_far || 0} Bookings so far</strong>
+                <strong className="text-[#047857]">{group.bookings_so_far || 0} Bookings so far</strong>
               </p>
             </div>
 
@@ -131,27 +131,27 @@ export function DealerGroupDetailPage() {
 
         {/* LIVE COMPETITIVE RANKING BANNER (Section 3) */}
         {myQuote && myRank > 0 && (
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-card">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-black text-sm">
+          <div className="p-5 rounded-none bg-[#101820] border border-[#101820] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-none bg-[#F06E00] text-white flex items-center justify-center font-medium text-sm">
                 #{myRank}
               </div>
               <div>
-                <div className="text-xs font-bold text-amber-300 uppercase tracking-wider">
+                <div className="text-[11px] font-medium text-[#F06E00] uppercase tracking-[0.12em]">
                   Live Quotation Standing
                 </div>
-                <div className="text-base font-bold text-white mt-0.5">
+                <div className="text-base font-medium text-white mt-0.5">
                   You are currently #{myRank} of {validCompleteQuotes.length} active dealer quotes
                 </div>
-                <div className="text-xs text-slate-300">
-                  Your submitted on-road price: <strong>{formatINR(myQuote.on_road_price)}</strong>
+                <div className="text-xs text-[#101820]/75">
+                  Your submitted on-road price: <strong className="font-medium text-white">{formatINR(myQuote.on_road_price)}</strong>
                 </div>
               </div>
             </div>
 
             {myRank > 1 && (
               <Link to={`/dealer/groups/${group.id}/quote`}>
-                <Button variant="secondary" size="sm" className="bg-white text-slate-900 hover:bg-slate-100 font-bold">
+                <Button variant="secondary" size="sm" className="font-medium">
                   Sharpen Price to Compete for #1
                 </Button>
               </Link>
@@ -161,36 +161,36 @@ export function DealerGroupDetailPage() {
 
         {/* ALL COMPETITORS' QUOTES VIEWER (Section 2 & 3: dealer names & full breakdown) */}
         <Card className="overflow-hidden">
-          <CardHeader className="pb-3 border-b border-slate-100">
-            <CardTitle className="text-base text-slate-900">
+          <CardHeader className="pb-3 border-b border-[#D9D9D6]">
+            <CardTitle className="text-base text-[#101820]">
               Live Competitor Bidding Breakdown ({quotes.length} Showrooms)
             </CardTitle>
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-[#75787B]">
               Platform transparency rule: All verified dealership quotes are visible to competing showrooms.
             </div>
           </CardHeader>
           <CardContent className="p-0">
             {quotes.length === 0 ? (
-              <div className="p-10 text-center text-xs text-slate-500">
+              <div className="p-10 text-center text-xs text-[#75787B]">
                 No dealerships have submitted active quotations for this group yet. Be the first verified showroom to publish a quote.
               </div>
             ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider">
+                  <tr className="bg-[#F2F1F1] border-b border-[#D9D9D6] text-[#75787B] font-medium uppercase tracking-wider">
                     <th className="py-3 px-4">Dealership</th>
                     <th className="py-3 px-4">Ex-Showroom</th>
                     <th className="py-3 px-4">Insurance</th>
                     <th className="py-3 px-4">RTO / Taxes</th>
-                    <th className="py-3 px-4 text-emerald-700">Discounts</th>
+                    <th className="py-3 px-4 text-[#047857]">Discounts</th>
                     <th className="py-3 px-4">Accessories</th>
-                    <th className="py-3 px-4 font-bold text-slate-900">Total On-Road</th>
+                    <th className="py-3 px-4 font-medium text-[#101820]">Total On-Road</th>
                     <th className="py-3 px-4">Validity</th>
                     <th className="py-3 px-4">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#D9D9D6]">
                   {quotes.map((q) => {
                     const isMyShowroom = q.dealership_id === dealership?.id;
                     const expired = isQuoteExpired(q.validity_date);
@@ -199,13 +199,13 @@ export function DealerGroupDetailPage() {
                       <tr
                         key={q.id}
                         className={`transition-colors ${
-                          isMyShowroom ? 'bg-brand-50/40 font-semibold' : 'hover:bg-slate-50'
-                        }`}
+ isMyShowroom ? 'bg-[#FFF7ED]/70 font-medium' : 'hover:bg-[#F2F1F1]/60'
+ }`}
                       >
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-2">
-                            <Building2 className="w-4 h-4 text-slate-400 shrink-0" />
-                            <span className="font-bold text-slate-900">
+                            <Building2 className="w-4 h-4 text-[#75787B] shrink-0" />
+                            <span className="font-medium text-[#101820]">
                               {q.dealership?.name}
                             </span>
                             {isMyShowroom && (
@@ -216,14 +216,14 @@ export function DealerGroupDetailPage() {
                         <td className="py-3.5 px-4">{formatINR(q.ex_showroom_price)}</td>
                         <td className="py-3.5 px-4">{formatINR(q.insurance)}</td>
                         <td className="py-3.5 px-4">{formatINR(q.registration_charges)}</td>
-                        <td className="py-3.5 px-4 text-emerald-700 font-bold">
+                        <td className="py-3.5 px-4 text-[#047857] font-medium">
                           -{formatINR(q.discounts)}
                         </td>
                         <td className="py-3.5 px-4">{formatINR(q.accessories_extras)}</td>
-                        <td className="py-3.5 px-4 font-black text-slate-900 text-sm">
+                        <td className="py-3.5 px-4 font-medium text-[#101820] text-sm">
                           {formatINR(q.on_road_price)}
                         </td>
-                        <td className="py-3.5 px-4 text-slate-600">{formatDate(q.validity_date)}</td>
+                        <td className="py-3.5 px-4 text-[#53565A]">{formatDate(q.validity_date)}</td>
                         <td className="py-3.5 px-4">
                           {!q.is_complete ? (
                             <Badge variant="warning" size="sm">Incomplete (Excluded)</Badge>

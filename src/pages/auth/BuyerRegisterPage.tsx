@@ -75,15 +75,15 @@ export function BuyerRegisterPage() {
 
   if (showOtp) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-surface-canvas px-4 py-12">
+      <div className="min-h-screen flex items-center justify-center bg-[#F2F1F1] text-[#101820] px-4 py-12">
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-sm">
-                <Car className="w-5 h-5" />
+            <Link to="/" className="inline-flex items-center gap-3">
+              <div className="w-9 h-9 bg-[#101820] flex items-center justify-center text-white">
+                <Car className="w-4 h-4" />
               </div>
-              <span className="text-2xl font-bold tracking-tight text-slate-900">
-                Auto<span className="text-brand-600">Group</span>
+              <span className="text-xl font-medium tracking-[-0.03em] text-[#101820]">
+                AutoGroup
               </span>
             </Link>
           </div>
@@ -123,41 +123,46 @@ export function BuyerRegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-canvas px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[#F2F1F1] text-[#101820] px-4 py-12">
       <div className="w-full max-w-lg">
         {/* Brand header */}
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-sm">
-              <Car className="w-5 h-5" />
+          <Link to="/" className="inline-flex items-center gap-3">
+            <div className="w-9 h-9 bg-[#101820] flex items-center justify-center text-white">
+              <Car className="w-4 h-4" />
             </div>
-            <span className="text-2xl font-bold tracking-tight text-slate-900">
-              Auto<span className="text-brand-600">Group</span>
+            <span className="text-xl font-medium tracking-[-0.03em] text-[#101820]">
+              AutoGroup
             </span>
           </Link>
-          <h2 className="mt-4 text-xl font-bold text-slate-900">Create Buyer Account</h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <h2 className="mt-5 text-2xl sm:text-3xl font-normal tracking-[-0.03em] text-[#101820]">
+            Create Buyer Account
+          </h2>
+          <p className="mt-1.5 text-sm text-[#53565A]">
             Form local buying groups to receive competitive quotes in your district
           </p>
         </div>
 
-        <Card className="shadow-elevated border-slate-200/80">
+        <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-base text-slate-900">Buyer Registration</CardTitle>
+            <CardTitle className="text-base">Buyer Registration</CardTitle>
             <CardDescription>
               District selection determines the local buying groups and dealerships available to you
             </CardDescription>
           </CardHeader>
           <CardContent>
             {error && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700 space-y-1.5">
+              <div
+                role="alert"
+                className="mb-4 p-3 border border-[#FECACA] bg-[#FEF2F2] text-xs font-medium text-[#991B1B] space-y-1.5"
+              >
                 <div>{error}</div>
                 {alreadyRegistered && (
                   <div className="flex items-center gap-3 pt-1">
-                    <Link to="/login" className="font-semibold underline hover:text-rose-900">
+                    <Link to="/login" className="font-medium underline hover:text-[#101820]">
                       Sign In &rarr;
                     </Link>
-                    <Link to="/forgot-password" className="font-semibold underline hover:text-rose-900">
+                    <Link to="/forgot-password" className="font-medium underline hover:text-[#101820]">
                       Reset Password
                     </Link>
                   </div>
@@ -210,8 +215,8 @@ export function BuyerRegisterPage() {
                   ]}
                   required
                 />
-                <p className="text-[11px] text-slate-500 flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-brand-600 shrink-0" />
+                <p className="text-[11px] text-[#75787B] flex items-center gap-1.5 pt-0.5">
+                  <MapPin className="w-3 h-3 text-[#F06E00] shrink-0" />
                   You will only see buying groups and authorized dealer quotes in this district.
                 </p>
               </div>
@@ -229,10 +234,10 @@ export function BuyerRegisterPage() {
                 />
                 {password.length > 0 && (
                   <div className="flex items-center gap-3 text-[11px] pt-1">
-                    <span className={password.length >= 8 ? 'text-emerald-600 font-medium' : 'text-slate-400'}>
+                    <span className={password.length >= 8 ? 'text-emerald-700 font-medium' : 'text-[#75787B]'}>
                       {password.length >= 8 ? '✓' : '○'} 8+ characters
                     </span>
-                    <span className={/[a-zA-Z]/.test(password) && /[0-9!@#$%^&*]/.test(password) ? 'text-emerald-600 font-medium' : 'text-slate-400'}>
+                    <span className={/[a-zA-Z]/.test(password) && /[0-9!@#$%^&*]/.test(password) ? 'text-emerald-700 font-medium' : 'text-[#75787B]'}>
                       {/[a-zA-Z]/.test(password) && /[0-9!@#$%^&*]/.test(password) ? '✓' : '○'} Letters & numbers/symbols
                     </span>
                   </div>
@@ -246,12 +251,12 @@ export function BuyerRegisterPage() {
                     type="checkbox"
                     checked={consentShareDetails}
                     onChange={(e) => setConsentShareDetails(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                    className="mt-1 h-4 w-4 rounded-none border-[#D9D9D6] bg-white accent-[#101820] focus:ring-[#101820]"
                     required
                   />
-                  <span className="text-xs text-slate-600 leading-relaxed">
+                  <span className="text-xs text-[#53565A] leading-relaxed">
                     I consent to AutoGroup sharing my name and contact number with an authorized dealership{' '}
-                    <strong>only when I tap "I'm interested" or "Book now"</strong> on their quote. My contact details will never be public to other group members.
+                    <strong className="text-[#101820] font-medium">only when I tap &quot;I&apos;m interested&quot; or &quot;Book now&quot;</strong> on their quote. My contact details will never be public to other group members.
                   </span>
                 </label>
               </div>
@@ -260,22 +265,22 @@ export function BuyerRegisterPage() {
                 type="submit"
                 variant="primary"
                 size="lg"
-                className="w-full font-semibold mt-4"
+                className="w-full justify-between mt-4"
                 isLoading={isLoading}
-                rightIcon={<ArrowRight className="w-4 h-4" />}
+                rightIcon={<ArrowRight className="w-4 h-4 text-[#F06E00]" />}
               >
                 Create Buyer Account
               </Button>
             </form>
 
-            <div className="mt-6 pt-6 border-t border-slate-100 text-center">
-              <p className="text-xs text-slate-500">
+            <div className="mt-6 pt-6 border-t border-[#D9D9D6] text-center">
+              <p className="text-xs text-[#53565A]">
                 Already registered?{' '}
-                <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-700">
+                <Link to="/login" className="font-medium text-[#101820] hover:text-[#F06E00] underline underline-offset-4">
                   Sign In
                 </Link>
                 {' · '}
-                <Link to="/register/dealer" className="font-semibold text-slate-700 hover:text-brand-600">
+                <Link to="/register/dealer" className="font-medium text-[#53565A] hover:text-[#101820]">
                   Register as Dealership
                 </Link>
               </p>

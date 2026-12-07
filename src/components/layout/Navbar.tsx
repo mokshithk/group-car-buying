@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui';
-import { Car, Menu, X, User, LogOut, LayoutDashboard, Bookmark, Compass } from 'lucide-react';
+import { Car, Menu, X, User, LogOut, LayoutDashboard, Bookmark, Compass, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface NavbarProps {
@@ -53,34 +53,39 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
   return (
     <header
       className={cn(
-        'z-40 w-full border-b backdrop-blur-md transition-colors duration-300',
+        'z-40 w-full border-b transition-colors duration-200',
         overlay ? 'fixed top-0 left-0 right-0' : 'sticky top-0',
         isDark
-          ? 'border-white/10 bg-[#05070b]/60 text-white backdrop-blur-xl'
-          : 'border-slate-200/80 bg-white/95 text-slate-900 shadow-subtle'
+          ? 'border-white/15 bg-[#05070b]/75 text-white backdrop-blur-xl'
+          : 'border-[#D9D9D6] bg-white text-[#101820]'
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
-            <Car className="w-5 h-5" />
+        <Link to="/" className="flex items-center gap-3 group">
+          <div
+            className={cn(
+              'w-8 h-8 rounded-none flex items-center justify-center transition-colors',
+              isDark ? 'bg-white text-[#101820]' : 'bg-[#101820] text-white'
+            )}
+          >
+            <Car className="w-4 h-4" />
           </div>
           <span
             className={cn(
-              'text-xl font-bold tracking-tight transition-colors',
-              isDark ? 'text-white' : 'text-slate-900'
+              'text-[17px] font-medium tracking-[-0.03em] transition-colors',
+              isDark ? 'text-white' : 'text-[#101820]'
             )}
           >
-            Auto<span className={isDark ? 'text-sky-400' : 'text-brand-600'}>Group</span>
+            AutoGroup
           </span>
         </Link>
 
         {/* Desktop Navigation Links */}
         <nav
           className={cn(
-            'hidden md:flex items-center gap-8 text-sm font-medium transition-colors',
-            isDark ? 'text-slate-200' : 'text-slate-600'
+            'hidden md:flex items-center gap-8 text-[13px] font-normal tracking-[-0.01em] transition-colors',
+            isDark ? 'text-slate-200' : 'text-[#53565A]'
           )}
         >
           <a
@@ -90,8 +95,8 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
               scrollToSection('cars');
             }}
             className={cn(
-              'transition-colors cursor-pointer',
-              isDark ? 'hover:text-white' : 'hover:text-brand-600'
+              'transition-colors cursor-pointer py-1',
+              isDark ? 'hover:text-white' : 'hover:text-[#101820]'
             )}
           >
             Browse Cars
@@ -103,8 +108,8 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
               scrollToSection('how-it-works');
             }}
             className={cn(
-              'transition-colors cursor-pointer',
-              isDark ? 'hover:text-white' : 'hover:text-brand-600'
+              'transition-colors cursor-pointer py-1',
+              isDark ? 'hover:text-white' : 'hover:text-[#101820]'
             )}
           >
             How It Works
@@ -114,43 +119,48 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
               <Link
                 to="/buyer/groups/find"
                 className={cn(
-                  'transition-colors flex items-center gap-1.5',
-                  isDark ? 'hover:text-white' : 'hover:text-brand-600',
-                  location.pathname === '/buyer/groups/find' &&
-                    (isDark ? 'text-sky-300 font-semibold' : 'text-brand-600 font-semibold')
+                  'transition-colors flex items-center gap-1.5 py-1 border-b-2',
+                  location.pathname === '/buyer/groups/find'
+                    ? isDark
+                      ? 'border-[#F06E00] text-white'
+                      : 'border-[#F06E00] text-[#101820]'
+                    : 'border-transparent hover:text-[#101820]',
+                  isDark && 'hover:text-white'
                 )}
               >
-                <Compass className="w-4 h-4" /> Find Groups
+                <Compass className="w-3.5 h-3.5" /> Find Groups
               </Link>
               <Link
                 to="/buyer/wishlist"
                 className={cn(
-                  'transition-colors flex items-center gap-1.5',
-                  isDark ? 'hover:text-white' : 'hover:text-brand-600',
-                  location.pathname === '/buyer/wishlist' &&
-                    (isDark ? 'text-sky-300 font-semibold' : 'text-brand-600 font-semibold')
+                  'transition-colors flex items-center gap-1.5 py-1 border-b-2',
+                  location.pathname === '/buyer/wishlist'
+                    ? isDark
+                      ? 'border-[#F06E00] text-white'
+                      : 'border-[#F06E00] text-[#101820]'
+                    : 'border-transparent hover:text-[#101820]',
+                  isDark && 'hover:text-white'
                 )}
               >
-                <Bookmark className="w-4 h-4" /> Wishlist
+                <Bookmark className="w-3.5 h-3.5" /> Wishlist
               </Link>
             </>
           )}
         </nav>
 
         {/* Desktop Auth Controls */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-4">
           {user && profile ? (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               <Link to={getDashboardPath()}>
                 <Button
                   variant="secondary"
                   size="sm"
-                  leftIcon={<LayoutDashboard className="w-4 h-4" />}
-                  className={
-                    isDark
-                      ? 'bg-white/10 text-white border-white/20 hover:bg-white/20 hover:text-white'
-                      : undefined
-                  }
+                  leftIcon={<LayoutDashboard className="w-3.5 h-3.5" />}
+                  className={cn(
+                    'rounded-none h-9 px-3.5 text-xs',
+                    isDark && 'bg-transparent text-white border-white/35 hover:bg-white/10 hover:text-white'
+                  )}
                 >
                   {profile.role === 'admin' || profile.role === 'super_admin'
                     ? 'Admin Portal'
@@ -161,31 +171,32 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
               </Link>
               <div
                 className={cn(
-                  'flex items-center gap-2 pl-2 border-l',
-                  isDark ? 'border-white/15' : 'border-slate-200'
+                  'flex items-center gap-3 pl-4 border-l',
+                  isDark ? 'border-white/20' : 'border-[#D9D9D6]'
                 )}
               >
                 <div className="text-right">
                   <div
                     className={cn(
-                      'text-xs font-semibold truncate max-w-[120px]',
-                      isDark ? 'text-white' : 'text-slate-900'
+                      'text-xs font-medium truncate max-w-[120px]',
+                      isDark ? 'text-white' : 'text-[#101820]'
                     )}
                   >
                     {profile.full_name}
                   </div>
-                  <div className="text-[10px] uppercase font-bold text-slate-400">
+                  <div className={cn('text-[10px] uppercase tracking-[0.06em]', isDark ? 'text-slate-400' : 'text-[#75787B]')}>
                     {profile.role}
                   </div>
                 </div>
                 <button
                   onClick={handleLogout}
                   title="Sign out"
+                  aria-label="Sign out"
                   className={cn(
-                    'p-1.5 rounded-lg transition-colors',
+                    'p-1.5 transition-colors',
                     isDark
                       ? 'text-slate-300 hover:text-white hover:bg-white/10'
-                      : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
+                      : 'text-[#53565A] hover:text-[#101820] hover:bg-[#F2F1F1]'
                   )}
                 >
                   <LogOut className="w-4 h-4" />
@@ -193,18 +204,26 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-2">
-              <Link to="/login">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className={isDark ? 'text-slate-100 hover:bg-white/10 hover:text-white' : undefined}
-                >
-                  Sign In
-                </Button>
+            <div className="flex items-center gap-3">
+              <Link
+                to="/login"
+                className={cn(
+                  'text-[13px] font-normal px-3 py-2 transition-colors',
+                  isDark ? 'text-slate-200 hover:text-white' : 'text-[#53565A] hover:text-[#101820]'
+                )}
+              >
+                Sign In
               </Link>
               <Link to="/register">
-                <Button variant="primary" size="sm">
+                <Button
+                  variant="primary"
+                  size="sm"
+                  rightIcon={<ArrowRight className="w-3.5 h-3.5 text-[#F06E00]" />}
+                  className={cn(
+                    'rounded-none h-9 px-4 text-xs',
+                    isDark && 'bg-white text-[#101820] border-white hover:bg-[#ECECE7]'
+                  )}
+                >
                   Register
                 </Button>
               </Link>
@@ -218,8 +237,8 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
             <Link to={getDashboardPath()} aria-label="Open portal dashboard">
               <button
                 className={cn(
-                  'p-2 rounded-lg transition-colors',
-                  isDark ? 'text-sky-400 hover:bg-white/10' : 'text-brand-600 hover:bg-brand-50'
+                  'p-2 transition-colors',
+                  isDark ? 'text-white hover:bg-white/10' : 'text-[#101820] hover:bg-[#F2F1F1]'
                 )}
               >
                 <User className="w-5 h-5" />
@@ -230,10 +249,10 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle mobile menu"
             className={cn(
-              'p-2 rounded-lg transition-colors',
+              'p-2 transition-colors',
               isDark
-                ? 'text-slate-200 hover:text-white hover:bg-white/10'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'text-white hover:bg-white/10'
+                : 'text-[#101820] hover:bg-[#F2F1F1]'
             )}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -245,10 +264,10 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
       {mobileMenuOpen && (
         <div
           className={cn(
-            'md:hidden border-t px-4 pt-3 pb-6 space-y-3 shadow-lg',
+            'md:hidden border-t px-4 pt-3 pb-6 space-y-3',
             isDark
-              ? 'border-white/10 bg-[#090d14]/95 text-slate-100 backdrop-blur-xl'
-              : 'border-slate-200 bg-white text-slate-700'
+              ? 'border-white/15 bg-[#05070b]/95 text-slate-100 backdrop-blur-xl'
+              : 'border-[#D9D9D6] bg-white text-[#101820]'
           )}
         >
           <a
@@ -257,10 +276,7 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
               e.preventDefault();
               scrollToSection('cars');
             }}
-            className={cn(
-              'block py-2 text-sm font-medium cursor-pointer',
-              isDark ? 'text-slate-100 hover:text-sky-300' : 'text-slate-700 hover:text-brand-600'
-            )}
+            className="block py-2 text-sm font-normal cursor-pointer"
           >
             Browse Cars
           </a>
@@ -270,10 +286,7 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
               e.preventDefault();
               scrollToSection('how-it-works');
             }}
-            className={cn(
-              'block py-2 text-sm font-medium cursor-pointer',
-              isDark ? 'text-slate-100 hover:text-sky-300' : 'text-slate-700 hover:text-brand-600'
-            )}
+            className="block py-2 text-sm font-normal cursor-pointer"
           >
             How It Works
           </a>
@@ -282,20 +295,14 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
               <Link
                 to="/buyer/groups/find"
                 onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  'block py-2 text-sm font-medium',
-                  isDark ? 'text-slate-100 hover:text-sky-300' : 'text-slate-700 hover:text-brand-600'
-                )}
+                className="block py-2 text-sm font-normal"
               >
                 Find Groups
               </Link>
               <Link
                 to="/buyer/wishlist"
                 onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  'block py-2 text-sm font-medium',
-                  isDark ? 'text-slate-100 hover:text-sky-300' : 'text-slate-700 hover:text-brand-600'
-                )}
+                className="block py-2 text-sm font-normal"
               >
                 Saved Wishlist
               </Link>
@@ -304,7 +311,7 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
           <div
             className={cn(
               'pt-3 border-t flex flex-col gap-2',
-              isDark ? 'border-white/10' : 'border-slate-100'
+              isDark ? 'border-white/15' : 'border-[#D9D9D6]'
             )}
           >
             {user && profile ? (
@@ -313,7 +320,11 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
                   to={getDashboardPath()}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <Button variant="primary" size="md" className="w-full">
+                  <Button
+                    variant="primary"
+                    size="md"
+                    className={cn('w-full', isDark && 'bg-white text-[#101820] border-white hover:bg-[#ECECE7]')}
+                  >
                     Go to{' '}
                     {profile.role === 'admin' || profile.role === 'super_admin'
                       ? 'Admin Portal'
@@ -322,7 +333,7 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
                       : 'My Dashboard'}
                   </Button>
                 </Link>
-                <Button variant="ghost" size="md" onClick={handleLogout} className="w-full text-rose-500">
+                <Button variant="ghost" size="md" onClick={handleLogout} className="w-full text-[#B91C1C]">
                   Sign Out
                 </Button>
               </>
@@ -334,14 +345,18 @@ export function Navbar({ theme = 'light', overlay = false }: NavbarProps) {
                     size="md"
                     className={cn(
                       'w-full',
-                      isDark && 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+                      isDark && 'bg-transparent text-white border-white/35 hover:bg-white/10'
                     )}
                   >
                     Sign In
                   </Button>
                 </Link>
                 <Link to="/register" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="primary" size="md" className="w-full">
+                  <Button
+                    variant="primary"
+                    size="md"
+                    className={cn('w-full', isDark && 'bg-white text-[#101820] border-white hover:bg-[#ECECE7]')}
+                  >
                     Register
                   </Button>
                 </Link>

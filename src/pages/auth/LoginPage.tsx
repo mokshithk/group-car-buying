@@ -74,30 +74,35 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-canvas px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[#F2F1F1] text-[#101820] px-4 py-12">
       <div className="w-full max-w-md">
         {/* Brand header */}
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-sm">
-              <Car className="w-5 h-5" />
+          <Link to="/" className="inline-flex items-center gap-3 group">
+            <div className="w-9 h-9 bg-[#101820] flex items-center justify-center text-white">
+              <Car className="w-4 h-4" />
             </div>
-            <span className="text-2xl font-bold tracking-tight text-slate-900">
-              Auto<span className="text-brand-600">Group</span>
+            <span className="text-xl font-medium tracking-[-0.03em] text-[#101820]">
+              AutoGroup
             </span>
           </Link>
-          <h2 className="mt-4 text-xl font-bold text-slate-900">Welcome Back</h2>
-          <p className="mt-1 text-sm text-slate-500">Sign in to your buyer or dealer account</p>
+          <h2 className="mt-5 text-2xl sm:text-3xl font-normal tracking-[-0.03em] text-[#101820]">
+            Welcome Back
+          </h2>
+          <p className="mt-1.5 text-sm text-[#53565A]">Sign in to your buyer or dealer account</p>
         </div>
 
-        <Card className="shadow-elevated border-slate-200/80">
+        <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-base text-slate-900">Account Login</CardTitle>
+            <CardTitle className="text-base">Account Login</CardTitle>
             <CardDescription>Enter your email address and password to access your dashboard</CardDescription>
           </CardHeader>
           <CardContent>
             {error && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700">
+              <div
+                role="alert"
+                className="mb-4 p-3 border border-[#FECACA] bg-[#FEF2F2] text-xs font-medium text-[#991B1B]"
+              >
                 {error}
               </div>
             )}
@@ -113,12 +118,14 @@ export function LoginPage() {
                 leftIcon={<Mail className="w-4 h-4" />}
               />
 
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-700">Password</span>
+                  <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#53565A]">
+                    Password
+                  </span>
                   <Link
                     to="/forgot-password"
-                    className="text-xs font-semibold text-brand-600 hover:text-brand-700"
+                    className="text-xs font-medium text-[#101820] hover:text-[#F06E00] underline underline-offset-4 transition-colors"
                   >
                     Forgot Password?
                   </Link>
@@ -137,18 +144,18 @@ export function LoginPage() {
                 type="submit"
                 variant="primary"
                 size="lg"
-                className="w-full font-semibold mt-2"
+                className="w-full justify-between mt-2"
                 isLoading={isLoading}
-                rightIcon={<ArrowRight className="w-4 h-4" />}
+                rightIcon={<ArrowRight className="w-4 h-4 text-[#F06E00]" />}
               >
                 Sign In
               </Button>
             </form>
 
-            <div className="mt-6 pt-6 border-t border-slate-100 text-center">
-              <p className="text-xs text-slate-600">
+            <div className="mt-6 pt-6 border-t border-[#D9D9D6] text-center">
+              <p className="text-xs text-[#53565A]">
                 Don&apos;t have an account?{' '}
-                <Link to="/register" className="font-semibold text-brand-600 hover:text-brand-700">
+                <Link to="/register" className="font-medium text-[#101820] hover:text-[#F06E00] underline underline-offset-4 transition-colors">
                   Create an account
                 </Link>
               </p>

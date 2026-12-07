@@ -28,51 +28,51 @@ export function Footer() {
   const [activePolicy, setActivePolicy] = useState<PolicyKey | null>(null);
 
   return (
-    <footer className="border-t border-slate-200 bg-white pt-12 pb-16 text-slate-600 print:hidden">
+    <footer className="border-t border-[#D9D9D6] bg-[#ECECE7] pt-14 pb-16 text-[#53565A] print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12">
           {/* Brand & Purpose */}
-          <div className="md:col-span-2 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-sm">
+          <div className="md:col-span-2 space-y-5">
+            <Link to="/" className="inline-flex items-center gap-3">
+              <div className="w-8 h-8 bg-[#101820] flex items-center justify-center text-white">
                 <Car className="w-4 h-4" />
               </div>
-              <span className="text-xl font-bold tracking-tight text-slate-900">
-                Auto<span className="text-brand-600">Group</span>
+              <span className="text-[17px] font-medium tracking-[-0.03em] text-[#101820]">
+                AutoGroup
               </span>
             </Link>
-            <p className="text-sm text-slate-500 max-w-md leading-relaxed">
+            <p className="text-sm text-[#53565A] max-w-md leading-relaxed">
               AutoGroup empowers car buyers in the same district wanting the same car variant to pool collective purchasing interest. Authorized local dealerships compete with transparent on-road quotations.
             </p>
-            <div className="flex items-center gap-2 text-xs font-medium text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200/80 w-fit">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="inline-flex items-center gap-2 text-xs font-normal text-[#101820] bg-white px-3.5 py-2 border border-[#D9D9D6]">
+              <ShieldCheck className="w-4 h-4 text-[#F06E00] shrink-0" />
               <span>Transparent Price Locks &amp; Verified Dealerships</span>
             </div>
           </div>
 
           {/* Platform Links */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
+            <h4 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#75787B] mb-4">
               Platform
             </h4>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-[13px] text-[#101820]">
               <li>
-                <Link to="/#cars" className="hover:text-brand-600 transition-colors">
+                <Link to="/#cars" className="hover:text-[#F06E00] transition-colors">
                   Browse Car Variants
                 </Link>
               </li>
               <li>
-                <Link to="/#how-it-works" className="hover:text-brand-600 transition-colors">
+                <Link to="/#how-it-works" className="hover:text-[#F06E00] transition-colors">
                   How Group Buying Works
                 </Link>
               </li>
               <li>
-                <Link to="/register/buyer" className="hover:text-brand-600 transition-colors">
+                <Link to="/register/buyer" className="hover:text-[#F06E00] transition-colors">
                   Start or Join a Group
                 </Link>
               </li>
               <li>
-                <Link to="/register/dealer" className="hover:text-brand-600 transition-colors">
+                <Link to="/register/dealer" className="hover:text-[#F06E00] transition-colors">
                   Dealership Enrollment
                 </Link>
               </li>
@@ -81,15 +81,15 @@ export function Footer() {
 
           {/* Legal & Governance */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
+            <h4 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#75787B] mb-4">
               Governance
             </h4>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-[13px] text-[#101820]">
               <li>
                 <button
                   type="button"
                   onClick={() => setActivePolicy('price-lock')}
-                  className="text-slate-600 hover:text-brand-600 transition-colors text-left"
+                  className="hover:text-[#F06E00] transition-colors text-left"
                 >
                   Price Lock Guarantee Terms
                 </button>
@@ -98,7 +98,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => setActivePolicy('refund')}
-                  className="text-slate-600 hover:text-brand-600 transition-colors text-left"
+                  className="hover:text-[#F06E00] transition-colors text-left"
                 >
                   Refund &amp; Cancellation Policy
                 </button>
@@ -107,7 +107,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => setActivePolicy('conduct')}
-                  className="text-slate-600 hover:text-brand-600 transition-colors text-left"
+                  className="hover:text-[#F06E00] transition-colors text-left"
                 >
                   Dealer Code of Conduct
                 </button>
@@ -116,7 +116,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => setActivePolicy('privacy')}
-                  className="text-slate-600 hover:text-brand-600 transition-colors text-left"
+                  className="hover:text-[#F06E00] transition-colors text-left"
                 >
                   Privacy &amp; Contact Redaction
                 </button>
@@ -126,11 +126,11 @@ export function Footer() {
         </div>
 
         {/* Mandatory Regulatory Disclaimers (Section 1) */}
-        <div className="pt-8 border-t border-slate-100 text-xs text-slate-600 space-y-2.5">
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 leading-relaxed">
-            <strong>Mandatory Consumer Notice:</strong> AutoGroup is a neutral buyer aggregation and quotation comparison platform. <strong>AutoGroup does NOT sell automobiles and does NOT guarantee specific discounts.</strong> All quotations, price snapshots, vehicle deliveries, and statutory warranties are issued directly by verified authorized third-party automobile dealerships. Final on-road prices are determined through competitive dealer quotations and locked upon verified booking.
+        <div className="pt-8 border-t border-[#D9D9D6] text-xs text-[#53565A] space-y-3">
+          <div className="p-4 bg-white border border-[#D9D9D6] leading-relaxed">
+            <strong className="text-[#101820] font-medium">Mandatory Consumer Notice:</strong> AutoGroup is a neutral buyer aggregation and quotation comparison platform. <strong className="text-[#101820] font-medium">AutoGroup does NOT sell automobiles and does NOT guarantee specific discounts.</strong> All quotations, price snapshots, vehicle deliveries, and statutory warranties are issued directly by verified authorized third-party automobile dealerships. Final on-road prices are determined through competitive dealer quotations and locked upon verified booking.
           </div>
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 text-[11px] text-slate-500">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 text-[11px] text-[#75787B]">
             <div>© {new Date().getFullYear()} AutoGroup Platform. All rights reserved.</div>
             <div className="flex gap-4">
               <span>Zero Misleading Savings Policy</span>
@@ -151,7 +151,7 @@ export function Footer() {
           </Button>
         }
       >
-        <p className="text-sm text-slate-600 leading-relaxed">
+        <p className="text-sm text-[#53565A] leading-relaxed">
           {activePolicy ? POLICY_DOCS[activePolicy].body : ''}
         </p>
       </Modal>

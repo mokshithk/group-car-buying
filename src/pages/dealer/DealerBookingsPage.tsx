@@ -134,38 +134,38 @@ export function DealerBookingsPage() {
       <div className="space-y-6 max-w-4xl">
         <div>
           <div className="flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-brand-600" />
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <ShoppingBag className="w-5 h-5 text-[#53565A]" />
+            <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
               Customer Bookings Received ({bookings.length})
             </h1>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#75787B] mt-1">
             Confirmed customer orders with legally locked price snapshots. Fulfill physical delivery at this locked price.
           </p>
         </div>
 
         {/* Security Notice */}
-        <div className="p-3.5 rounded-xl bg-slate-900 text-white flex items-center gap-2.5 text-xs">
-          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-4 rounded-none bg-[#101820] border border-[#101820] text-white flex items-center gap-3 text-xs">
+          <ShieldCheck className="w-4 h-4 text-[#F06E00] shrink-0" />
           <span>
-            <strong>Price Honoring Obligation:</strong> Dealership is legally required to honor the locked price snapshot for every customer below until vehicle delivery.
+            <strong className="font-medium">Price Honoring Obligation:</strong> Dealership is legally required to honor the locked price snapshot for every customer below until vehicle delivery.
           </span>
         </div>
 
         {loadError && (
-          <div className="p-4 rounded-xl bg-red-50 border border-red-200 flex items-center gap-2.5 text-xs text-red-800">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="p-4 rounded-none bg-[#FEF2F2] border border-[#FECACA] flex items-center gap-2.5 text-xs text-[#991B1B]">
+            <AlertCircle className="w-4 h-4 text-[#B91C1C] shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         {isLoading ? (
-          <div className="py-16 text-center text-slate-400">Loading bookings...</div>
+          <div className="py-16 text-center text-[#75787B]">Loading bookings...</div>
         ) : bookings.length === 0 ? (
           <Card className="text-center py-16 p-8">
-            <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-800">No bookings received yet</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
+            <ShoppingBag className="w-12 h-12 text-[#75787B] mx-auto mb-3" />
+            <h3 className="text-base font-medium text-[#101820]">No bookings received yet</h3>
+            <p className="text-xs text-[#75787B] max-w-sm mx-auto mt-1">
               When buyers choose your quotation and complete simulated checkout, their locked orders appear here.
             </p>
           </Card>
@@ -186,13 +186,13 @@ export function DealerBookingsPage() {
                 <Card key={b.id} className="p-6">
                   <div className="space-y-4">
                     {/* Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D9D9D6]">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-slate-400">
+                          <span className="font-mono text-xs font-medium text-[#75787B]">
                             VOUCHER:
                           </span>
-                          <span className="font-mono text-sm font-black text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded border border-brand-200">
+                          <span className="font-mono text-sm font-medium text-[#101820] bg-[#F2F1F1] px-2.5 py-0.5 rounded-none border border-[#D9D9D6]">
                             {b.booking_code}
                           </span>
                           {b.status === 'PENDING' && <Badge variant="warning" size="sm">PENDING</Badge>}
@@ -206,14 +206,14 @@ export function DealerBookingsPage() {
                           )}
                           {b.status === 'REFUNDED' && <Badge variant="default" size="sm">REFUNDED</Badge>}
                         </div>
-                        <div className="text-[11px] text-slate-400 mt-1">
+                        <div className="text-[11px] text-[#75787B] mt-1">
                           Booked on {formatDateTime(b.created_at)}
                         </div>
                       </div>
 
                       <div className="text-right">
-                        <div className="text-xs text-slate-500">Locked Net On-Road</div>
-                        <div className="text-lg font-black text-slate-900">
+                        <div className="text-xs text-[#75787B]">Locked Net On-Road</div>
+                        <div className="text-lg font-medium text-[#101820]">
                           {formatINR(snap.on_road_price)}
                         </div>
                       </div>
@@ -222,14 +222,14 @@ export function DealerBookingsPage() {
                     {/* Customer & Car Info */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                       <div className="space-y-1.5">
-                        <div className="font-bold text-slate-900 text-sm">
+                        <div className="font-medium text-[#101820] text-sm">
                           {snap.manufacturer_name} {snap.model_name} — {snap.variant_name}
                         </div>
-                        <div className="flex items-center gap-2 font-semibold text-slate-800">
-                          <User className="w-3.5 h-3.5 text-slate-400" />
+                        <div className="flex items-center gap-2 font-semibold text-[#101820]">
+                          <User className="w-3.5 h-3.5 text-[#75787B]" />
                           <span>Customer: {b.buyer_name}</span>
                         </div>
-                        <div className="flex items-center gap-2 font-bold text-emerald-700">
+                        <div className="flex items-center gap-2 font-medium text-[#047857]">
                           <Phone className="w-3.5 h-3.5" />
                           <a href={`tel:${b.buyer_phone}`} className="hover:underline">
                             {b.buyer_phone}
@@ -237,18 +237,18 @@ export function DealerBookingsPage() {
                         </div>
                       </div>
 
-                      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                      <div className="p-3.5 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-1">
                         <div className="flex justify-between">
-                          <span className="text-slate-500">Deposit Received:</span>
-                          <span className="font-bold text-emerald-700">{formatINR(b.booking_amount)}</span>
+                          <span className="text-[#75787B]">Deposit Received:</span>
+                          <span className="font-medium text-[#047857]">{formatINR(b.booking_amount)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-500">Corporate Group Discount:</span>
-                          <span className="font-semibold text-emerald-700">-{formatINR(snap.discounts)}</span>
+                          <span className="text-[#75787B]">Corporate Group Discount:</span>
+                          <span className="font-semibold text-[#047857]">-{formatINR(snap.discounts)}</span>
                         </div>
-                        <div className="flex justify-between pt-1 border-t border-slate-200 font-bold">
+                        <div className="flex justify-between pt-1 border-t border-[#D9D9D6] font-medium">
                           <span>Balance to Collect at Delivery:</span>
-                          <span className="text-slate-900">
+                          <span className="text-[#101820]">
                             {formatINR(Math.max(0, snap.on_road_price - b.booking_amount))}
                           </span>
                         </div>
@@ -257,14 +257,14 @@ export function DealerBookingsPage() {
 
                     {/* Actions */}
                     {isPaid && (
-                      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                      <div className="pt-3 border-t border-[#D9D9D6] flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
                           <Button
                             variant="secondary"
                             size="sm"
                             disabled={!canDealerConfirmDelivery}
                             onClick={() => handleDealerDeliveryFallback(b.id)}
-                            leftIcon={<CheckCircle2 className="w-4 h-4 text-emerald-600" />}
+                            leftIcon={<CheckCircle2 className="w-4 h-4 text-[#047857]" />}
                             title={
                               canDealerConfirmDelivery
                                 ? `Showroom fallback available after ${deliveryFallbackDays} days`
@@ -333,15 +333,15 @@ export function DealerBookingsPage() {
             );
             return (
               <div className="space-y-4 pt-2 text-xs">
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-2 text-rose-950">
-                  <div className="font-bold text-sm text-rose-900 flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-rose-600" />
+                <div className="p-4 rounded-none bg-[#FEF2F2] border border-[#FECACA] space-y-2 text-[#991B1B]">
+                  <div className="font-medium text-sm text-[#991B1B] flex items-center gap-1.5">
+                    <AlertTriangle className="w-4 h-4 text-[#B91C1C]" />
                     <span>Mandatory Dealer-Fault Refund Terms</span>
                   </div>
                   <p className="leading-relaxed">
                     If the dealership cannot supply the vehicle or cannot honor the locked price snapshot, platform policy enforces a 100% booking deposit refund{feeRefundOnFault ? ' plus platform fee refund' : ''}.
                   </p>
-                  <div className="p-3 bg-white rounded-lg border border-rose-200 space-y-1">
+                  <div className="p-3 bg-white rounded-none border border-[#FECACA] text-[#101820] space-y-1">
                     <div className="flex justify-between">
                       <span>Booking Amount Refunded:</span>
                       <strong>{formatINR(refundCalc.bookingAmountRefunded)}</strong>
@@ -350,7 +350,7 @@ export function DealerBookingsPage() {
                       <span>Platform Fee Refunded:</span>
                       <strong>{formatINR(refundCalc.platformFeeRefunded)}</strong>
                     </div>
-                    <div className="flex justify-between pt-1 border-t border-rose-200 font-bold text-rose-900">
+                    <div className="flex justify-between pt-1 border-t border-[#FECACA] font-medium text-[#991B1B]">
                       <span>Total Refunded to Customer:</span>
                       <span>{formatINR(refundCalc.totalRefunded)}</span>
                     </div>

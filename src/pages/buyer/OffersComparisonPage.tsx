@@ -115,7 +115,7 @@ export function OffersComparisonPage() {
   if (isLoading) {
     return (
       <BuyerLayout>
-        <div className="py-20 text-center text-slate-400">Loading quotation comparisons...</div>
+        <div className="py-20 text-center text-[#75787B]">Loading quotation comparisons...</div>
       </BuyerLayout>
     );
   }
@@ -124,8 +124,8 @@ export function OffersComparisonPage() {
     return (
       <BuyerLayout>
         <div className="py-20 text-center space-y-3">
-          <AlertCircle className="w-8 h-8 text-red-500 mx-auto" />
-          <h2 className="text-lg font-bold text-slate-900">
+          <AlertCircle className="w-8 h-8 text-[#B91C1C] mx-auto" />
+          <h2 className="text-lg font-medium text-[#101820]">
             {loadError || 'Group not found'}
           </h2>
           <Link to="/buyer/groups">
@@ -152,7 +152,7 @@ export function OffersComparisonPage() {
         <div>
           <Link
             to={`/buyer/groups/${group.id}`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors mb-3"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#75787B] hover:text-[#101820] transition-colors mb-3"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Group Overview
           </Link>
@@ -161,11 +161,11 @@ export function OffersComparisonPage() {
             <div>
               <div className="flex items-center gap-2">
                 <Badge variant="brand">{group.variant?.model?.manufacturer?.name}</Badge>
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
                   Quotation Comparison: {group.variant?.model?.name} {group.variant?.name}
                 </h1>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-[#75787B] mt-1">
                 Authorized showroom tenders in <strong>{group.district?.name}</strong>. Compare transparent, itemized on-road figures.
               </p>
             </div>
@@ -173,7 +173,7 @@ export function OffersComparisonPage() {
         </div>
 
         {membershipStatus === 'BOOKED' && (
-          <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-3 text-xs text-indigo-900">
+          <div className="p-3.5 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] flex items-center justify-between gap-3 text-xs text-[#101820]">
             <span>You already hold a locked booking from this buying group.</span>
             <Link to="/buyer/bookings">
               <Button variant="secondary" size="sm">View My Booking</Button>
@@ -182,7 +182,7 @@ export function OffersComparisonPage() {
         )}
 
         {membershipStatus === 'NONE' && isGroupOpen && (
-          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3 text-xs text-amber-900">
+          <div className="p-3.5 rounded-none bg-[#FFF7ED] border border-[#FDBA74] flex items-center justify-between gap-3 text-xs text-[#9A3412]">
             <span>Join this group on the overview page before expressing showroom interest or booking.</span>
             <Link to={`/buyer/groups/${group.id}`}>
               <Button variant="secondary" size="sm">Go to Group Overview</Button>
@@ -192,19 +192,19 @@ export function OffersComparisonPage() {
 
         {/* SAVINGS HIGHLIGHT CARD (Strictly between complete, valid quotes) */}
         {lowestPriceQuote && !isQuoteExpired(lowestPriceQuote.validity_date) && maxSavings > 0 && (
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-emerald-50 to-teal-500/10 border border-emerald-300/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-4 rounded-none bg-[#F2F1F1] border-2 border-[#F06E00] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-none bg-[#101820] text-[#F06E00] flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+                <div className="text-xs font-medium uppercase tracking-wider text-[#047857]">
                   Verified Complete Quotation Advantage
                 </div>
-                <div className="text-lg font-black text-emerald-950 mt-0.5">
+                <div className="text-lg font-medium text-[#101820] mt-0.5">
                   Best Complete Price: {formatINR(lowestPriceQuote.on_road_price)} by {lowestPriceQuote.dealership?.name}
                 </div>
-                <div className="text-xs text-emerald-800 mt-0.5">
+                <div className="text-xs text-[#047857] mt-0.5">
                   Up to <strong>{formatINR(maxSavings)}</strong> lower than competing complete dealer quotes for this group.
                 </div>
               </div>
@@ -225,8 +225,8 @@ export function OffersComparisonPage() {
 
         {/* INCOMPLETE QUOTE WARNING NOTICE (Section 2) */}
         {hasIncompleteQuotes && (
-          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-900">
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-none bg-[#FFF7ED] border border-[#FDBA74] flex items-start gap-2.5 text-xs text-[#9A3412]">
+            <AlertTriangle className="w-4 h-4 text-[#F06E00] shrink-0 mt-0.5" />
             <div>
               <strong>Consumer Notice:</strong> One or more dealers submitted incomplete quotes omitting mandatory insurance or registration fees. <strong>Incomplete quotes are strictly excluded from "Lowest Price" and savings calculations</strong> to avoid misleading figures.
             </div>
@@ -235,9 +235,9 @@ export function OffersComparisonPage() {
 
         {quotes.length === 0 ? (
           <Card className="p-12 text-center space-y-3">
-            <FileText className="w-10 h-10 text-slate-300 mx-auto" />
-            <h3 className="text-base font-bold text-slate-800">No active quotations yet</h3>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
+            <FileText className="w-10 h-10 text-[#53565A] mx-auto" />
+            <h3 className="text-base font-medium text-[#101820]">No active quotations yet</h3>
+            <p className="text-xs text-[#75787B] max-w-md mx-auto">
               Once authorized district dealers submit complete on-road quotations for this group, they will appear here side by side.
             </p>
           </Card>
@@ -250,19 +250,19 @@ export function OffersComparisonPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider">
+                  <tr className="bg-[#F2F1F1] border-b border-[#D9D9D6] text-[#75787B] font-semibold uppercase tracking-wider">
                     <th className="py-3.5 px-4">Authorized Dealership</th>
                     <th className="py-3.5 px-4">Ex-Showroom</th>
                     <th className="py-3.5 px-4">Insurance</th>
                     <th className="py-3.5 px-4">RTO / Taxes</th>
-                    <th className="py-3.5 px-4 text-emerald-700">Group Discounts</th>
+                    <th className="py-3.5 px-4 text-[#047857]">Group Discounts</th>
                     <th className="py-3.5 px-4">Accessories</th>
-                    <th className="py-3.5 px-4 font-bold text-slate-900">On-Road Price</th>
+                    <th className="py-3.5 px-4 font-medium text-[#101820]">On-Road Price</th>
                     <th className="py-3.5 px-4">Validity</th>
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#D9D9D6]">
                   {quotes.map((q) => {
                     const expired = isQuoteExpired(q.validity_date);
                     const isLowest = lowestPriceQuote?.id === q.id;
@@ -272,30 +272,30 @@ export function OffersComparisonPage() {
                         key={q.id}
                         className={`transition-colors ${
                           expired
-                            ? 'bg-slate-50/70 text-slate-400 opacity-60'
+                            ? 'bg-[#F2F1F1]/70 text-[#75787B] opacity-60'
                             : isLowest
-                            ? 'bg-emerald-50/30'
-                            : 'hover:bg-slate-50/50'
+                            ? 'bg-[#FFF7ED]/50'
+                            : 'hover:bg-[#F2F1F1]'
                         }`}
                       >
                         {/* Dealer name */}
-                        <td className="py-4 px-4 font-semibold text-slate-900">
+                        <td className="py-4 px-4 font-semibold text-[#101820]">
                           <div className="flex items-center gap-2">
-                            <Building2 className="w-4 h-4 text-slate-400 shrink-0" />
+                            <Building2 className="w-4 h-4 text-[#75787B] shrink-0" />
                             <span>{q.dealership?.name || 'Dealership'}</span>
                           </div>
                           {!q.is_complete && (
-                            <span className="inline-block mt-1 text-[10px] font-bold text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded">
+                            <span className="inline-block mt-1 text-[10px] font-medium text-[#9A3412] bg-[#FFF7ED] border border-[#FDBA74] px-2 py-0.5">
                               ⚠️ INCOMPLETE QUOTE (Excluded)
                             </span>
                           )}
                           {expired && (
-                            <span className="inline-block mt-1 text-[10px] font-bold text-slate-500 bg-slate-200 px-2 py-0.5 rounded">
+                            <span className="inline-block mt-1 text-[10px] font-medium text-[#53565A] bg-[#F2F1F1] border border-[#D9D9D6] px-2 py-0.5">
                               EXPIRED
                             </span>
                           )}
                           {isLowest && !expired && (
-                            <span className="inline-block mt-1 text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
+                            <span className="inline-block mt-1 text-[10px] font-medium text-[#065F46] bg-[#ECFDF5] border border-[#A7F3D0] px-2 py-0.5">
                               ★ LOWEST COMPLETE PRICE
                             </span>
                           )}
@@ -304,21 +304,21 @@ export function OffersComparisonPage() {
                         <td className="py-4 px-4">{formatINR(q.ex_showroom_price)}</td>
                         <td className="py-4 px-4">{formatINR(q.insurance)}</td>
                         <td className="py-4 px-4">{formatINR(q.registration_charges)}</td>
-                        <td className="py-4 px-4 text-emerald-700 font-bold">
+                        <td className="py-4 px-4 text-[#047857] font-medium">
                           -{formatINR(q.discounts)}
                         </td>
                         <td className="py-4 px-4">{formatINR(q.accessories_extras)}</td>
 
                         {/* On-road price */}
                         <td className="py-4 px-4">
-                          <div className="text-sm font-black text-slate-900">
+                          <div className="text-sm font-medium text-[#101820]">
                             {formatINR(q.on_road_price)}
                           </div>
                         </td>
 
                         {/* Validity */}
                         <td className="py-4 px-4">
-                          <div className={expired ? 'text-rose-600 font-semibold' : 'text-slate-600'}>
+                          <div className={expired ? 'text-[#B91C1C] font-semibold' : 'text-[#53565A]'}>
                             {formatDate(q.validity_date)}
                           </div>
                         </td>
@@ -329,14 +329,14 @@ export function OffersComparisonPage() {
                             <button
                               onClick={() => handleOpenBreakdown(q)}
                               title="View Price Breakdown & History"
-                              className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"
+                              className="p-1.5 rounded-none border border-[#D9D9D6] text-[#53565A] hover:bg-[#F2F1F1] hover:text-[#101820]"
                             >
                               <History className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => handlePrintQuote(q)}
                               title="Download / Print Quote"
-                              className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"
+                              className="p-1.5 rounded-none border border-[#D9D9D6] text-[#53565A] hover:bg-[#F2F1F1] hover:text-[#101820]"
                             >
                               <Download className="w-4 h-4" />
                             </button>
@@ -373,7 +373,7 @@ export function OffersComparisonPage() {
 
         {/* MOBILE SWIPEABLE CARDS VIEW (Section 6: Responsive) */}
         <div className="lg:hidden space-y-4">
-          <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <div className="text-xs font-semibold text-[#75787B] uppercase tracking-wider">
             Showing {quotes.length} Quotes
           </div>
           {quotes.map((q) => {
@@ -385,17 +385,17 @@ export function OffersComparisonPage() {
                 key={q.id}
                 className={`p-5 transition-all ${
                   expired
-                    ? 'opacity-60 bg-slate-50 border-slate-200'
+                    ? 'opacity-60 bg-[#F2F1F1]/70 border-[#D9D9D6]'
                     : isLowest
-                    ? 'border-emerald-300 ring-1 ring-emerald-300/50'
+                    ? 'border-2 border-[#F06E00]'
                     : ''
                 }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="font-bold text-slate-900 text-base flex items-center gap-1.5">
-                        <Building2 className="w-4 h-4 text-slate-500" />
+                      <div className="font-medium text-[#101820] text-base flex items-center gap-1.5">
+                        <Building2 className="w-4 h-4 text-[#75787B]" />
                         <span>{q.dealership?.name}</span>
                       </div>
                       <div className="flex flex-wrap gap-1 mt-1">
@@ -408,45 +408,45 @@ export function OffersComparisonPage() {
                     </div>
 
                     <div className="text-right">
-                      <div className="text-xs text-slate-500">On-Road</div>
-                      <div className="text-base font-black text-slate-900">
+                      <div className="text-xs text-[#75787B]">On-Road</div>
+                      <div className="text-base font-medium text-[#101820]">
                         {formatINR(q.on_road_price)}
                       </div>
                     </div>
                   </div>
 
                   {/* Breakdown pill */}
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 grid grid-cols-2 gap-2 text-[11px]">
+                  <div className="p-3 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] grid grid-cols-2 gap-2 text-[11px]">
                     <div>
-                      <span className="text-slate-500">Ex-Showroom:</span>{' '}
+                      <span className="text-[#75787B]">Ex-Showroom:</span>{' '}
                       <span className="font-semibold">{formatINR(q.ex_showroom_price)}</span>
                     </div>
                     <div>
-                      <span className="text-slate-500">Insurance:</span>{' '}
+                      <span className="text-[#75787B]">Insurance:</span>{' '}
                       <span className="font-semibold">{formatINR(q.insurance)}</span>
                     </div>
                     <div>
-                      <span className="text-slate-500">RTO / Taxes:</span>{' '}
+                      <span className="text-[#75787B]">RTO / Taxes:</span>{' '}
                       <span className="font-semibold">{formatINR(q.registration_charges)}</span>
                     </div>
                     <div>
-                      <span className="text-slate-500">Discounts:</span>{' '}
-                      <span className="font-semibold text-emerald-700">-{formatINR(q.discounts)}</span>
+                      <span className="text-[#75787B]">Discounts:</span>{' '}
+                      <span className="font-semibold text-[#047857]">-{formatINR(q.discounts)}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
+                  <div className="flex items-center justify-between text-xs text-[#75787B] pt-1">
                     <span>Valid until: {formatDate(q.validity_date)}</span>
                     <button
                       onClick={() => handleOpenBreakdown(q)}
-                      className="text-brand-600 font-semibold flex items-center gap-0.5 hover:underline"
+                      className="text-[#53565A] font-semibold flex items-center gap-0.5 hover:underline"
                     >
                       Breakdown <ChevronRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
                   {/* Mobile Actions */}
-                  <div className="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+                  <div className="pt-2 border-t border-[#D9D9D6] grid grid-cols-2 gap-2">
                     <Button
                       variant="outline"
                       size="sm"
@@ -499,36 +499,36 @@ export function OffersComparisonPage() {
           {selectedQuoteForBreakdown && (
             <div className="space-y-5 pt-2 text-xs">
               {/* Line items table */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div className="p-4 rounded-none bg-[#F2F1F1] border border-[#D9D9D6] space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Ex-Showroom Price:</span>
-                  <span className="font-semibold text-slate-900">
+                  <span className="text-[#53565A]">Ex-Showroom Price:</span>
+                  <span className="font-semibold text-[#101820]">
                     {formatINR(selectedQuoteForBreakdown.ex_showroom_price)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Comprehensive Insurance (1+3 yrs):</span>
-                  <span className="font-semibold text-slate-900">
+                  <span className="text-[#53565A]">Comprehensive Insurance (1+3 yrs):</span>
+                  <span className="font-semibold text-[#101820]">
                     {formatINR(selectedQuoteForBreakdown.insurance)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Registration & Statutory RTO:</span>
-                  <span className="font-semibold text-slate-900">
+                  <span className="text-[#53565A]">Registration & Statutory RTO:</span>
+                  <span className="font-semibold text-[#101820]">
                     {formatINR(selectedQuoteForBreakdown.registration_charges)}
                   </span>
                 </div>
-                <div className="flex justify-between text-emerald-700 font-bold">
+                <div className="flex justify-between text-[#047857] font-medium">
                   <span>Group Buyer Discount / Incentives:</span>
                   <span>-{formatINR(selectedQuoteForBreakdown.discounts)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Basic Accessories & Extras:</span>
-                  <span className="font-semibold text-slate-900">
+                  <span className="text-[#53565A]">Basic Accessories & Extras:</span>
+                  <span className="font-semibold text-[#101820]">
                     {formatINR(selectedQuoteForBreakdown.accessories_extras)}
                   </span>
                 </div>
-                <div className="pt-2 border-t border-slate-200 flex justify-between text-sm font-black text-slate-900">
+                <div className="pt-2 border-t border-[#D9D9D6] flex justify-between text-sm font-medium text-[#101820]">
                   <span>Final Net On-Road Price:</span>
                   <span>{formatINR(selectedQuoteForBreakdown.on_road_price)}</span>
                 </div>
@@ -537,8 +537,8 @@ export function OffersComparisonPage() {
               {/* Terms */}
               {selectedQuoteForBreakdown.terms && (
                 <div>
-                  <h4 className="font-bold text-slate-900 mb-1">Showroom Specific Terms:</h4>
-                  <p className="text-slate-600 bg-white p-3 rounded-xl border border-slate-200">
+                  <h4 className="font-medium text-[#101820] mb-1">Showroom Specific Terms:</h4>
+                  <p className="text-[#53565A] bg-[#F2F1F1] p-3 rounded-none border border-[#D9D9D6]">
                     {selectedQuoteForBreakdown.terms}
                   </p>
                 </div>
@@ -546,17 +546,17 @@ export function OffersComparisonPage() {
 
               {selectedQuoteForBreakdown.quote_items && selectedQuoteForBreakdown.quote_items.length > 0 && (
                 <div>
-                  <h4 className="font-bold text-slate-900 mb-1.5">Itemized Add-ons & Line Items:</h4>
-                  <div className="rounded-xl border border-slate-200 divide-y divide-slate-100 bg-white">
+                  <h4 className="font-medium text-[#101820] mb-1.5">Itemized Add-ons & Line Items:</h4>
+                  <div className="rounded-none border border-[#D9D9D6] divide-y divide-[#D9D9D6] bg-[#F2F1F1]">
                     {selectedQuoteForBreakdown.quote_items.map((item) => (
                       <div key={item.id} className="px-3 py-2 flex items-center justify-between">
-                        <span className="text-slate-700">
+                        <span className="text-[#101820]">
                           {item.item_name}
                           {item.is_optional && (
-                            <span className="ml-1.5 text-[10px] text-slate-400">(Optional)</span>
+                            <span className="ml-1.5 text-[10px] text-[#75787B]">(Optional)</span>
                           )}
                         </span>
-                        <span className="font-semibold text-slate-900">{formatINR(item.amount)}</span>
+                        <span className="font-semibold text-[#101820]">{formatINR(item.amount)}</span>
                       </div>
                     ))}
                   </div>
@@ -565,12 +565,12 @@ export function OffersComparisonPage() {
 
               {/* Price History Timeline (Section 2: price history on quote updates) */}
               <div>
-                <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-1.5">
-                  <History className="w-4 h-4 text-brand-600" />
+                <h4 className="font-medium text-[#101820] mb-2 flex items-center gap-1.5">
+                  <History className="w-4 h-4 text-[#53565A]" />
                   <span>Price Modification History</span>
                 </h4>
                 {quoteVersions.length === 0 ? (
-                  <p className="text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                  <p className="text-[#75787B] bg-[#F2F1F1] p-3 rounded-none border border-[#D9D9D6]">
                     Original quotation submitted on {formatDateTime(selectedQuoteForBreakdown.created_at)}.
                   </p>
                 ) : (
@@ -578,13 +578,13 @@ export function OffersComparisonPage() {
                     {quoteVersions.map((ver) => (
                       <div
                         key={ver.id}
-                        className="p-3 rounded-lg border border-slate-200 bg-white flex items-center justify-between"
+                        className="p-3 rounded-none border border-[#D9D9D6] bg-[#F2F1F1] flex items-center justify-between"
                       >
                         <div>
-                          <div className="font-bold text-slate-900">
+                          <div className="font-medium text-[#101820]">
                             Version {ver.version_number}: {formatINR(ver.on_road_price)}
                           </div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-[11px] text-[#75787B]">
                             {formatDateTime(ver.changed_at)}
                           </div>
                         </div>

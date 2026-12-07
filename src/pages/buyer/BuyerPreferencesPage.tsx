@@ -117,12 +117,12 @@ export function BuyerPreferencesPage() {
       <div className="space-y-6 max-w-2xl">
         <div>
           <div className="flex items-center gap-2">
-            <Sliders className="w-5 h-5 text-brand-600" />
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <Sliders className="w-5 h-5 text-[#53565A]" />
+            <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
               My Buying Preferences
             </h1>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#75787B] mt-1">
             Customize which vehicle brands and tenders you want prioritized in your dashboard.
           </p>
         </div>
@@ -130,7 +130,7 @@ export function BuyerPreferencesPage() {
         <form onSubmit={handleSave} className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-slate-900">Primary District</CardTitle>
+              <CardTitle className="text-base text-[#101820]">Primary District</CardTitle>
               <CardDescription>
                 Your home district determines the physical dealership tenders you are matched with.
               </CardDescription>
@@ -149,7 +149,7 @@ export function BuyerPreferencesPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-slate-900">Preferred Brands</CardTitle>
+              <CardTitle className="text-base text-[#101820]">Preferred Brands</CardTitle>
               <CardDescription>Select OEM manufacturers you are actively exploring.</CardDescription>
             </CardHeader>
             <CardContent>
@@ -161,10 +161,10 @@ export function BuyerPreferencesPage() {
                       type="button"
                       key={brand}
                       onClick={() => toggleBrand(brand)}
-                      className={`text-xs px-3.5 py-2 rounded-xl font-medium border transition-all flex items-center gap-1.5 ${
+                      className={`text-xs px-3.5 py-2 rounded-none font-medium border transition-all flex items-center gap-1.5 ${
                         isSelected
-                          ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
-                          : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+                          ? 'bg-[#101820] text-white border-[#F06E00]'
+                          : 'bg-white text-[#53565A] border-[#D9D9D6] hover:border-[#101820] hover:text-[#101820]'
                       }`}
                     >
                       {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -178,7 +178,7 @@ export function BuyerPreferencesPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-slate-900">Fuel & Powertrain Types</CardTitle>
+              <CardTitle className="text-base text-[#101820]">Fuel & Powertrain Types</CardTitle>
               <CardDescription>Select powertrain technologies you are open to purchasing.</CardDescription>
             </CardHeader>
             <CardContent>
@@ -190,10 +190,10 @@ export function BuyerPreferencesPage() {
                       type="button"
                       key={fuel}
                       onClick={() => toggleFuel(fuel)}
-                      className={`text-xs px-3.5 py-2 rounded-xl font-medium border transition-all flex items-center gap-1.5 ${
+                      className={`text-xs px-3.5 py-2 rounded-none font-medium border transition-all flex items-center gap-1.5 ${
                         isSelected
-                          ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
-                          : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+                          ? 'bg-[#101820] text-white border-[#F06E00]'
+                          : 'bg-white text-[#53565A] border-[#D9D9D6] hover:border-[#101820] hover:text-[#101820]'
                       }`}
                     >
                       {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -207,13 +207,13 @@ export function BuyerPreferencesPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-slate-900">Target Budget Ceiling</CardTitle>
+              <CardTitle className="text-base text-[#101820]">Target Budget Ceiling</CardTitle>
               <CardDescription>Maximum on-road budget consideration.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-600">Max Indicative Budget:</span>
-                <span className="text-base font-bold text-slate-900">{formatINR(budgetMax)}</span>
+                <span className="text-xs font-semibold text-[#53565A]">Max Indicative Budget:</span>
+                <span className="text-base font-medium text-[#101820]">{formatINR(budgetMax)}</span>
               </div>
               <input
                 type="range"
@@ -222,7 +222,7 @@ export function BuyerPreferencesPage() {
                 step="50000"
                 value={budgetMax}
                 onChange={(e) => setBudgetMax(Number(e.target.value))}
-                className="w-full accent-brand-600 cursor-pointer"
+                className="w-full accent-[#101820] cursor-pointer"
               />
             </CardContent>
           </Card>

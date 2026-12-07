@@ -36,19 +36,19 @@ INSERT INTO public.manufacturers (id, name, logo_url) VALUES
 ON CONFLICT (id) DO NOTHING;
 
 -- 3. MODELS (Valid hex IDs: b1111111-...)
-INSERT INTO public.models (id, manufacturer_id, name, body_type, fuel_types, starting_price) VALUES
-    ('b1111111-1111-1111-1111-111111111101', 'a1111111-1111-1111-1111-111111111101', 'Tata Nexon', 'SUV', ARRAY['Petrol', 'Diesel', 'Electric'], 799000),
-    ('b1111111-1111-1111-1111-111111111102', 'a1111111-1111-1111-1111-111111111101', 'Tata Harrier', 'SUV', ARRAY['Diesel'], 1499000),
-    ('b1111111-1111-1111-1111-111111111103', 'a1111111-1111-1111-1111-111111111102', 'Hyundai Creta', 'SUV', ARRAY['Petrol', 'Diesel'], 1099000),
-    ('b1111111-1111-1111-1111-111111111104', 'a1111111-1111-1111-1111-111111111102', 'Hyundai Verna', 'Sedan', ARRAY['Petrol'], 1100000),
-    ('b1111111-1111-1111-1111-111111111105', 'a1111111-1111-1111-1111-111111111103', 'Mahindra XUV700', 'SUV', ARRAY['Petrol', 'Diesel'], 1399000),
-    ('b1111111-1111-1111-1111-111111111106', 'a1111111-1111-1111-1111-111111111103', 'Mahindra Scorpio-N', 'SUV', ARRAY['Petrol', 'Diesel'], 1360000),
-    ('b1111111-1111-1111-1111-111111111107', 'a1111111-1111-1111-1111-111111111104', 'Maruti Grand Vitara', 'SUV', ARRAY['Petrol', 'Hybrid', 'CNG'], 1080000),
-    ('b1111111-1111-1111-1111-111111111108', 'a1111111-1111-1111-1111-111111111104', 'Maruti Baleno', 'Hatchback', ARRAY['Petrol', 'CNG'], 666000),
-    ('b1111111-1111-1111-1111-111111111109', 'a1111111-1111-1111-1111-111111111105', 'Kia Seltos', 'SUV', ARRAY['Petrol', 'Diesel'], 1090000),
-    ('b1111111-1111-1111-1111-111111111110', 'a1111111-1111-1111-1111-111111111106', 'Toyota Hyryder', 'SUV', ARRAY['Petrol', 'Hybrid'], 1114000),
-    ('b1111111-1111-1111-1111-111111111111', 'a1111111-1111-1111-1111-111111111107', 'Volkswagen Virtus', 'Sedan', ARRAY['Petrol'], 1156000),
-    ('b1111111-1111-1111-1111-111111111112', 'a1111111-1111-1111-1111-111111111108', 'Skoda Slavia', 'Sedan', ARRAY['Petrol'], 1163000)
+INSERT INTO public.models (id, manufacturer_id, name, body_type, fuel_types, image_url, starting_price) VALUES
+    ('b1111111-1111-1111-1111-111111111101', 'a1111111-1111-1111-1111-111111111101', 'Tata Nexon', 'SUV', ARRAY['Petrol', 'Diesel', 'Electric'], '/cars/tata-nexon.webp', 799000),
+    ('b1111111-1111-1111-1111-111111111102', 'a1111111-1111-1111-1111-111111111101', 'Tata Harrier', 'SUV', ARRAY['Diesel'], '/cars/tata-harrier.webp', 1499000),
+    ('b1111111-1111-1111-1111-111111111103', 'a1111111-1111-1111-1111-111111111102', 'Hyundai Creta', 'SUV', ARRAY['Petrol', 'Diesel'], '/cars/hyundai-creta.webp', 1099000),
+    ('b1111111-1111-1111-1111-111111111104', 'a1111111-1111-1111-1111-111111111102', 'Hyundai Verna', 'Sedan', ARRAY['Petrol'], '/cars/hyundai-verna.webp', 1100000),
+    ('b1111111-1111-1111-1111-111111111105', 'a1111111-1111-1111-1111-111111111103', 'Mahindra XUV700', 'SUV', ARRAY['Petrol', 'Diesel'], '/cars/mahindra-xuv700.webp', 1399000),
+    ('b1111111-1111-1111-1111-111111111106', 'a1111111-1111-1111-1111-111111111103', 'Mahindra Scorpio-N', 'SUV', ARRAY['Petrol', 'Diesel'], '/cars/mahindra-scorpio-n.webp', 1360000),
+    ('b1111111-1111-1111-1111-111111111107', 'a1111111-1111-1111-1111-111111111104', 'Maruti Grand Vitara', 'SUV', ARRAY['Petrol', 'Hybrid', 'CNG'], '/cars/maruti-grand-vitara.webp', 1080000),
+    ('b1111111-1111-1111-1111-111111111108', 'a1111111-1111-1111-1111-111111111104', 'Maruti Baleno', 'Hatchback', ARRAY['Petrol', 'CNG'], '/cars/maruti-baleno.webp', 666000),
+    ('b1111111-1111-1111-1111-111111111109', 'a1111111-1111-1111-1111-111111111105', 'Kia Seltos', 'SUV', ARRAY['Petrol', 'Diesel'], '/cars/kia-seltos.webp', 1090000),
+    ('b1111111-1111-1111-1111-111111111110', 'a1111111-1111-1111-1111-111111111106', 'Toyota Hyryder', 'SUV', ARRAY['Petrol', 'Hybrid'], '/cars/toyota-hyryder.webp', 1114000),
+    ('b1111111-1111-1111-1111-111111111111', 'a1111111-1111-1111-1111-111111111107', 'Volkswagen Virtus', 'Sedan', ARRAY['Petrol'], '/cars/volkswagen-virtus.webp', 1156000),
+    ('b1111111-1111-1111-1111-111111111112', 'a1111111-1111-1111-1111-111111111108', 'Skoda Slavia', 'Sedan', ARRAY['Petrol'], '/cars/skoda-slavia.webp', 1163000)
 ON CONFLICT (id) DO NOTHING;
 
 -- 4. VARIANTS (Valid hex IDs: c1111111-...)

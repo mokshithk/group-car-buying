@@ -23,10 +23,20 @@ export default {
           subtle: '#F1F5F9',
           border: '#E2E8F0',
         },
+        editorial: {
+          canvas: '#FFFFFF',
+          stage: '#F2F1F1',
+          footer: '#ECECE7',
+          ink: '#101820',
+          muted: '#53565A',
+          subtle: '#75787B',
+          line: '#D9D9D6',
+          accent: '#F06E00',
+        },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        sans: ['"Inter"', '"Helvetica Neue"', 'Helvetica', 'Arial', 'system-ui', 'sans-serif'],
+        display: ['"Inter"', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
       },
       boxShadow: {
         card: '0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06)',

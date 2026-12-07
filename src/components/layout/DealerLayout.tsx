@@ -49,11 +49,11 @@ export function DealerLayout({ children }: DealerLayoutProps) {
     (itemPath === '/dealer/groups' && location.pathname.startsWith('/dealer/groups/'));
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface-canvas pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-white text-[#101820] pb-20 md:pb-0">
       <Navbar />
 
       {/* Mobile secondary navigation pills for routes beyond the 4 bottom tabs */}
-      <div className="md:hidden bg-white border-b border-slate-200/80 px-3 py-2">
+      <div className="md:hidden bg-[#F2F1F1] border-b border-[#D9D9D6] px-3 py-2">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -62,10 +62,10 @@ export function DealerLayout({ children }: DealerLayoutProps) {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap border transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-[11px] font-medium whitespace-nowrap border transition-colors ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900'
-                    : 'bg-slate-50 text-slate-600 border-slate-200'
+                    ? 'bg-[#101820] text-white border-[#101820]'
+                    : 'bg-white text-[#53565A] border-[#D9D9D6] hover:text-[#101820] hover:border-[#101820]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -76,43 +76,43 @@ export function DealerLayout({ children }: DealerLayoutProps) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 flex flex-col md:flex-row gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1 flex flex-col md:flex-row gap-8">
         {/* Dealership Sidebar */}
         <aside className="hidden md:block w-64 shrink-0 space-y-6">
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+          <div className="p-4 rounded-none bg-[#F2F1F1] border border-[#D9D9D6]">
             {/* Showroom card */}
-            <div className="pb-3 border-b border-slate-100">
+            <div className="pb-3 border-b border-[#D9D9D6]">
               <div className="flex items-center gap-2 mb-1.5">
-                <Building2 className="w-4 h-4 text-slate-500" />
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <Building2 className="w-4 h-4 text-[#53565A]" />
+                <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#75787B]">
                   Dealership Portal
                 </span>
               </div>
-              <div className="text-sm font-bold text-slate-900 truncate">
+              <div className="text-sm font-medium text-[#101820] truncate">
                 {dealership?.name || 'Showroom Name'}
               </div>
-              <div className="mt-1 flex items-center gap-1.5">
+              <div className="mt-1.5 flex items-center gap-1.5">
                 {status === 'VERIFIED' ? (
                   <Badge variant="success" size="sm">
-                    <ShieldCheck className="w-3 h-3 text-emerald-600 mr-1" /> Verified Partner
+                    <ShieldCheck className="w-3 h-3 text-[#047857] mr-1" /> Verified Partner
                   </Badge>
                 ) : status === 'SUSPENDED' ? (
                   <Badge variant="danger" size="sm">
-                    <ShieldAlert className="w-3 h-3 text-rose-600 mr-1" /> Suspended
+                    <ShieldAlert className="w-3 h-3 text-[#B91C1C] mr-1" /> Suspended
                   </Badge>
                 ) : status === 'REJECTED' ? (
                   <Badge variant="danger" size="sm">
-                    <ShieldAlert className="w-3 h-3 text-rose-600 mr-1" /> Rejected
+                    <ShieldAlert className="w-3 h-3 text-[#B91C1C] mr-1" /> Rejected
                   </Badge>
                 ) : (
                   <Badge variant="warning" size="sm">
-                    <ShieldAlert className="w-3 h-3 text-amber-600 mr-1" /> Pending Approval
+                    <ShieldAlert className="w-3 h-3 text-[#F06E00] mr-1" /> Pending Approval
                   </Badge>
                 )}
               </div>
             </div>
 
-            <nav className="mt-4 space-y-1">
+            <nav className="mt-4 space-y-0.5">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = isNavItemActive(item.path);
@@ -120,13 +120,13 @@ export function DealerLayout({ children }: DealerLayoutProps) {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-none text-xs font-medium transition-colors border-l-2 ${
                       isActive
-                        ? 'bg-slate-900 text-white font-bold'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                        ? 'bg-white text-[#101820] border-[#F06E00]'
+                        : 'border-transparent text-[#53565A] hover:text-[#101820] hover:bg-white/60'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-brand-400' : 'text-slate-400'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#F06E00]' : 'text-[#75787B]'}`} />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -142,12 +142,12 @@ export function DealerLayout({ children }: DealerLayoutProps) {
       {/* Mobile dealer tab bar */}
       <nav
         aria-label="Mobile Dealer Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2 px-3 shadow-elevated flex items-center justify-around"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-t border-[#D9D9D6] py-2 px-3 flex items-center justify-around"
       >
         <Link
           to="/dealer/dashboard"
-          className={`flex flex-col items-center gap-1 text-[10px] font-semibold ${
-            location.pathname === '/dealer/dashboard' ? 'text-slate-900 font-bold' : 'text-slate-500'
+          className={`flex flex-col items-center gap-1 text-[10px] font-medium ${
+            location.pathname === '/dealer/dashboard' ? 'text-[#101820]' : 'text-[#75787B] hover:text-[#101820]'
           }`}
         >
           <LayoutDashboard className="w-5 h-5" />
@@ -155,8 +155,8 @@ export function DealerLayout({ children }: DealerLayoutProps) {
         </Link>
         <Link
           to="/dealer/groups"
-          className={`flex flex-col items-center gap-1 text-[10px] font-semibold ${
-            location.pathname === '/dealer/groups' ? 'text-slate-900 font-bold' : 'text-slate-500'
+          className={`flex flex-col items-center gap-1 text-[10px] font-medium ${
+            location.pathname === '/dealer/groups' ? 'text-[#101820]' : 'text-[#75787B] hover:text-[#101820]'
           }`}
         >
           <Users className="w-5 h-5" />
@@ -164,8 +164,8 @@ export function DealerLayout({ children }: DealerLayoutProps) {
         </Link>
         <Link
           to="/dealer/leads"
-          className={`flex flex-col items-center gap-1 text-[10px] font-semibold ${
-            location.pathname === '/dealer/leads' ? 'text-slate-900 font-bold' : 'text-slate-500'
+          className={`flex flex-col items-center gap-1 text-[10px] font-medium ${
+            location.pathname === '/dealer/leads' ? 'text-[#101820]' : 'text-[#75787B] hover:text-[#101820]'
           }`}
         >
           <PhoneCall className="w-5 h-5" />
@@ -173,8 +173,8 @@ export function DealerLayout({ children }: DealerLayoutProps) {
         </Link>
         <Link
           to="/dealer/bookings"
-          className={`flex flex-col items-center gap-1 text-[10px] font-semibold ${
-            location.pathname === '/dealer/bookings' ? 'text-slate-900 font-bold' : 'text-slate-500'
+          className={`flex flex-col items-center gap-1 text-[10px] font-medium ${
+            location.pathname === '/dealer/bookings' ? 'text-[#101820]' : 'text-[#75787B] hover:text-[#101820]'
           }`}
         >
           <ShoppingBag className="w-5 h-5" />

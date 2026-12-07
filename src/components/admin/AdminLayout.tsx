@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import { SurfaceProvider } from '@/context/SurfaceContext';
 import { ADMIN_IDLE_TIMEOUT_MS, ADMIN_IDLE_WARNING_MS } from '@/lib/adminHelpers';
 import { Button, Modal, Input } from '@/components/ui';
 import {
@@ -261,7 +262,8 @@ export function AdminLayout({
   );
 
   return (
-    <div className="min-h-screen bg-surface-canvas flex">
+    <SurfaceProvider surface="light">
+      <div className="admin-surface min-h-screen bg-surface-canvas flex">
       {/* Desktop Left Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen">
         {renderSidebarContent()}
@@ -396,6 +398,7 @@ export function AdminLayout({
           </div>
         </div>
       </Modal>
-    </div>
+      </div>
+    </SurfaceProvider>
   );
 }

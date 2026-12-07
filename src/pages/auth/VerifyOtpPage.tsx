@@ -33,30 +33,30 @@ export function VerifyOtpPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-canvas px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[#F2F1F1] text-[#101820] px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-sm">
-              <Car className="w-5 h-5" />
+          <Link to="/" className="inline-flex items-center gap-3">
+            <div className="w-9 h-9 bg-[#101820] flex items-center justify-center text-white">
+              <Car className="w-4 h-4" />
             </div>
-            <span className="text-2xl font-bold tracking-tight text-slate-900">
-              Auto<span className="text-brand-600">Group</span>
+            <span className="text-xl font-medium tracking-[-0.03em] text-[#101820]">
+              AutoGroup
             </span>
           </Link>
         </div>
 
         {!email ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3">
-            <h2 className="text-base font-bold text-slate-900">No Email Specified</h2>
-            <p className="text-xs text-slate-500">
+          <div className="bg-white border border-[#D9D9D6] p-6 text-center space-y-3">
+            <h2 className="text-base font-medium text-[#101820]">No Email Specified</h2>
+            <p className="text-xs text-[#53565A]">
               Please sign in or start registration so we know which email address to verify.
             </p>
-            <div className="flex justify-center gap-3 pt-2">
-              <Link to="/login" className="text-xs font-semibold text-brand-600 hover:underline">
+            <div className="flex justify-center gap-4 pt-2">
+              <Link to="/login" className="text-xs font-medium text-[#101820] hover:text-[#F06E00] underline">
                 Back to Sign In
               </Link>
-              <Link to="/register" className="text-xs font-semibold text-slate-700 hover:underline">
+              <Link to="/register" className="text-xs font-medium text-[#53565A] hover:text-[#101820] underline">
                 Create Account
               </Link>
             </div>

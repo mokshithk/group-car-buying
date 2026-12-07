@@ -191,12 +191,12 @@ export function ProfilePrivacyPage() {
       <div className="space-y-6 max-w-2xl">
         <div>
           <div className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-brand-600" />
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <Shield className="w-5 h-5 text-[#53565A]" />
+            <h1 className="text-2xl font-medium tracking-tight text-[#101820]">
               Profile & Privacy Center
             </h1>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#75787B] mt-1">
             Manage your personal data, dealership contact consent, and data export.
           </p>
         </div>
@@ -205,7 +205,7 @@ export function ProfilePrivacyPage() {
         <form onSubmit={handleUpdateProfile} className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-slate-900">Personal Information</CardTitle>
+              <CardTitle className="text-base text-[#101820]">Personal Information</CardTitle>
               <CardDescription>
                 Your phone number is strictly encrypted and never revealed to members or unbooked dealers.
               </CardDescription>
@@ -237,15 +237,15 @@ export function ProfilePrivacyPage() {
               />
 
               {/* Consent Toggle (Section 3) */}
-              <div className="pt-2 border-t border-slate-100">
+              <div className="pt-2 border-t border-[#D9D9D6]">
                 <label className="flex items-start gap-3 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={consentShareDetails}
                     onChange={(e) => setConsentShareDetails(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                    className="mt-1 h-4 w-4 rounded border-[#D9D9D6] bg-white text-[#101820] accent-[#101820] focus:ring-[#101820]"
                   />
-                  <div className="text-xs text-slate-600 leading-relaxed">
+                  <div className="text-xs text-[#53565A] leading-relaxed">
                     <strong>Consent to Share Contact with Quoting Dealerships:</strong> Allow AutoGroup to share my name and phone with an authorized dealership <em>only when I click "I'm interested" or "Book now"</em> on their quotation.
                   </div>
                 </label>
@@ -262,7 +262,7 @@ export function ProfilePrivacyPage() {
         <form onSubmit={handleChangePassword}>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base text-slate-900">Change Password</CardTitle>
+              <CardTitle className="text-base text-[#101820]">Change Password</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -293,7 +293,7 @@ export function ProfilePrivacyPage() {
         {/* 3. DOWNLOAD MY DATA (GDPR / Indian DPDP Act compliance) */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base text-slate-900">Download My Data</CardTitle>
+            <CardTitle className="text-base text-[#101820]">Download My Data</CardTitle>
             <CardDescription>
               Export an archive containing your full profile, group memberships, locked quotations, and wishlist.
             </CardDescription>
@@ -311,16 +311,16 @@ export function ProfilePrivacyPage() {
         </Card>
 
         {/* 4. DELETE ACCOUNT WITH CONFIRMATION (Section 3) */}
-        <Card className="border-rose-200 bg-rose-50/20">
+        <Card className="border-[#FECACA] bg-[#FEF2F2]/60">
           <CardHeader>
-            <CardTitle className="text-base text-rose-900">Danger Zone: Delete Account</CardTitle>
-            <CardDescription className="text-rose-700">
+            <CardTitle className="text-base text-[#991B1B]">Danger Zone: Delete Account</CardTitle>
+            <CardDescription className="text-[#991B1B]">
               Permanently purges your buyer account, leaves all active groups, and removes saved preferences.
             </CardDescription>
           </CardHeader>
           <CardContent>
             {profile?.deletion_status === 'PENDING' ? (
-              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+              <div className="p-3 rounded-none bg-[#FFF7ED] border border-[#FDBA74] text-xs text-[#9A3412] font-medium">
                 Your account deletion request is pending compliance review (submitted{' '}
                 {profile.deletion_requested_at
                   ? new Date(profile.deletion_requested_at).toLocaleDateString()
@@ -367,9 +367,9 @@ export function ProfilePrivacyPage() {
             </div>
           }
         >
-          <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-900 leading-relaxed space-y-2">
-            <div className="flex items-center gap-2 font-bold">
-              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+          <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-none text-xs text-[#991B1B] leading-relaxed space-y-2">
+            <div className="flex items-center gap-2 font-medium">
+              <AlertTriangle className="w-4 h-4 text-[#B91C1C] shrink-0" />
               <span>Warning: Irreversible Data Deletion</span>
             </div>
             <p>

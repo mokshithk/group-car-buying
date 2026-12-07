@@ -20,28 +20,28 @@ const PROCESS_STEPS: ProcessStep[] = [
     title: 'Form or Join Group',
     description:
       'Choose your exact vehicle variant and district. Join an existing group or start a new group with a single click.',
-    accentClass: 'text-sky-300 bg-sky-500/20 border-sky-400/40',
+    accentClass: 'text-[#F06E00] bg-white/10 border-white/25',
   },
   {
     number: 2,
     title: 'Dealers Compete',
     description:
       'When a group has 3+ members (or 2 members after 20 days), authorized local dealerships view the tender and submit itemized quotations.',
-    accentClass: 'text-amber-300 bg-amber-500/20 border-amber-400/40',
+    accentClass: 'text-[#F06E00] bg-white/10 border-white/25',
   },
   {
     number: 3,
     title: 'Compare Quotes',
     description:
       'Compare complete on-road breakdowns (ex-showroom, insurance, RTO, discounts). Expired or incomplete quotes are excluded.',
-    accentClass: 'text-emerald-300 bg-emerald-500/20 border-emerald-400/40',
+    accentClass: 'text-[#F06E00] bg-white/10 border-white/25',
   },
   {
     number: 4,
     title: 'Lock Price & Book',
     description:
       'Express interest or lock your price with a ₹5,000 booking amount + ₹100 platform fee. Price is strictly locked until delivery.',
-    accentClass: 'text-indigo-300 bg-indigo-500/20 border-indigo-400/40',
+    accentClass: 'text-[#F06E00] bg-white/10 border-white/25',
   },
 ];
 
@@ -94,16 +94,16 @@ function HeroIntroContent({
 }) {
   return (
     <div className={cn('text-center max-w-3xl mx-auto space-y-5 sm:space-y-6', className)}>
-      <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-slate-100 text-[11px] sm:text-xs font-semibold backdrop-blur-md shadow-[0_0_24px_rgba(37,99,235,0.22)]">
-        <Sparkles className="w-3.5 h-3.5 text-sky-400 shrink-0" aria-hidden="true" />
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-[#05070b]/75 border border-white/20 text-slate-200 text-[11px] uppercase tracking-[0.08em] font-medium backdrop-blur-md">
+        <Sparkles className="w-3 h-3 text-[#F06E00] shrink-0" aria-hidden="true" />
         <span>Transparent District-Level Group Car Buying</span>
       </div>
 
-      <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+      <h1 className="text-3xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] text-white leading-[1.08] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
         Group Buying Power for Your Next Car.
       </h1>
 
-      <p className="text-sm sm:text-lg text-slate-200/95 leading-relaxed max-w-2xl mx-auto">
+      <p className="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-2xl mx-auto font-normal">
         Join or form a buying group with verified buyers in your district who want the exact same car variant. Authorized local dealerships compete with their best on-road quotations.
       </p>
 
@@ -118,8 +118,8 @@ function HeroIntroContent({
           <Button
             variant="primary"
             size="lg"
-            rightIcon={<ArrowRight className="w-4 h-4" />}
-            className="text-sm sm:text-base whitespace-nowrap shadow-[0_10px_28px_rgba(37,99,235,0.38)]"
+            rightIcon={<ArrowRight className="w-4 h-4 text-[#F06E00]" />}
+            className="text-sm whitespace-nowrap bg-white text-[#101820] border-white hover:bg-[#ECECE7] hover:text-[#101820]"
           >
             Browse Eligible Cars &amp; Groups
           </Button>
@@ -134,7 +134,7 @@ function HeroIntroContent({
           <Button
             variant="secondary"
             size="lg"
-            className="bg-white/10 text-white border-white/20 backdrop-blur-md hover:bg-white/20 hover:text-white"
+            className="text-sm bg-[#05070b]/60 text-white border-white/35 backdrop-blur-md hover:bg-white/15 hover:border-white hover:text-white"
           >
             How Group Buying Works
           </Button>
@@ -142,8 +142,8 @@ function HeroIntroContent({
       </div>
 
       <div className="pt-2">
-        <p className="text-xs text-slate-200 bg-slate-950/75 backdrop-blur-md py-2 px-4 rounded-xl border border-white/15 inline-block shadow-subtle">
-          🔒 <strong>Consumer Notice:</strong> Platform does not sell cars or guarantee discounts. Verified dealers provide direct binding quotations.
+        <p className="text-xs text-slate-200 bg-[#05070b]/80 backdrop-blur-md py-2 px-4 rounded-none border border-white/20 inline-block">
+          🔒 <strong className="text-white font-medium">Consumer Notice:</strong> Platform does not sell cars or guarantee discounts. Verified dealers provide direct binding quotations.
         </p>
       </div>
     </div>
@@ -443,7 +443,7 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
   // Accessible & smooth static layout for users with reduced motion preference
   if (prefersReducedMotion) {
     return (
-      <section className="relative bg-[#05070b] text-white pt-24 pb-20 border-b border-slate-200/60 overflow-hidden">
+      <section className="relative bg-[#05070b] text-white pt-24 pb-20 border-b border-[#D9D9D6] overflow-hidden">
         <img
           src={FRAME_PATH(TOTAL_FRAMES - 1)}
           alt="Studio SUV showcase"
@@ -456,10 +456,10 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
 
           <div id="how-it-works" className="scroll-mt-20">
             <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-3">
+              <span className="inline-flex items-center px-3 py-1 rounded-none text-[11px] uppercase tracking-[0.06em] font-medium bg-white/10 text-[#F06E00] border border-white/20 mb-3">
                 Simple 4-Step Process
               </span>
-              <h2 className="text-3xl font-bold tracking-tight text-white">
+              <h2 className="text-3xl font-normal tracking-[-0.03em] text-white">
                 How AutoGroup Works
               </h2>
               <p className="mt-2 text-sm text-slate-300">
@@ -467,21 +467,21 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border border-white/20">
               {PROCESS_STEPS.map((step) => (
                 <div
                   key={step.number}
-                  className="flex flex-col items-start text-left p-6 rounded-2xl bg-slate-950/75 border border-white/15 backdrop-blur-xl"
+                  className="flex flex-col items-start text-left p-6 rounded-none bg-[#0a0f17]/80 border-b lg:border-b-0 lg:border-r last:border-r-0 border-white/20 backdrop-blur-xl"
                 >
                   <div
                     className={cn(
-                      'w-10 h-10 rounded-xl border font-bold flex items-center justify-center text-base mb-4',
+                      'w-9 h-9 rounded-none border font-medium flex items-center justify-center text-sm mb-4',
                       step.accentClass
                     )}
                   >
                     {step.number}
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">{step.title}</h3>
+                  <h3 className="text-base font-medium text-white mb-2 tracking-[-0.01em]">{step.title}</h3>
                   <p className="text-xs text-slate-300 leading-relaxed">{step.description}</p>
                 </div>
               ))}
@@ -539,7 +539,7 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
         >
           <HeroIntroContent
             onScrollTo={scrollToTarget}
-            className="px-2 py-6 sm:p-8 rounded-3xl bg-[radial-gradient(ellipse_at_center,rgba(5,7,11,0.72)_0%,rgba(5,7,11,0.32)_70%,transparent_100%)]"
+            className="px-2 py-6 sm:p-8 bg-[radial-gradient(ellipse_at_center,rgba(5,7,11,0.72)_0%,rgba(5,7,11,0.32)_70%,transparent_100%)]"
           />
         </div>
 
@@ -550,10 +550,10 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
           className="absolute top-[74px] lg:top-24 inset-x-0 z-20 px-4 sm:px-6 lg:px-8 pointer-events-none will-change-transform"
         >
           <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-sky-500/15 text-sky-300 border border-sky-400/30 backdrop-blur-md mb-2.5">
+            <span className="inline-flex items-center px-3 py-1 rounded-none text-[11px] uppercase tracking-[0.08em] font-medium bg-[#05070b]/75 text-[#F06E00] border border-white/20 backdrop-blur-md mb-2.5">
               Simple 4-Step Process
             </span>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.8)]">
+            <h2 className="text-2xl sm:text-4xl font-normal tracking-[-0.03em] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.8)]">
               How AutoGroup Works
             </h2>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-200/90 max-w-xl mx-auto">
@@ -566,11 +566,11 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
                 <div
                   key={step.number}
                   className={cn(
-                    'h-1.5 rounded-full transition-all duration-300',
+                    'h-1 rounded-none transition-all duration-300',
                     idx === activeStepIndex
-                      ? 'w-7 bg-sky-400'
+                      ? 'w-7 bg-[#F06E00]'
                       : idx < activeStepIndex
-                      ? 'w-3 bg-white/60'
+                      ? 'w-3 bg-white/70'
                       : 'w-2.5 bg-white/25'
                   )}
                 />
@@ -579,12 +579,12 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
           </div>
         </div>
 
-        {/* Chapter 2 Cards: 4-Step Glassmorphic Dock along studio floor */}
+        {/* Chapter 2 Cards: 4-Step Architectural Dock along studio floor */}
         <div
           ref={stepsGridRef}
           className="absolute bottom-[74px] lg:bottom-20 inset-x-0 z-20 px-4 sm:px-6 lg:px-8 pointer-events-none"
         >
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-5">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-4">
             {PROCESS_STEPS.map((step, idx) => {
               const isActive = idx === activeStepIndex;
               return (
@@ -596,22 +596,22 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
                   style={{ opacity: 0 }}
                   data-active={isActive ? 'true' : 'false'}
                   className={cn(
-                    'hidden md:flex data-[active=true]:flex flex-col text-left p-4 sm:p-5 rounded-2xl backdrop-blur-xl border transition-colors duration-300 will-change-transform',
+                    'hidden md:flex data-[active=true]:flex flex-col text-left p-4 sm:p-5 rounded-none backdrop-blur-xl border transition-colors duration-300 will-change-transform',
                     isActive
-                      ? 'bg-slate-950/85 border-sky-400/55 shadow-[0_12px_36px_rgba(0,0,0,0.55),0_0_24px_rgba(56,189,248,0.16)]'
-                      : 'bg-slate-950/70 border-white/15 shadow-[0_8px_28px_rgba(0,0,0,0.45)]'
+                      ? 'bg-[#0a0f17]/90 border-[#F06E00] shadow-[0_12px_36px_rgba(0,0,0,0.55)]'
+                      : 'bg-[#0a0f17]/75 border-white/20 shadow-[0_8px_28px_rgba(0,0,0,0.45)]'
                   )}
                 >
                   <div className="flex items-center gap-3 mb-2.5">
                     <div
                       className={cn(
-                        'w-9 h-9 rounded-xl border font-bold flex items-center justify-center text-sm shrink-0',
+                        'w-8 h-8 rounded-none border font-medium flex items-center justify-center text-xs shrink-0',
                         step.accentClass
                       )}
                     >
                       {step.number}
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                    <h3 className="text-sm sm:text-base font-medium tracking-[-0.01em] text-white leading-snug">
                       {step.title}
                     </h3>
                   </div>
@@ -628,7 +628,7 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
           onClick={() => scrollToTarget('cars')}
           aria-label="Scroll to Browse Vehicles and Form Groups"
           className={cn(
-            'absolute bottom-5 left-1/2 -translate-x-1/2 z-30 w-11 h-11 rounded-full bg-white text-slate-900 border border-slate-200/90 shadow-[0_10px_30px_rgba(0,0,0,0.55),0_0_0_4px_rgba(255,255,255,0.2)] flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-slate-50 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400',
+            'absolute bottom-5 left-1/2 -translate-x-1/2 z-30 w-11 h-11 rounded-full bg-white text-[#101820] border border-[#D9D9D6] shadow-[0_10px_30px_rgba(0,0,0,0.45),0_0_0_4px_rgba(255,255,255,0.2)] flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-[#F2F1F1] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F06E00]',
             showScrollArrow
               ? 'opacity-100 pointer-events-auto scale-100'
               : 'opacity-0 pointer-events-none scale-90'
@@ -640,21 +640,21 @@ export function ScrollCarShowcase({ onHeroVisibilityChange }: ScrollCarShowcaseP
         {/* Subtle Bottom Scrub Progress Bar */}
         <div
           aria-hidden="true"
-          className="absolute bottom-0 inset-x-0 h-[3px] bg-white/10 z-30 pointer-events-none"
+          className="absolute bottom-0 inset-x-0 h-[3px] bg-white/15 z-30 pointer-events-none"
         >
           <div
             ref={progressFillRef}
             style={{ transform: 'scaleX(0.02)' }}
-            className="h-full w-full origin-left bg-gradient-to-r from-brand-500 via-sky-400 to-white will-change-transform"
+            className="h-full w-full origin-left bg-[#F06E00] will-change-transform"
           />
         </div>
 
-        {/* Atmospheric dark-to-light exit bridge as sequence completes */}
+        {/* Clean architectural transition bridge into white Browse Vehicles gallery */}
         <div
           ref={exitBridgeRef}
           style={{ opacity: 0 }}
           aria-hidden="true"
-          className="absolute inset-0 z-[25] pointer-events-none bg-gradient-to-b from-slate-950/40 via-surface-canvas/75 to-surface-canvas"
+          className="absolute inset-0 z-[25] pointer-events-none bg-gradient-to-b from-white/70 via-white/95 to-white"
         />
       </div>
     </section>

@@ -161,8 +161,8 @@ test.describe('Group Car Buying Platform E2E Suite', () => {
     for (let i = 1; i <= 6; i++) {
       await page.fill(`input[aria-label="Digit ${i}"]`, '0');
     }
-    await expect(page.locator('.bg-rose-50')).toBeVisible({ timeout: 5000 });
-    await expect(page.locator('.bg-rose-50')).toContainText(/Incorrect verification code/i);
+    await expect(page.locator('[role="alert"]')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('[role="alert"]')).toContainText(/Incorrect verification code/i);
 
     // Using Dev OTP Auto-Fill (when SMTP credentials are not configured) completes registration
     const autoFillBtn = page.locator('button:has-text("Auto-Fill")');
@@ -248,7 +248,7 @@ test.describe('Group Car Buying Platform E2E Suite', () => {
     await page.click('button:has-text("Sign In")');
 
     // Error banner should appear
-    const errorBanner = page.locator('.bg-rose-50');
+    const errorBanner = page.locator('[role="alert"]');
     await expect(errorBanner).toBeVisible({ timeout: 10000 });
     await expect(errorBanner).toContainText(/Invalid|credentials|login/i);
     await page.screenshot({ path: path.join(screenshotsDir, '1440px-login-error.png'), fullPage: false });
@@ -344,7 +344,7 @@ test.describe('Group Car Buying Platform E2E Suite', () => {
     // Type strong password
     await passwordInput.fill('SecurePass123!');
     // Green indicators should be active
-    await expect(page.locator('.text-emerald-600').first()).toBeVisible();
+    await expect(page.locator('.text-emerald-700').first()).toBeVisible();
   });
 
   test('12. Forgot password shows unregistered email error with link to register', async ({ page }) => {
@@ -355,7 +355,7 @@ test.describe('Group Car Buying Platform E2E Suite', () => {
     await page.click('button:has-text("Send Recovery Code")');
 
     // Should display unregistered warning
-    const alert = page.locator('.bg-rose-50').or(page.locator('text=This email is not registered'));
+    const alert = page.locator('[role="alert"]').or(page.locator('text=This email is not registered'));
     await expect(alert.first()).toBeVisible({ timeout: 10000 });
     await expect(page.locator('a[href="/register"]').first()).toBeVisible();
 
@@ -389,7 +389,7 @@ test.describe('Group Car Buying Platform E2E Suite', () => {
     await page.fill('input[type="email"]', 'registered_buyer@testdomain.com');
     await page.click('button:has-text("Send Recovery Code")');
 
-    await expect(page.locator('.bg-rose-50')).toContainText('Email OTP service is not configured on the server.');
+    await expect(page.locator('[role="alert"]')).toContainText('Email OTP service is not configured on the server.');
     await expect(page.locator('text=Verify Recovery Code')).not.toBeVisible();
 
     // 2. Now simulate healthy Vercel SMTP OTP -> verify-otp -> reset-password
